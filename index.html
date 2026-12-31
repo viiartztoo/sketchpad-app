@@ -18,13 +18,13 @@
   #bar { grid-area: 2 / 3 / 4 / 4; width: var(--wide); overflow-y: auto; scrollbar-width: none; display: flex; flex-direction: column; padding: 4px 6px; background: var(--bar); border-left: 1px solid var(--line); }
   #bar > div { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; padding: 5px 0; }
   #bar > div + div { border-top: 1px solid var(--line); }
-  #bar > .sizes, #bar > .align, #bar > .last, #bar > .turn, #bar > .colours { grid-template-columns: 1fr 1fr 1fr; }
+  #bar > .sizes, #bar > .align, #bar > .last, #bar > .turn, #bar > .colours, #bar > .fills { grid-template-columns: 1fr 1fr 1fr; }
   #bar #page { grid-column: 1 / 3; font-size: 13px; }
   #objects { grid-area: 3 / 3; }
-  #bar .size, #bar .align button, #bar .last button, #bar .turn button, #bar .colours button { min-width: 0; padding: 0; }
+  #bar .size, #bar .align button, #bar .last button, #bar .turn button, #bar .colours button, #bar .fills button { min-width: 0; padding: 0; }
   #bar button { height: 32px; }
   #bar > .last { margin-top: auto; }
-  @media (max-height: 1039px) { :root { --wide: 156px; } #bar > div, #bar > .last, #bar > .turn, #bar > .colours { grid-template-columns: repeat(4, 1fr); } #bar > .sizes { grid-template-columns: repeat(3, 1fr); } #bar > .align { grid-template-columns: repeat(6, 1fr); } #bar #page { grid-area: 1 / 4; } #page span { display: none; } #grid { grid-area: 2 / 4; } #iso { grid-area: 1 / 5; } #snap { grid-area: 2 / 5; } #objects { grid-area: 1 / 6; } #bar button { height: 32px; } }
+  @media (max-height: 1079px) { :root { --wide: 156px; } #bar > div, #bar > .last, #bar > .turn { grid-template-columns: repeat(4, 1fr); } #bar > .colours, #bar > .fills { grid-template-columns: repeat(5, 1fr); } #bar > .sizes { grid-template-columns: repeat(6, 1fr); } #bar > .align { grid-template-columns: repeat(6, 1fr); } #bar #page { grid-area: 1 / 4; } #page span { display: none; } #grid { grid-area: 2 / 4; } #iso { grid-area: 1 / 5; } #snap { grid-area: 2 / 5; } #objects { grid-area: 1 / 6; } #bar button { height: 32px; } }
   @media (max-height: 622px) { #bar button, #any { height: 27px; } #any { min-height: 0; } }
   @media (max-height: 566px) { #bar button, #any { height: 25px; } }
   @media (max-height: 535px) { #bar button, #any { height: 23px; } #bar > div { padding: 3px 0; } }
@@ -115,28 +115,33 @@
   #layertools .wide { grid-column: 1 / -1; }
   #ruler[hidden], #cell[hidden], #spin[hidden], #pts[hidden], #look[hidden] { display: none; }
   #look button:first-child { margin-left: 0; }
+  #zoom { min-width: 54px; font-variant-numeric: tabular-nums; }
   #where { min-width: 142px; font-variant-numeric: tabular-nums; }
   #anchors { display: grid; grid-template-columns: repeat(3, 24px); gap: 1px; margin-right: 6px; padding: 2px; border: 1px solid var(--line); border-radius: 6px; }
   #places #anchors button { height: 17px; min-width: 0; padding: 0; border-color: transparent; border-radius: 4px; }
   #anchors i { width: 6px; height: 6px; border-radius: 50%; background: currentColor; opacity: .6; }
   #anchors button[aria-pressed=true] i { opacity: 1; }
-  #spin button, #ruler button, #where, #pts button, #look button, #snaps, #live, #helpb { height: 22px; margin-left: 6px; padding: 0 9px; border-color: var(--line); border-radius: 5px; }
+  #spin button, #ruler button, #where, #pts button, #look button, #hand, #zoom, #snaps, #live, #helpb { height: 22px; margin-left: 6px; padding: 0 9px; border-color: var(--line); border-radius: 5px; }
   #status input { font: inherit; width: 58px; height: 22px; margin-left: 6px; padding: 0 4px; color: var(--ink); background: var(--desk); border: 1px solid var(--line); border-radius: 5px; }
-  #desk { grid-area: 2 / 1; overflow: auto; position: relative; }
+  #desk { grid-area: 2 / 1; overflow: clip; position: relative; }
   canvas { display: block; background: var(--sheet); touch-action: none; cursor: crosshair; }
   #type { position: absolute; transform-origin: 0 0; margin: 0; padding: 0; border: 0; outline: 1px dashed var(--mark); background: rgba(255,255,255,.85); resize: none; overflow: hidden; white-space: pre; line-height: 1.25; }
   #type.inside { transform-origin: center; text-align: center; white-space: pre-wrap; overflow-wrap: normal; }
   #float { position: fixed; left: calc(50% - (var(--wide) + var(--side)) / 2); bottom: 44px; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 8px; }
   .panel { display: flex; align-items: center; gap: 4px; padding: 5px 8px; border-radius: 11px; background: var(--bar); border: 1px solid var(--line); box-shadow: 0 3px 14px rgba(0,0,0,.3); }
   .panel[hidden], #file { display: none !important; }
-  #files, #words, #guides, #places, #rulers, #holds { flex-wrap: wrap; justify-content: center; max-width: calc(100vw - var(--wide) - var(--side) - 30px); width: max-content; }
-  #files span, #guides span, #places span, #rulers > span, #holds > span { margin: 0 4px 0 12px; opacity: .75; }
-  #files button, #guides button, #places button, #rulers button, #holds button { border-color: var(--line); padding: 0 11px; }
+  #files, #words, #guides, #places, #rulers, #holds, #zooms, #widths { flex-wrap: wrap; justify-content: center; max-width: calc(100vw - var(--wide) - var(--side) - 30px); width: max-content; }
+  #files span, #guides span, #places span, #rulers > span, #holds > span, #zooms > span, #widths > span { margin: 0 4px 0 12px; opacity: .75; }
+  #files button, #guides button, #places button, #rulers button, #holds button, #zooms button, #widths button { border-color: var(--line); padding: 0 11px; }
   .panel select, .panel input { font: inherit; height: 34px; padding: 0 8px; color: var(--ink); background: var(--desk); border: 1px solid var(--line); border-radius: 7px; }
   .panel option { font-size: 16px; }
   #placing { display: flex; gap: 2px; margin-left: 4px; padding-left: 8px; border-left: 1px solid var(--line); }
   #placing[hidden] { display: none; }
   #px { width: 68px; }
+  #widths button { min-width: 40px; padding: 0 6px; flex-direction: column; gap: 2px; font-size: 11px; line-height: 1; height: 44px; }
+  #widths i { width: 26px; border-radius: 2px; background: currentColor; }
+  #widths label { margin-left: 8px; }
+  #width { width: 68px; margin-left: 6px; }
   #newat { width: 104px; margin-left: 6px; }
   #setname { width: 150px; }
   #setname[hidden], #keepset[hidden] { display: none; }
@@ -145,6 +150,11 @@
   #any.on { border-color: var(--on); }
   #any:focus-within { outline: 2px solid var(--on); }
   #any input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+  #whatis { position: fixed; z-index: 5; max-width: 270px; width: max-content; padding: 7px 11px; border-radius: 8px; background: #1d2733; color: #fff; font-size: 13px; line-height: 1.4; pointer-events: none; box-shadow: 0 3px 14px rgba(0,0,0,.35); }
+  .dark #whatis { background: #e8edf2; color: #1d2733; }
+  #whatis[hidden] { display: none; }
+  #whatis kbd { margin-left: 8px; padding: 0 6px; border: 1px solid currentColor; border-radius: 4px; font: 600 12px system-ui, sans-serif; opacity: .85; }
+  #whatis p { margin: 2px 0 0; opacity: .85; }
   #toast { position: fixed; left: calc(50% - (var(--wide) + var(--side)) / 2); bottom: 150px; transform: translateX(-50%); padding: 10px 18px; border-radius: 9px; background: #1d2733; color: #fff; opacity: 0; transition: opacity .2s; pointer-events: none; }
   #toast.show { opacity: 1; }
   @media (prefers-reduced-motion: reduce) { #toast { transition: none; } }
@@ -155,7 +165,7 @@
 <div id="bar" role="toolbar" aria-label="Drawing tools"></div>
 <div id="desk"><canvas id="c"></canvas></div>
 <aside id="layers" aria-label="Layers" hidden><h2>Layers</h2><div id="layerlist"></div><div id="layertools"></div></aside>
-<div id="status"><span id="tip"></span><span id="ruler" hidden><label><span id="rulername"></span><input id="rulerat" type="number" step="any" aria-label="Where the guide line is, in pixels from 0,0. Type a number and press Enter"></label><button type="button" id="rulerdel" aria-label="Remove this guide line (Delete)">Remove line</button></span><span id="pts" hidden><button type="button" id="addpt" aria-label="Add a point after the selected one. Double-clicking the line adds one right there">Add point</button><button type="button" id="delpt" aria-label="Delete the selected points (Delete)">Delete point</button></span><span id="spin" hidden><label>Rotate by<input id="deg" type="number" step="any" value="45" aria-label="Degrees to rotate by, then Enter. A minus sign turns it left"></label> °<button type="button" id="spinnow" aria-label="Rotate what is picked by this many degrees">Rotate</button></span><span id="look" hidden><button type="button" id="aslines" aria-label="Show the grid as lines">Lines</button><button type="button" id="asdots" aria-label="Show the grid as dots, one on each crossing">Dots</button></span><button type="button" id="where" aria-expanded="false" aria-label="Where the pointer is. Click to choose where 0,0 is. The grid starts there too"></button><label id="cell" hidden>Grid size<input id="cellpx" type="number" min="5" max="200" step="5" aria-label="Grid size in pixels, 5 to 200"></label><button type="button" id="snaps" aria-expanded="false" aria-label="Snap to objects: choose what to take hold of, such as corners, middles and centres">Objects</button><button type="button" id="live" aria-expanded="false" aria-label="Add guide lines and lock them, or choose which live guides to show">Guides</button><button type="button" id="helpb" aria-label="Help: how everything works, with a search (F1)">Help</button></div>
+<div id="status"><span id="tip"></span><span id="ruler" hidden><label><span id="rulername"></span><input id="rulerat" type="number" step="any" aria-label="Where the guide line is, in pixels from 0,0. Type a number and press Enter"></label><button type="button" id="rulerdel" aria-label="Remove this guide line (Delete)">Remove line</button></span><span id="pts" hidden><button type="button" id="addpt" aria-label="Add a point after the selected one. Double-clicking the line adds one right there">Add point</button><button type="button" id="delpt" aria-label="Delete the selected points (Delete)">Delete point</button></span><span id="spin" hidden><label>Rotate by<input id="deg" type="number" step="any" value="45" aria-label="Degrees to rotate by, then Enter. A minus sign turns it left"></label> °<button type="button" id="spinnow" aria-label="Rotate what is picked by this many degrees">Rotate</button></span><span id="look" hidden><button type="button" id="aslines" aria-label="Show the grid as lines">Lines</button><button type="button" id="asdots" aria-label="Show the grid as dots, one on each crossing">Dots</button></span><button type="button" id="where" aria-expanded="false" aria-label="Where the pointer is. Click to choose where 0,0 is. The grid starts there too"></button><button type="button" id="hand" aria-label="Hand: drag to move the view (H). Holding Space or the middle mouse button does the same with any tool">Pan</button><button type="button" id="zoom" aria-expanded="false" aria-label="Zoom. Click for the choices">100%</button><label id="cell" hidden>Grid size<input id="cellpx" type="number" min="5" max="200" step="5" aria-label="Grid size in pixels, 5 to 200"></label><button type="button" id="snaps" aria-expanded="false" aria-label="Snap to objects: choose what to take hold of, such as corners, middles and centres">Objects</button><button type="button" id="live" aria-expanded="false" aria-label="Add guide lines and lock them, or choose which live guides to show">Guides</button><button type="button" id="helpb" aria-label="Help: how everything works, with a search (F1)">Help</button></div>
 <dialog id="about" aria-labelledby="aboutname">
   <img id="logo" alt="The SketchPad logo: a ring-bound sketch pad with a square, a circle and a curve, and a pencil" src="data:image/webp;base64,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">
   <h1 id="aboutname">SketchPad</h1>
@@ -194,7 +204,8 @@
   <nav id="topics" aria-label="Topics"></nav>
   <div id="helptext" tabindex="-1"></div>
 </dialog>
-<div id="float"><div id="holds" class="panel" role="group" aria-label="Snap to objects" hidden><span>Snap to objects</span></div><div id="rulers" class="panel" role="group" aria-label="Guide lines" hidden><span>Guide lines</span></div><div id="places" class="panel" role="group" aria-label="Where 0,0 is" hidden><span>0,0 is at</span><div id="anchors"></div></div><div id="guides" class="panel" role="group" aria-label="Live guides" hidden><span>Live guides</span></div><div id="files" class="panel" role="group" aria-label="Open, save and export" hidden><button type="button" id="open" aria-label="Open a SketchPad file (Ctrl+O)">Open…</button><span>Save as</span><input type="file" id="file" accept=".sketchpad" aria-label="SketchPad file to open" hidden></div>
+<div id="whatis" aria-hidden="true" hidden></div>
+<div id="float"><div id="widths" class="panel" role="group" aria-label="Line thickness" hidden><span>Thickness</span></div><div id="zooms" class="panel" role="group" aria-label="Zoom" hidden><span>Zoom</span></div><div id="holds" class="panel" role="group" aria-label="Snap to objects" hidden><span>Snap to objects</span></div><div id="rulers" class="panel" role="group" aria-label="Guide lines" hidden><span>Guide lines</span></div><div id="places" class="panel" role="group" aria-label="Where 0,0 is" hidden><span>0,0 is at</span><div id="anchors"></div></div><div id="guides" class="panel" role="group" aria-label="Live guides" hidden><span>Live guides</span></div><div id="files" class="panel" role="group" aria-label="Open, save and export" hidden><button type="button" id="open" aria-label="Open a SketchPad file (Ctrl+O)">Open…</button><span>Save as</span><input type="file" id="file" accept=".sketchpad" aria-label="SketchPad file to open" hidden></div>
   <div id="words" class="panel" role="toolbar" aria-label="Text style" hidden>
     <select id="font" aria-label="Font"></select>
     <input id="px" type="number" min="8" max="300" aria-label="Text size">
@@ -227,9 +238,14 @@
     ***************************************************************************** */function t(t,e){var n,r,i,o,s={label:0,sent:function(){if(1&i[0])throw i[1];return i[1]},trys:[],ops:[]};return o={next:l(0),throw:l(1),return:l(2)},"function"==typeof Symbol&&(o[Symbol.iterator]=function(){return this}),o;function l(o){return function(l){return function(o){if(n)throw new TypeError("Generator is already executing.");for(;s;)try{if(n=1,r&&(i=2&o[0]?r.return:o[0]?r.throw||((i=r.return)&&i.call(r),0):r.next)&&!(i=i.call(r,o[1])).done)return i;switch(r=0,i&&(o=[2&o[0],i.value]),o[0]){case 0:case 1:i=o;break;case 4:return s.label++,{value:o[1],done:!1};case 5:s.label++,r=o[1],o=[0];continue;case 7:o=s.ops.pop(),s.trys.pop();continue;default:if(!(i=s.trys,(i=i.length>0&&i[i.length-1])||6!==o[0]&&2!==o[0])){s=0;continue}if(3===o[0]&&(!i||o[1]>i[0]&&o[1]<i[3])){s.label=o[1];break}if(6===o[0]&&s.label<i[1]){s.label=i[1],i=o;break}if(i&&s.label<i[2]){s.label=i[2],s.ops.push(o);break}i[2]&&s.ops.pop(),s.trys.pop();continue}o=e.call(t,s)}catch(t){o=[6,t],r=0}finally{n=i=0}if(5&o[0])throw o[1];return{value:o[0]?o[1]:void 0,done:!0}}([o,l])}}}var e=function(t,e){this.next=null,this.key=t,this.data=e,this.left=null,this.right=null};function n(t,e){return t>e?1:t<e?-1:0}function r(t,n,r){for(var i=new e(null,null),o=i,s=i;;){var l=r(t,n.key);if(l<0){if(null===n.left)break;if(r(t,n.left.key)<0){var h=n.left;if(n.left=h.right,h.right=n,null===(n=h).left)break}s.left=n,s=n,n=n.left}else{if(!(l>0))break;if(null===n.right)break;if(r(t,n.right.key)>0){h=n.right;if(n.right=h.left,h.left=n,null===(n=h).right)break}o.right=n,o=n,n=n.right}}return o.right=n.left,s.left=n.right,n.left=i.right,n.right=i.left,n}function i(t,n,i,o){var s=new e(t,n);if(null===i)return s.left=s.right=null,s;var l=o(t,(i=r(t,i,o)).key);return l<0?(s.left=i.left,s.right=i,i.left=null):l>=0&&(s.right=i.right,s.left=i,i.right=null),s}function o(t,e,n){var i=null,o=null;if(e){var s=n((e=r(t,e,n)).key,t);0===s?(i=e.left,o=e.right):s<0?(o=e.right,e.right=null,i=e):(i=e.left,e.left=null,o=e)}return{left:i,right:o}}function s(t,e,n,r,i){if(t){r(e+(n?"└── ":"├── ")+i(t)+"\n");var o=e+(n?"    ":"│   ");t.left&&s(t.left,o,!1,r,i),t.right&&s(t.right,o,!0,r,i)}}var l=function(){function l(t){void 0===t&&(t=n),this._root=null,this._size=0,this._comparator=t}return l.prototype.insert=function(t,e){return this._size++,this._root=i(t,e,this._root,this._comparator)},l.prototype.add=function(t,n){var i=new e(t,n);null===this._root&&(i.left=i.right=null,this._size++,this._root=i);var o=this._comparator,s=r(t,this._root,o),l=o(t,s.key);return 0===l?this._root=s:(l<0?(i.left=s.left,i.right=s,s.left=null):l>0&&(i.right=s.right,i.left=s,s.right=null),this._size++,this._root=i),this._root},l.prototype.remove=function(t){this._root=this._remove(t,this._root,this._comparator)},l.prototype._remove=function(t,e,n){var i;return null===e?null:0===n(t,(e=r(t,e,n)).key)?(null===e.left?i=e.right:(i=r(t,e.left,n)).right=e.right,this._size--,i):e},l.prototype.pop=function(){var t=this._root;if(t){for(;t.left;)t=t.left;return this._root=r(t.key,this._root,this._comparator),this._root=this._remove(t.key,this._root,this._comparator),{key:t.key,data:t.data}}return null},l.prototype.findStatic=function(t){for(var e=this._root,n=this._comparator;e;){var r=n(t,e.key);if(0===r)return e;e=r<0?e.left:e.right}return null},l.prototype.find=function(t){return this._root&&(this._root=r(t,this._root,this._comparator),0!==this._comparator(t,this._root.key))?null:this._root},l.prototype.contains=function(t){for(var e=this._root,n=this._comparator;e;){var r=n(t,e.key);if(0===r)return!0;e=r<0?e.left:e.right}return!1},l.prototype.forEach=function(t,e){for(var n=this._root,r=[],i=!1;!i;)null!==n?(r.push(n),n=n.left):0!==r.length?(n=r.pop(),t.call(e,n),n=n.right):i=!0;return this},l.prototype.range=function(t,e,n,r){for(var i=[],o=this._comparator,s=this._root;0!==i.length||s;)if(s)i.push(s),s=s.left;else{if(o((s=i.pop()).key,e)>0)break;if(o(s.key,t)>=0&&n.call(r,s))return this;s=s.right}return this},l.prototype.keys=function(){var t=[];return this.forEach((function(e){var n=e.key;return t.push(n)})),t},l.prototype.values=function(){var t=[];return this.forEach((function(e){var n=e.data;return t.push(n)})),t},l.prototype.min=function(){return this._root?this.minNode(this._root).key:null},l.prototype.max=function(){return this._root?this.maxNode(this._root).key:null},l.prototype.minNode=function(t){if(void 0===t&&(t=this._root),t)for(;t.left;)t=t.left;return t},l.prototype.maxNode=function(t){if(void 0===t&&(t=this._root),t)for(;t.right;)t=t.right;return t},l.prototype.at=function(t){for(var e=this._root,n=!1,r=0,i=[];!n;)if(e)i.push(e),e=e.left;else if(i.length>0){if(e=i.pop(),r===t)return e;r++,e=e.right}else n=!0;return null},l.prototype.next=function(t){var e=this._root,n=null;if(t.right){for(n=t.right;n.left;)n=n.left;return n}for(var r=this._comparator;e;){var i=r(t.key,e.key);if(0===i)break;i<0?(n=e,e=e.left):e=e.right}return n},l.prototype.prev=function(t){var e=this._root,n=null;if(null!==t.left){for(n=t.left;n.right;)n=n.right;return n}for(var r=this._comparator;e;){var i=r(t.key,e.key);if(0===i)break;i<0?e=e.left:(n=e,e=e.right)}return n},l.prototype.clear=function(){return this._root=null,this._size=0,this},l.prototype.toList=function(){return function(t){var n=t,r=[],i=!1,o=new e(null,null),s=o;for(;!i;)n?(r.push(n),n=n.left):r.length>0?n=(n=s=s.next=r.pop()).right:i=!0;return s.next=null,o.next}(this._root)},l.prototype.load=function(t,n,r){void 0===n&&(n=[]),void 0===r&&(r=!1);var i=t.length,o=this._comparator;if(r&&f(t,n,0,i-1,o),null===this._root)this._root=h(t,n,0,i),this._size=i;else{var s=function(t,n,r){var i=new e(null,null),o=i,s=t,l=n;for(;null!==s&&null!==l;)r(s.key,l.key)<0?(o.next=s,s=s.next):(o.next=l,l=l.next),o=o.next;null!==s?o.next=s:null!==l&&(o.next=l);return i.next}(this.toList(),function(t,n){for(var r=new e(null,null),i=r,o=0;o<t.length;o++)i=i.next=new e(t[o],n[o]);return i.next=null,r.next}(t,n),o);i=this._size+i,this._root=u({head:s},0,i)}return this},l.prototype.isEmpty=function(){return null===this._root},Object.defineProperty(l.prototype,"size",{get:function(){return this._size},enumerable:!0,configurable:!0}),Object.defineProperty(l.prototype,"root",{get:function(){return this._root},enumerable:!0,configurable:!0}),l.prototype.toString=function(t){void 0===t&&(t=function(t){return String(t.key)});var e=[];return s(this._root,"",!0,(function(t){return e.push(t)}),t),e.join("")},l.prototype.update=function(t,e,n){var s=this._comparator,l=o(t,this._root,s),h=l.left,u=l.right;s(t,e)<0?u=i(e,n,u,s):h=i(e,n,h,s),this._root=function(t,e,n){return null===e?t:(null===t||((e=r(t.key,e,n)).left=t),e)}(h,u,s)},l.prototype.split=function(t){return o(t,this._root,this._comparator)},l.prototype[Symbol.iterator]=function(){var e,n,r;return t(this,(function(t){switch(t.label){case 0:e=this._root,n=[],r=!1,t.label=1;case 1:return r?[3,6]:null===e?[3,2]:(n.push(e),e=e.left,[3,5]);case 2:return 0===n.length?[3,4]:[4,e=n.pop()];case 3:return t.sent(),e=e.right,[3,5];case 4:r=!0,t.label=5;case 5:return[3,1];case 6:return[2]}}))},l}();function h(t,n,r,i){var o=i-r;if(o>0){var s=r+Math.floor(o/2),l=t[s],u=n[s],f=new e(l,u);return f.left=h(t,n,r,s),f.right=h(t,n,s+1,i),f}return null}function u(t,e,n){var r=n-e;if(r>0){var i=e+Math.floor(r/2),o=u(t,e,i),s=t.head;return s.left=o,t.head=t.head.next,s.right=u(t,i+1,n),s}return null}function f(t,e,n,r,i){if(!(n>=r)){for(var o=t[n+r>>1],s=n-1,l=r+1;;){do{s++}while(i(t[s],o)<0);do{l--}while(i(t[l],o)>0);if(s>=l)break;var h=t[s];t[s]=t[l],t[l]=h,h=e[s],e[s]=e[l],e[l]=h}f(t,e,n,l,i),f(t,e,l+1,r,i)}}const c=(t,e)=>t.ll.x<=e.x&&e.x<=t.ur.x&&t.ll.y<=e.y&&e.y<=t.ur.y,p=(t,e)=>{if(e.ur.x<t.ll.x||t.ur.x<e.ll.x||e.ur.y<t.ll.y||t.ur.y<e.ll.y)return null;const n=t.ll.x<e.ll.x?e.ll.x:t.ll.x,r=t.ur.x<e.ur.x?t.ur.x:e.ur.x;return{ll:{x:n,y:t.ll.y<e.ll.y?e.ll.y:t.ll.y},ur:{x:r,y:t.ur.y<e.ur.y?t.ur.y:e.ur.y}}};let g=Number.EPSILON;void 0===g&&(g=Math.pow(2,-52));const a=g*g,y=(t,e)=>{if(-g<t&&t<g&&-g<e&&e<g)return 0;const n=t-e;return n*n<a*t*e?0:t<e?-1:1};class x{constructor(){this.tree=new l,this.round(0)}round(t){const e=this.tree.add(t),n=this.tree.prev(e);if(null!==n&&0===y(e.key,n.key))return this.tree.remove(t),n.key;const r=this.tree.next(e);return null!==r&&0===y(e.key,r.key)?(this.tree.remove(t),r.key):t}}const b=new class{constructor(){this.reset()}reset(){this.xRounder=new x,this.yRounder=new x}round(t,e){return{x:this.xRounder.round(t),y:this.yRounder.round(e)}}},v=11102230246251565e-32,d=134217729,m=(3+8*v)*v;function E(t,e,n,r,i){let o,s,l,h,u=e[0],f=r[0],c=0,p=0;f>u==f>-u?(o=u,u=e[++c]):(o=f,f=r[++p]);let g=0;if(c<t&&p<n)for(f>u==f>-u?(s=u+o,l=o-(s-u),u=e[++c]):(s=f+o,l=o-(s-f),f=r[++p]),o=s,0!==l&&(i[g++]=l);c<t&&p<n;)f>u==f>-u?(s=o+u,h=s-o,l=o-(s-h)+(u-h),u=e[++c]):(s=o+f,h=s-o,l=o-(s-h)+(f-h),f=r[++p]),o=s,0!==l&&(i[g++]=l);for(;c<t;)s=o+u,h=s-o,l=o-(s-h)+(u-h),u=e[++c],o=s,0!==l&&(i[g++]=l);for(;p<n;)s=o+f,h=s-o,l=o-(s-h)+(f-h),f=r[++p],o=s,0!==l&&(i[g++]=l);return 0===o&&0!==g||(i[g++]=o),g}function S(t){return new Float64Array(t)}const _=22204460492503146e-32,w=11093356479670487e-47,k=S(4),R=S(8),I=S(12),P=S(16),N=S(4);function A(t,e,n,r,i,o){const s=(e-o)*(n-i),l=(t-i)*(r-o),h=s-l,u=Math.abs(s+l);return Math.abs(h)>=33306690738754716e-32*u?h:-function(t,e,n,r,i,o,s){let l,h,u,f,c,p,g,a,y,x,b,v,S,A,O,L,$,M;const z=t-i,B=n-i,G=e-o,T=r-o;A=z*T,p=d*z,g=p-(p-z),a=z-g,p=d*T,y=p-(p-T),x=T-y,O=a*x-(A-g*y-a*y-g*x),L=G*B,p=d*G,g=p-(p-G),a=G-g,p=d*B,y=p-(p-B),x=B-y,$=a*x-(L-g*y-a*y-g*x),b=O-$,c=O-b,k[0]=O-(b+c)+(c-$),v=A+b,c=v-A,S=A-(v-c)+(b-c),b=S-L,c=S-b,k[1]=S-(b+c)+(c-L),M=v+b,c=M-v,k[2]=v-(M-c)+(b-c),k[3]=M;let q=function(t,e){let n=e[0];for(let r=1;r<t;r++)n+=e[r];return n}(4,k),C=_*s;if(q>=C||-q>=C)return q;if(c=t-z,l=t-(z+c)+(c-i),c=n-B,u=n-(B+c)+(c-i),c=e-G,h=e-(G+c)+(c-o),c=r-T,f=r-(T+c)+(c-o),0===l&&0===h&&0===u&&0===f)return q;if(C=w*s+m*Math.abs(q),q+=z*f+T*l-(G*u+B*h),q>=C||-q>=C)return q;A=l*T,p=d*l,g=p-(p-l),a=l-g,p=d*T,y=p-(p-T),x=T-y,O=a*x-(A-g*y-a*y-g*x),L=h*B,p=d*h,g=p-(p-h),a=h-g,p=d*B,y=p-(p-B),x=B-y,$=a*x-(L-g*y-a*y-g*x),b=O-$,c=O-b,N[0]=O-(b+c)+(c-$),v=A+b,c=v-A,S=A-(v-c)+(b-c),b=S-L,c=S-b,N[1]=S-(b+c)+(c-L),M=v+b,c=M-v,N[2]=v-(M-c)+(b-c),N[3]=M;const F=E(4,k,4,N,R);A=z*f,p=d*z,g=p-(p-z),a=z-g,p=d*f,y=p-(p-f),x=f-y,O=a*x-(A-g*y-a*y-g*x),L=G*u,p=d*G,g=p-(p-G),a=G-g,p=d*u,y=p-(p-u),x=u-y,$=a*x-(L-g*y-a*y-g*x),b=O-$,c=O-b,N[0]=O-(b+c)+(c-$),v=A+b,c=v-A,S=A-(v-c)+(b-c),b=S-L,c=S-b,N[1]=S-(b+c)+(c-L),M=v+b,c=M-v,N[2]=v-(M-c)+(b-c),N[3]=M;const j=E(F,R,4,N,I);A=l*f,p=d*l,g=p-(p-l),a=l-g,p=d*f,y=p-(p-f),x=f-y,O=a*x-(A-g*y-a*y-g*x),L=h*u,p=d*h,g=p-(p-h),a=h-g,p=d*u,y=p-(p-u),x=u-y,$=a*x-(L-g*y-a*y-g*x),b=O-$,c=O-b,N[0]=O-(b+c)+(c-$),v=A+b,c=v-A,S=A-(v-c)+(b-c),b=S-L,c=S-b,N[1]=S-(b+c)+(c-L),M=v+b,c=M-v,N[2]=v-(M-c)+(b-c),N[3]=M;const U=E(j,I,4,N,P);return P[U-1]}(t,e,n,r,i,o,u)}const O=(t,e)=>t.x*e.y-t.y*e.x,L=(t,e)=>t.x*e.x+t.y*e.y,$=(t,e,n)=>{const r=A(t.x,t.y,e.x,e.y,n.x,n.y);return r>0?-1:r<0?1:0},M=t=>Math.sqrt(L(t,t)),z=(t,e,n)=>{const r={x:e.x-t.x,y:e.y-t.y},i={x:n.x-t.x,y:n.y-t.y};return O(i,r)/M(i)/M(r)},B=(t,e,n)=>{const r={x:e.x-t.x,y:e.y-t.y},i={x:n.x-t.x,y:n.y-t.y};return L(i,r)/M(i)/M(r)},G=(t,e,n)=>0===e.y?null:{x:t.x+e.x/e.y*(n-t.y),y:n},T=(t,e,n)=>0===e.x?null:{x:n,y:t.y+e.y/e.x*(n-t.x)};class q{static compare(t,e){const n=q.comparePoints(t.point,e.point);return 0!==n?n:(t.point!==e.point&&t.link(e),t.isLeft!==e.isLeft?t.isLeft?1:-1:F.compare(t.segment,e.segment))}static comparePoints(t,e){return t.x<e.x?-1:t.x>e.x?1:t.y<e.y?-1:t.y>e.y?1:0}constructor(t,e){void 0===t.events?t.events=[this]:t.events.push(this),this.point=t,this.isLeft=e}link(t){if(t.point===this.point)throw new Error("Tried to link already linked events");const e=t.point.events;for(let t=0,n=e.length;t<n;t++){const n=e[t];this.point.events.push(n),n.point=this.point}this.checkForConsuming()}checkForConsuming(){const t=this.point.events.length;for(let e=0;e<t;e++){const n=this.point.events[e];if(void 0===n.segment.consumedBy)for(let r=e+1;r<t;r++){const t=this.point.events[r];void 0===t.consumedBy&&(n.otherSE.point.events===t.otherSE.point.events&&n.segment.consume(t.segment))}}}getAvailableLinkedEvents(){const t=[];for(let e=0,n=this.point.events.length;e<n;e++){const n=this.point.events[e];n!==this&&!n.segment.ringOut&&n.segment.isInResult()&&t.push(n)}return t}getLeftmostComparator(t){const e=new Map,n=n=>{const r=n.otherSE;e.set(n,{sine:z(this.point,t.point,r.point),cosine:B(this.point,t.point,r.point)})};return(t,r)=>{e.has(t)||n(t),e.has(r)||n(r);const{sine:i,cosine:o}=e.get(t),{sine:s,cosine:l}=e.get(r);return i>=0&&s>=0?o<l?1:o>l?-1:0:i<0&&s<0?o<l?-1:o>l?1:0:s<i?-1:s>i?1:0}}}let C=0;class F{static compare(t,e){const n=t.leftSE.point.x,r=e.leftSE.point.x,i=t.rightSE.point.x,o=e.rightSE.point.x;if(o<n)return 1;if(i<r)return-1;const s=t.leftSE.point.y,l=e.leftSE.point.y,h=t.rightSE.point.y,u=e.rightSE.point.y;if(n<r){if(l<s&&l<h)return 1;if(l>s&&l>h)return-1;const n=t.comparePoint(e.leftSE.point);if(n<0)return 1;if(n>0)return-1;const r=e.comparePoint(t.rightSE.point);return 0!==r?r:-1}if(n>r){if(s<l&&s<u)return-1;if(s>l&&s>u)return 1;const n=e.comparePoint(t.leftSE.point);if(0!==n)return n;const r=t.comparePoint(e.rightSE.point);return r<0?1:r>0?-1:1}if(s<l)return-1;if(s>l)return 1;if(i<o){const n=e.comparePoint(t.rightSE.point);if(0!==n)return n}if(i>o){const n=t.comparePoint(e.rightSE.point);if(n<0)return 1;if(n>0)return-1}if(i!==o){const t=h-s,e=i-n,f=u-l,c=o-r;if(t>e&&f<c)return 1;if(t<e&&f>c)return-1}return i>o?1:i<o||h<u?-1:h>u?1:t.id<e.id?-1:t.id>e.id?1:0}constructor(t,e,n,r){this.id=++C,this.leftSE=t,t.segment=this,t.otherSE=e,this.rightSE=e,e.segment=this,e.otherSE=t,this.rings=n,this.windings=r}static fromRing(t,e,n){let r,i,o;const s=q.comparePoints(t,e);if(s<0)r=t,i=e,o=1;else{if(!(s>0))throw new Error(`Tried to create degenerate segment at [${t.x}, ${t.y}]`);r=e,i=t,o=-1}const l=new q(r,!0),h=new q(i,!1);return new F(l,h,[n],[o])}replaceRightSE(t){this.rightSE=t,this.rightSE.segment=this,this.rightSE.otherSE=this.leftSE,this.leftSE.otherSE=this.rightSE}bbox(){const t=this.leftSE.point.y,e=this.rightSE.point.y;return{ll:{x:this.leftSE.point.x,y:t<e?t:e},ur:{x:this.rightSE.point.x,y:t>e?t:e}}}vector(){return{x:this.rightSE.point.x-this.leftSE.point.x,y:this.rightSE.point.y-this.leftSE.point.y}}isAnEndpoint(t){return t.x===this.leftSE.point.x&&t.y===this.leftSE.point.y||t.x===this.rightSE.point.x&&t.y===this.rightSE.point.y}comparePoint(t){if(this.isAnEndpoint(t))return 0;const e=this.leftSE.point,n=this.rightSE.point,r=this.vector();if(e.x===n.x)return t.x===e.x?0:t.x<e.x?1:-1;const i=(t.y-e.y)/r.y,o=e.x+i*r.x;if(t.x===o)return 0;const s=(t.x-e.x)/r.x,l=e.y+s*r.y;return t.y===l?0:t.y<l?-1:1}getIntersection(t){const e=this.bbox(),n=t.bbox(),r=p(e,n);if(null===r)return null;const i=this.leftSE.point,o=this.rightSE.point,s=t.leftSE.point,l=t.rightSE.point,h=c(e,s)&&0===this.comparePoint(s),u=c(n,i)&&0===t.comparePoint(i),f=c(e,l)&&0===this.comparePoint(l),g=c(n,o)&&0===t.comparePoint(o);if(u&&h)return g&&!f?o:!g&&f?l:null;if(u)return f&&i.x===l.x&&i.y===l.y?null:i;if(h)return g&&o.x===s.x&&o.y===s.y?null:s;if(g&&f)return null;if(g)return o;if(f)return l;const a=((t,e,n,r)=>{if(0===e.x)return T(n,r,t.x);if(0===r.x)return T(t,e,n.x);if(0===e.y)return G(n,r,t.y);if(0===r.y)return G(t,e,n.y);const i=O(e,r);if(0==i)return null;const o={x:n.x-t.x,y:n.y-t.y},s=O(o,e)/i,l=O(o,r)/i;return{x:(t.x+l*e.x+(n.x+s*r.x))/2,y:(t.y+l*e.y+(n.y+s*r.y))/2}})(i,this.vector(),s,t.vector());return null===a?null:c(r,a)?b.round(a.x,a.y):null}split(t){const e=[],n=void 0!==t.events,r=new q(t,!0),i=new q(t,!1),o=this.rightSE;this.replaceRightSE(i),e.push(i),e.push(r);const s=new F(r,o,this.rings.slice(),this.windings.slice());return q.comparePoints(s.leftSE.point,s.rightSE.point)>0&&s.swapEvents(),q.comparePoints(this.leftSE.point,this.rightSE.point)>0&&this.swapEvents(),n&&(r.checkForConsuming(),i.checkForConsuming()),e}swapEvents(){const t=this.rightSE;this.rightSE=this.leftSE,this.leftSE=t,this.leftSE.isLeft=!0,this.rightSE.isLeft=!1;for(let t=0,e=this.windings.length;t<e;t++)this.windings[t]*=-1}consume(t){let e=this,n=t;for(;e.consumedBy;)e=e.consumedBy;for(;n.consumedBy;)n=n.consumedBy;const r=F.compare(e,n);if(0!==r){if(r>0){const t=e;e=n,n=t}if(e.prev===n){const t=e;e=n,n=t}for(let t=0,r=n.rings.length;t<r;t++){const r=n.rings[t],i=n.windings[t],o=e.rings.indexOf(r);-1===o?(e.rings.push(r),e.windings.push(i)):e.windings[o]+=i}n.rings=null,n.windings=null,n.consumedBy=e,n.leftSE.consumedBy=e.leftSE,n.rightSE.consumedBy=e.rightSE}}prevInResult(){return void 0!==this._prevInResult||(this.prev?this.prev.isInResult()?this._prevInResult=this.prev:this._prevInResult=this.prev.prevInResult():this._prevInResult=null),this._prevInResult}beforeState(){if(void 0!==this._beforeState)return this._beforeState;if(this.prev){const t=this.prev.consumedBy||this.prev;this._beforeState=t.afterState()}else this._beforeState={rings:[],windings:[],multiPolys:[]};return this._beforeState}afterState(){if(void 0!==this._afterState)return this._afterState;const t=this.beforeState();this._afterState={rings:t.rings.slice(0),windings:t.windings.slice(0),multiPolys:[]};const e=this._afterState.rings,n=this._afterState.windings,r=this._afterState.multiPolys;for(let t=0,r=this.rings.length;t<r;t++){const r=this.rings[t],i=this.windings[t],o=e.indexOf(r);-1===o?(e.push(r),n.push(i)):n[o]+=i}const i=[],o=[];for(let t=0,r=e.length;t<r;t++){if(0===n[t])continue;const r=e[t],s=r.poly;if(-1===o.indexOf(s))if(r.isExterior)i.push(s);else{-1===o.indexOf(s)&&o.push(s);const t=i.indexOf(r.poly);-1!==t&&i.splice(t,1)}}for(let t=0,e=i.length;t<e;t++){const e=i[t].multiPoly;-1===r.indexOf(e)&&r.push(e)}return this._afterState}isInResult(){if(this.consumedBy)return!1;if(void 0!==this._isInResult)return this._isInResult;const t=this.beforeState().multiPolys,e=this.afterState().multiPolys;switch(H.type){case"union":{const n=0===t.length,r=0===e.length;this._isInResult=n!==r;break}case"intersection":{let n,r;t.length<e.length?(n=t.length,r=e.length):(n=e.length,r=t.length),this._isInResult=r===H.numMultiPolys&&n<r;break}case"xor":{const n=Math.abs(t.length-e.length);this._isInResult=n%2==1;break}case"difference":{const n=t=>1===t.length&&t[0].isSubject;this._isInResult=n(t)!==n(e);break}default:throw new Error(`Unrecognized operation type found ${H.type}`)}return this._isInResult}}class j{constructor(t,e,n){if(!Array.isArray(t)||0===t.length)throw new Error("Input geometry is not a valid Polygon or MultiPolygon");if(this.poly=e,this.isExterior=n,this.segments=[],"number"!=typeof t[0][0]||"number"!=typeof t[0][1])throw new Error("Input geometry is not a valid Polygon or MultiPolygon");const r=b.round(t[0][0],t[0][1]);this.bbox={ll:{x:r.x,y:r.y},ur:{x:r.x,y:r.y}};let i=r;for(let e=1,n=t.length;e<n;e++){if("number"!=typeof t[e][0]||"number"!=typeof t[e][1])throw new Error("Input geometry is not a valid Polygon or MultiPolygon");let n=b.round(t[e][0],t[e][1]);n.x===i.x&&n.y===i.y||(this.segments.push(F.fromRing(i,n,this)),n.x<this.bbox.ll.x&&(this.bbox.ll.x=n.x),n.y<this.bbox.ll.y&&(this.bbox.ll.y=n.y),n.x>this.bbox.ur.x&&(this.bbox.ur.x=n.x),n.y>this.bbox.ur.y&&(this.bbox.ur.y=n.y),i=n)}r.x===i.x&&r.y===i.y||this.segments.push(F.fromRing(i,r,this))}getSweepEvents(){const t=[];for(let e=0,n=this.segments.length;e<n;e++){const n=this.segments[e];t.push(n.leftSE),t.push(n.rightSE)}return t}}class U{constructor(t,e){if(!Array.isArray(t))throw new Error("Input geometry is not a valid Polygon or MultiPolygon");this.exteriorRing=new j(t[0],this,!0),this.bbox={ll:{x:this.exteriorRing.bbox.ll.x,y:this.exteriorRing.bbox.ll.y},ur:{x:this.exteriorRing.bbox.ur.x,y:this.exteriorRing.bbox.ur.y}},this.interiorRings=[];for(let e=1,n=t.length;e<n;e++){const n=new j(t[e],this,!1);n.bbox.ll.x<this.bbox.ll.x&&(this.bbox.ll.x=n.bbox.ll.x),n.bbox.ll.y<this.bbox.ll.y&&(this.bbox.ll.y=n.bbox.ll.y),n.bbox.ur.x>this.bbox.ur.x&&(this.bbox.ur.x=n.bbox.ur.x),n.bbox.ur.y>this.bbox.ur.y&&(this.bbox.ur.y=n.bbox.ur.y),this.interiorRings.push(n)}this.multiPoly=e}getSweepEvents(){const t=this.exteriorRing.getSweepEvents();for(let e=0,n=this.interiorRings.length;e<n;e++){const n=this.interiorRings[e].getSweepEvents();for(let e=0,r=n.length;e<r;e++)t.push(n[e])}return t}}class Y{constructor(t,e){if(!Array.isArray(t))throw new Error("Input geometry is not a valid Polygon or MultiPolygon");try{"number"==typeof t[0][0][0]&&(t=[t])}catch(t){}this.polys=[],this.bbox={ll:{x:Number.POSITIVE_INFINITY,y:Number.POSITIVE_INFINITY},ur:{x:Number.NEGATIVE_INFINITY,y:Number.NEGATIVE_INFINITY}};for(let e=0,n=t.length;e<n;e++){const n=new U(t[e],this);n.bbox.ll.x<this.bbox.ll.x&&(this.bbox.ll.x=n.bbox.ll.x),n.bbox.ll.y<this.bbox.ll.y&&(this.bbox.ll.y=n.bbox.ll.y),n.bbox.ur.x>this.bbox.ur.x&&(this.bbox.ur.x=n.bbox.ur.x),n.bbox.ur.y>this.bbox.ur.y&&(this.bbox.ur.y=n.bbox.ur.y),this.polys.push(n)}this.isSubject=e}getSweepEvents(){const t=[];for(let e=0,n=this.polys.length;e<n;e++){const n=this.polys[e].getSweepEvents();for(let e=0,r=n.length;e<r;e++)t.push(n[e])}return t}}class V{static factory(t){const e=[];for(let n=0,r=t.length;n<r;n++){const r=t[n];if(!r.isInResult()||r.ringOut)continue;let i=null,o=r.leftSE,s=r.rightSE;const l=[o],h=o.point,u=[];for(;i=o,o=s,l.push(o),o.point!==h;)for(;;){const t=o.getAvailableLinkedEvents();if(0===t.length){const t=l[0].point,e=l[l.length-1].point;throw new Error(`Unable to complete output ring starting at [${t.x}, ${t.y}]. Last matching segment found ends at [${e.x}, ${e.y}].`)}if(1===t.length){s=t[0].otherSE;break}let n=null;for(let t=0,e=u.length;t<e;t++)if(u[t].point===o.point){n=t;break}if(null!==n){const t=u.splice(n)[0],r=l.splice(t.index);r.unshift(r[0].otherSE),e.push(new V(r.reverse()));continue}u.push({index:l.length,point:o.point});const r=o.getLeftmostComparator(i);s=t.sort(r)[0].otherSE;break}e.push(new V(l))}return e}constructor(t){this.events=t;for(let e=0,n=t.length;e<n;e++)t[e].segment.ringOut=this;this.poly=null}getGeom(){let t=this.events[0].point;const e=[t];for(let n=1,r=this.events.length-1;n<r;n++){const r=this.events[n].point,i=this.events[n+1].point;0!==$(r,t,i)&&(e.push(r),t=r)}if(1===e.length)return null;const n=e[0],r=e[1];0===$(n,t,r)&&e.shift(),e.push(e[0]);const i=this.isExteriorRing()?1:-1,o=this.isExteriorRing()?0:e.length-1,s=this.isExteriorRing()?e.length:-1,l=[];for(let t=o;t!=s;t+=i)l.push([e[t].x,e[t].y]);return l}isExteriorRing(){if(void 0===this._isExteriorRing){const t=this.enclosingRing();this._isExteriorRing=!t||!t.isExteriorRing()}return this._isExteriorRing}enclosingRing(){return void 0===this._enclosingRing&&(this._enclosingRing=this._calcEnclosingRing()),this._enclosingRing}_calcEnclosingRing(){let t=this.events[0];for(let e=1,n=this.events.length;e<n;e++){const n=this.events[e];q.compare(t,n)>0&&(t=n)}let e=t.segment.prevInResult(),n=e?e.prevInResult():null;for(;;){if(!e)return null;if(!n)return e.ringOut;if(n.ringOut!==e.ringOut)return n.ringOut.enclosingRing()!==e.ringOut?e.ringOut:e.ringOut.enclosingRing();e=n.prevInResult(),n=e?e.prevInResult():null}}}class X{constructor(t){this.exteriorRing=t,t.poly=this,this.interiorRings=[]}addInterior(t){this.interiorRings.push(t),t.poly=this}getGeom(){const t=[this.exteriorRing.getGeom()];if(null===t[0])return null;for(let e=0,n=this.interiorRings.length;e<n;e++){const n=this.interiorRings[e].getGeom();null!==n&&t.push(n)}return t}}class Q{constructor(t){this.rings=t,this.polys=this._composePolys(t)}getGeom(){const t=[];for(let e=0,n=this.polys.length;e<n;e++){const n=this.polys[e].getGeom();null!==n&&t.push(n)}return t}_composePolys(t){const e=[];for(let n=0,r=t.length;n<r;n++){const r=t[n];if(!r.poly)if(r.isExteriorRing())e.push(new X(r));else{const t=r.enclosingRing();t.poly||e.push(new X(t)),t.poly.addInterior(r)}}return e}}class W{constructor(t){let e=arguments.length>1&&void 0!==arguments[1]?arguments[1]:F.compare;this.queue=t,this.tree=new l(e),this.segments=[]}process(t){const e=t.segment,n=[];if(t.consumedBy)return t.isLeft?this.queue.remove(t.otherSE):this.tree.remove(e),n;const r=t.isLeft?this.tree.add(e):this.tree.find(e);if(!r)throw new Error(`Unable to find segment #${e.id} [${e.leftSE.point.x}, ${e.leftSE.point.y}] -> [${e.rightSE.point.x}, ${e.rightSE.point.y}] in SweepLine tree.`);let i,o,s=r,l=r;for(;void 0===i;)s=this.tree.prev(s),null===s?i=null:void 0===s.key.consumedBy&&(i=s.key);for(;void 0===o;)l=this.tree.next(l),null===l?o=null:void 0===l.key.consumedBy&&(o=l.key);if(t.isLeft){let r=null;if(i){const t=i.getIntersection(e);if(null!==t&&(e.isAnEndpoint(t)||(r=t),!i.isAnEndpoint(t))){const e=this._splitSafely(i,t);for(let t=0,r=e.length;t<r;t++)n.push(e[t])}}let s=null;if(o){const t=o.getIntersection(e);if(null!==t&&(e.isAnEndpoint(t)||(s=t),!o.isAnEndpoint(t))){const e=this._splitSafely(o,t);for(let t=0,r=e.length;t<r;t++)n.push(e[t])}}if(null!==r||null!==s){let t=null;if(null===r)t=s;else if(null===s)t=r;else{t=q.comparePoints(r,s)<=0?r:s}this.queue.remove(e.rightSE),n.push(e.rightSE);const i=e.split(t);for(let t=0,e=i.length;t<e;t++)n.push(i[t])}n.length>0?(this.tree.remove(e),n.push(t)):(this.segments.push(e),e.prev=i)}else{if(i&&o){const t=i.getIntersection(o);if(null!==t){if(!i.isAnEndpoint(t)){const e=this._splitSafely(i,t);for(let t=0,r=e.length;t<r;t++)n.push(e[t])}if(!o.isAnEndpoint(t)){const e=this._splitSafely(o,t);for(let t=0,r=e.length;t<r;t++)n.push(e[t])}}}this.tree.remove(e)}return n}_splitSafely(t,e){this.tree.remove(t);const n=t.rightSE;this.queue.remove(n);const r=t.split(e);return r.push(n),void 0===t.consumedBy&&this.tree.add(t),r}}const Z="undefined"!=typeof process&&process.env.POLYGON_CLIPPING_MAX_QUEUE_SIZE||1e6,D="undefined"!=typeof process&&process.env.POLYGON_CLIPPING_MAX_SWEEPLINE_SEGMENTS||1e6;const H=new class{run(t,e,n){H.type=t,b.reset();const r=[new Y(e,!0)];for(let t=0,e=n.length;t<e;t++)r.push(new Y(n[t],!1));if(H.numMultiPolys=r.length,"difference"===H.type){const t=r[0];let e=1;for(;e<r.length;)null!==p(r[e].bbox,t.bbox)?e++:r.splice(e,1)}if("intersection"===H.type)for(let t=0,e=r.length;t<e;t++){const e=r[t];for(let n=t+1,i=r.length;n<i;n++)if(null===p(e.bbox,r[n].bbox))return[]}const i=new l(q.compare);for(let t=0,e=r.length;t<e;t++){const e=r[t].getSweepEvents();for(let t=0,n=e.length;t<n;t++)if(i.insert(e[t]),i.size>Z)throw new Error("Infinite loop when putting segment endpoints in a priority queue (queue size too big).")}const o=new W(i);let s=i.size,h=i.pop();for(;h;){const t=h.key;if(i.size===s){const e=t.segment;throw new Error(`Unable to pop() ${t.isLeft?"left":"right"} SweepEvent [${t.point.x}, ${t.point.y}] from segment #${e.id} [${e.leftSE.point.x}, ${e.leftSE.point.y}] -> [${e.rightSE.point.x}, ${e.rightSE.point.y}] from queue.`)}if(i.size>Z)throw new Error("Infinite loop when passing sweep line over endpoints (queue size too big).");if(o.segments.length>D)throw new Error("Infinite loop when passing sweep line over endpoints (too many sweep line segments).");const e=o.process(t);for(let t=0,n=e.length;t<n;t++){const n=e[t];void 0===n.consumedBy&&i.insert(n)}s=i.size,h=i.pop()}b.reset();const u=V.factory(o.segments);return new Q(u).getGeom()}};var J={union:function(t){for(var e=arguments.length,n=new Array(e>1?e-1:0),r=1;r<e;r++)n[r-1]=arguments[r];return H.run("union",t,n)},intersection:function(t){for(var e=arguments.length,n=new Array(e>1?e-1:0),r=1;r<e;r++)n[r-1]=arguments[r];return H.run("intersection",t,n)},xor:function(t){for(var e=arguments.length,n=new Array(e>1?e-1:0),r=1;r<e;r++)n[r-1]=arguments[r];return H.run("xor",t,n)},difference:function(t){for(var e=arguments.length,n=new Array(e>1?e-1:0),r=1;r<e;r++)n[r-1]=arguments[r];return H.run("difference",t,n)}};return J}));</script>
 <script>
 'use strict';
-const VERSION = '0.12.1';
+const VERSION = '0.13.0';
 const $ = id => document.getElementById(id);
 const canvas = $('c'), g = canvas.getContext('2d'), desk = $('desk'), bar = $('bar');
+// The page is as big as the window at 100%, or bigger when something sticks out. The view is the part of it on the screen:
+// VX, VY is the place in the top left corner and Z the zoom. Everything is kept in places on the page, only drawing and the pointer go through the view.
+let PAGE = [desk.clientWidth, desk.clientHeight], Z = 1, VX = 0, VY = 0;
+const sc = n => n / Z; // a distance on the screen, as a distance on the page
+const view = () => [VX, VY, VX + sc(desk.clientWidth), VY + sc(desk.clientHeight)]; // left, top, right, bottom
 
 const TOOLS = [
   ['pen', 'Pen', 'P', '<path d="M4 20l1-5L16 4l4 4L9 19z"/>'],
@@ -251,10 +267,11 @@ const FILLS = [
   ['Hatch', 'hatch', '<path stroke-width="1.5" d="M4 11l7-7M4 18L18 4M7 20L20 7M14 20l6-6"/>'],
   ['Cross-hatch', 'cross', '<path stroke-width="1.5" d="M4 12l8-8M5 19L19 5M12 20l8-8M12 4l8 8M5 5l14 14M4 12l8 8"/>'],
   ['Light tint', 'tint', '<rect x="4" y="4" width="16" height="16" fill="currentColor" fill-opacity=".35" stroke="none"/>'],
+  ['Solid fill', 'solid', '<rect x="4" y="4" width="16" height="16" fill="currentColor" stroke="none"/>'],
 ];
 const FONTS = [['Segoe UI', 'system-ui, sans-serif'], ['Arial', 'sans-serif'], ['Verdana', 'sans-serif'], ['Georgia', 'serif'], ['Times New Roman', 'serif'],
   ['Consolas', 'monospace'], ['Comic Sans MS', 'cursive'], ['Segoe Print', 'cursive'], ['Impact', 'sans-serif']];
-const SIZES = [['Thin', 2, 6], ['Medium', 4, 10], ['Thick', 8, 16]];
+const SIZES = [['Fine line', 1, 4], ['Thin line', 2, 6], ['Medium line', 4, 10], ['Thick line', 8, 14], ['Extra thick line', 14, 19]], WIDTHS = [1, 2, 3, 4, 5, 6, 8, 10, 12, 16, 20, 30, 40];
 
 // Dark work area: colours are kept as they were chosen and only shown differently, so a sketch can go back and forth.
 let dark = false; try { dark = localStorage.getItem('sketchpad-dark') === '1'; } catch { }
@@ -271,6 +288,8 @@ function shown(c) {
   })());
 }
 let tool = 'pen', colour = COLOURS[1][1], size = 4, fill = '';
+let inking = 'line', fillInk = null; // which of the two colours the colour buttons change, and the fill colour: null is the same as the line
+const fillNow = () => fillInk || colour;
 let style = { font: 'Segoe UI', px: 26, bold: true, italic: false, across: 0, down: 0, outside: false }; // for new text
 // Items are never changed once made, so undo only has to remember lists of them.
 let items = [], past = [], future = [], draft = null, dirty = false;
@@ -299,21 +318,33 @@ const frontB = button(svg('<rect x="4" y="4" width="11" height="11" fill="curren
 const backB = button(svg('<path d="M4 4h11v5M9 15H4V4"/><rect x="9" y="9" width="11" height="11" fill="currentColor"/><path d="M4 4h11v11H4z" fill="var(--bar)"/>'), 'Send to back of its layer ([)', () => stack(false));
 const layersB = button(svg('<path d="M12 3l9 5-9 5-9-5zM3 12.5l9 5 9-5M3 17l9 5 9-5"/>'), 'Layers (Y)', () => showLayers($('layers').hidden));
 group('Colour', 'colours');
+const inkButtons = [['line', 'Line colour: the colours below change lines, outlines and text. Press X to switch', '<rect x="5" y="5" width="14" height="14" rx="1" stroke-width="5"/><path d="M1.5 1.5h21v21h-21zM8.5 8.5h7v7h-7z" stroke="#8a949f" stroke-width="1"/>'], ['fill', 'Fill colour: the colours below change fills. Click again to make it the same as the line. Press X to switch', '<rect x="2" y="2" width="20" height="20" rx="1" fill="currentColor" stroke="#8a949f" stroke-width="1"/>']]
+  .map(([id, name, icon]) => [id, button(svg(icon), name, () => setInking(id))]);
+/** Chooses between line and fill colour. Choosing fill once more makes it follow the line colour again. */
+function setInking(id) { if (id === 'fill' && inking === 'fill' && fillInk) { setFillColour(null); toast('The fill has the colour of the line again'); return; } inking = id; refresh(); }
+function setFillColour(v) { fillInk = v; if (v && !fill) fill = 'solid'; restyle(o => area(o) && (v || o.fill) ? { ...o, fill: o.fill || fill, fillColour: v || o.colour } : o); }
 const colourButtons = COLOURS.map(([name, value], i) => {
   const b = button(`<i style="background:${value}"></i>`, `${name} (${i + 1})`, () => setColour(value));
   b.className = 'colour'; return [value, b];
 });
 const any = document.createElement('label'); any.id = 'any'; any.innerHTML = '<i></i><input type="color" value="#8a2be2" aria-label="Any colour">'; part.append(any);
-any.lastChild.oninput = e => { colour = e.target.value; styleTyping(); refresh(); };
+any.lastChild.oninput = e => { if (inking === 'fill' && !typing) fillInk = e.target.value; else colour = e.target.value; styleTyping(); refresh(); };
 any.lastChild.onchange = e => setColour(e.target.value);
 group('Thickness', 'sizes');
+const setSize = v => { size = v; restyle(o => o.type === 'text' || o.type === 'image' ? o : { ...o, size }); };
 const sizeButtons = SIZES.map(([name, value, dot]) => {
-  const b = button(`<i style="width:${dot}px;height:${dot}px"></i>`, name, () => { size = value; restyle(o => o.type === 'text' || o.type === 'image' ? o : { ...o, size }); });
+  const b = button(`<i style="width:${dot}px;height:${dot}px"></i>`, `${name}: ${value} pixels`, () => setSize(value));
   b.className = 'size'; return [value, b];
 });
-group('Fill');
+const moreSizes = button('…', 'More thicknesses: from 0.5 to 200 pixels', () => showWidths($('widths').hidden)); moreSizes.className = 'size';
+const widthButtons = WIDTHS.map(v => [v, button(`<i style="height:${Math.min(v, 24)}px"></i>${v}`, `${v} pixel${v > 1 ? 's' : ''} thick`, () => setSize(v), $('widths'))]);
+$('widths').insertAdjacentHTML('beforeend', '<label>Other<input id="width" type="number" min="0.5" max="200" step="0.5" aria-label="Any thickness from 0.5 to 200 pixels, then Enter"></label>');
+$('width').onchange = e => { const v = Math.max(.5, Math.min(200, Math.round(e.target.valueAsNumber * 10) / 10)); if (v) setSize(v); e.target.value = size; };
+$('width').onkeydown = e => { if (e.key === 'Enter' || e.key === 'Escape') e.target.blur(); };
+function showWidths(on) { if (on) { showFiles(false); showPlaces(false); showGuides(false); showHolds(false); showZooms(false); } $('widths').hidden = !on; moreSizes.setAttribute('aria-expanded', on); }
+group('Fill', 'fills');
 const fillButtons = FILLS.map(([name, value, icon]) =>
-  [value, button(svg('<rect x="3" y="3" width="18" height="18" rx="2"/>' + icon), name, () => { fill = value; restyle(o => area(o) ? { ...o, fill, fillColour: o.fillColour || o.colour } : o); })]);
+  [value, button(svg('<rect x="3" y="3" width="18" height="18" rx="2"/>' + icon), name, () => { fill = value; restyle(o => area(o) ? { ...o, fill, fillColour: o.fill ? o.fillColour : fillInk || o.colour } : o); })]);
 group('Combine shapes');
 // The filled part of each symbol is what is left.
 const back = 'M3 3h12v12H3z', front = 'M9 9h12v12H9z', faint = d => `<path d="${d}" stroke-width="1.2" stroke-dasharray="2 2.5"/>`, solid = d => `<path d="${d}" fill="currentColor" fill-rule="evenodd" stroke-width="1"/>`;
@@ -372,36 +403,37 @@ const allGuides = on => setGuides(Object.fromEntries(GUIDES.map(([id]) => [id, o
 function toggleLive() { if (anyGuide()) allGuides(false); else if (anyGuide(kept)) setGuides(kept); else allGuides(true); }
 // Where 0,0 is. The grid starts there too: one of its crossings is here. It stays put until another place is chosen, so what is drawn stays on it.
 let FROM = [0, 0], siting = false; // siting is while a spot for it is being picked
-const pageMiddle = () => [canvas.offsetWidth / 2, canvas.offsetHeight / 2], startsAt = p => FROM[0] === p[0] && FROM[1] === p[1];
+const pageMiddle = () => [PAGE[0] / 2, PAGE[1] / 2], startsAt = p => FROM[0] === p[0] && FROM[1] === p[1];
 let yUp = false; // whether Y counts upwards, as in CAD, or downwards from the top
 const counted = (at, axis) => { const v = (at - FROM[axis]) * (axis && yUp ? -1 : 1); return +v.toFixed(1) || 0; }, uncounted = (v, axis) => FROM[axis] + v * (axis && yUp ? -1 : 1); // from a place on the sheet to its coordinate, and back
-const ANCHORS = ['Top left', 'Top middle', 'Top right', 'Middle left', 'Middle of the page', 'Middle right', 'Bottom left', 'Bottom middle', 'Bottom right'].map((name, i) => [name, i % 3 / 2, Math.floor(i / 3) / 2]), anchorAt = ([, across, down], [w, h] = [canvas.offsetWidth, canvas.offsetHeight]) => [w * across, h * down];
+const ANCHORS = ['Top left', 'Top middle', 'Top right', 'Middle left', 'Middle of the page', 'Middle right', 'Bottom left', 'Bottom middle', 'Bottom right'].map((name, i) => [name, i % 3 / 2, Math.floor(i / 3) / 2]), anchorAt = ([, across, down], [w, h] = [PAGE[0], PAGE[1]]) => [w * across, h * down];
 function startGrid(at) { site(false); FROM = at; refresh(); }
 function site(on) { if (siting === on) return; siting = on; if (on) { finishText(); showPlaces(false); } canvas.style.cursor = on ? 'crosshair' : cursorOf(tool); refresh(); }
 /** A corner, end or middle of something close by, otherwise the spot itself. */
 function gridSpot(x, y) {
-  let best = [x, y], near = 10;
+  let best = [x, y], near = sc(10);
   const spots = seen().flatMap(o => { const b = around([o]), xs = edges(b, 0), ys = edges(b, 1); return [...points(o).filter(p => !p.bend).map(p => p.at), ...xs.flatMap(a => ys.map(c => [a, c]))]; });
   for (const p of [...spots, pageMiddle()]) { const d = Math.hypot(p[0] - x, p[1] - y); if (d < near) { near = d; best = p; } }
   return best;
 }
 /** For placing 0,0 and the grid: also where guide lines cross each other or the edges and middles of the page. Otherwise it slides along a guide line. */
 function siteSpot(x, y) {
-  const lines = axis => rulersOn() ? rulers.filter(r => r.axis === axis).map(r => r.at) : [], [w, h] = [canvas.offsetWidth, canvas.offsetHeight], spots = [gridSpot(x, y)].filter(p => p[0] !== x || p[1] !== y);
+  const lines = axis => rulersOn() ? rulers.filter(r => r.axis === axis).map(r => r.at) : [], [w, h] = [PAGE[0], PAGE[1]], spots = [gridSpot(x, y)].filter(p => p[0] !== x || p[1] !== y);
   for (const a of [0, w / 2, w, ...lines(0)]) for (const b of [0, h / 2, h, ...lines(1)]) spots.push([a, b]);
-  let best = null, near = 10; for (const p of spots) { const d = Math.hypot(p[0] - x, p[1] - y); if (d < near) { near = d; best = p; } } if (best) return best;
-  const on = (v, axis) => lines(axis).reduce((a, r) => Math.abs(r - v) < Math.abs(a - v) || a === v && Math.abs(r - v) < 10 ? r : a, v); return [on(x, 0), on(y, 1)];
+  let best = null, near = sc(10); for (const p of spots) { const d = Math.hypot(p[0] - x, p[1] - y); if (d < near) { near = d; best = p; } } if (best) return best;
+  const on = (v, axis) => lines(axis).reduce((a, r) => Math.abs(r - v) < Math.abs(a - v) || a === v && Math.abs(r - v) < sc(10) ? r : a, v); return [on(x, 0), on(y, 1)];
 }
 const placeOfGrid = [...ANCHORS.map(a => button('<i></i>', `${a[0]} is 0,0`, () => startGrid(anchorAt(a)), $('anchors'))),
   button('Pick a spot', 'Then click where 0,0 should be. Guide lines, and corners, ends and middles of items attract it; hold Alt to place it freely', () => site(!siting), $('places'))];
 const upB2 = button('Y counts up', 'Count Y upwards, as in CAD programs, instead of downwards', () => { yUp = !yUp; refresh(); }, $('places'));
 let signsOn = false; // whether the page shows where X and Y are plus or minus. Goes off with the panel
 const signsB = button('<b style="font-family:Georgia,serif;font-style:italic">i</b>', 'Show on the page where X and Y are plus or minus. Press again to hide it', () => { signsOn = !signsOn; refresh(); }, $('places')); signsB.id = 'signs';
-desk.addEventListener('scroll', () => { if (signsOn) drawSoon(); });
+/** From here on, drawing is in places on the screen instead of on the page. */
+const onScreen = () => { const dpr = window.devicePixelRatio || 1; g.setTransform(dpr, 0, 0, dpr, 0, 0); };
 /** The directions from 0,0 and the signs in each part of the page, see-through and never in the picture. */
 function drawSigns() {
-  const [ox, oy] = FROM, l = desk.scrollLeft, t = desk.scrollTop, r = l + desk.clientWidth, b = t + desk.clientHeight, sign = v => v > 0 ? '+' : '−', colour = accent();
-  g.save(); g.globalAlpha = .6; g.strokeStyle = g.fillStyle = colour; g.lineWidth = 2; g.textAlign = 'center'; g.textBaseline = 'middle'; g.beginPath();
+  const ox = (FROM[0] - VX) * Z, oy = (FROM[1] - VY) * Z, l = 0, t = 0, r = desk.clientWidth, b = desk.clientHeight, sign = v => v > 0 ? '+' : '−', colour = accent();
+  g.save(); onScreen(); g.globalAlpha = .6; g.strokeStyle = g.fillStyle = colour; g.lineWidth = 2; g.textAlign = 'center'; g.textBaseline = 'middle'; g.beginPath();
   const arrow = (x, y, dx, dy) => { g.moveTo(dx ? ox : x, dx ? y : oy); g.lineTo(x, y); for (const s of [-1, 1]) { g.moveTo(x, y); g.lineTo(x - dx * 11 + dy * s * 7, y - dy * 11 + dx * s * 7); } };
   const inX = Math.max(l + 9, Math.min(r - 9, ox)), inY = Math.max(t + 9, Math.min(b - 9, oy)), ends = [[r - 4, inY, 1, 0], [l + 4, inY, -1, 0], [inX, b - 4, 0, 1], [inX, t + 4, 0, -1]].filter(([x, y, dx, dy]) => (dx ? (x - ox) * dx : (y - oy) * dy) > 40);
   for (const [x, y, dx, dy] of ends) if (dx ? oy >= t && oy <= b : ox >= l && ox <= r) arrow(x, y, dx, dy); g.stroke();
@@ -409,13 +441,13 @@ function drawSigns() {
     if (x2 - x < 60 || y2 - y < 30) continue; const px = Math.max(13, Math.min(34, (x2 - x) / 7, (y2 - y) / 2)); g.font = `700 ${px}px system-ui, sans-serif`;
     g.fillText(`${sign(sx)}X, ${sign(yUp ? -sy : sy)}Y`, (x + x2) / 2, (y + y2) / 2);
   }
-  g.restore(); if (ox >= l && ox <= r && oy >= t && oy <= b) tag('0,0', ox + (ox > r - 60 ? -26 : 26), oy + (oy > b - 40 ? -18 : 18), colour);
+  g.restore(); if (ox >= l && ox <= r && oy >= t && oy <= b) tag('0,0', FROM[0] + sc(ox > r - 60 ? -26 : 26), FROM[1] + sc(oy > b - 40 ? -18 : 18), colour);
 }
 /** The place of the pointer, or of the point it is about to set. */
 function tellPlace() { const p = hover && (landing() || hover), text = p ? `X ${Math.round(counted(p[0], 0))}  Y ${Math.round(counted(p[1], 1))}` : 'Grid position'; if ($('where').textContent !== text) $('where').textContent = text; }
-function showPlaces(on) { if (on) { showHolds(false); showFiles(false); showGuides(false); } $('places').hidden = !on; if (!on && signsOn) { signsOn = false; signsB.setAttribute('aria-pressed', false); drawSoon(); } $('where').setAttribute('aria-expanded', on); }
+function showPlaces(on) { if (on) { showZooms(false); showWidths(false); showHolds(false); showFiles(false); showGuides(false); } $('places').hidden = !on; if (!on && signsOn) { signsOn = false; signsB.setAttribute('aria-pressed', false); drawSoon(); } $('where').setAttribute('aria-expanded', on); }
 $('where').onclick = () => showPlaces($('places').hidden);
-function showGuides(on) { if (on) { showHolds(false); showFiles(false); showPlaces(false); } $('guides').hidden = $('rulers').hidden = !on; $('live').setAttribute('aria-expanded', on); }
+function showGuides(on) { if (on) { showZooms(false); showWidths(false); showHolds(false); showFiles(false); showPlaces(false); } $('guides').hidden = $('rulers').hidden = !on; $('live').setAttribute('aria-expanded', on); }
 $('live').onclick = () => showGuides($('guides').hidden);
 const allB = button('All', 'Turn all live guides on or off (R switches them quickly while drawing)', () => allGuides(!GUIDES.every(([id]) => show[id])), $('guides'));
 const guideButtons = GUIDES.map(([id, label, name]) => [id, button(label, name, () => setGuides({ ...show, [id]: !show[id] }), $('guides'))]);
@@ -427,7 +459,7 @@ function toggleSnap() { snapOn = !snapOn; if (snapOn && !grid && !rulersOn()) gr
 function snap(x, y) { return grab(x, y)?.at || toRulers([x, y], onGrid(x, y)); }
 function onGrid(x, y) {
   if (!toGrid()) return [x, y];
-  const [ox, oy] = FROM, to = p => { const [sx, sy] = crossing(p[0] - ox, p[1] - oy); return [sx + ox, sy + oy]; }, w = canvas.offsetWidth, h = canvas.offsetHeight; let at = to([x, y]);
+  const [ox, oy] = FROM, to = p => { const [sx, sy] = crossing(p[0] - ox, p[1] - oy); return [sx + ox, sy + oy]; }, w = PAGE[0], h = PAGE[1]; let at = to([x, y]);
   // Close to the edge the nearest crossing can be just off the page. Then it is the last one on it.
   if (x >= 0 && y >= 0 && x <= w && y <= h) { const [across, down] = grid === 'iso' ? [ACROSS, ISO] : [GRID, GRID]; for (let i = 0; i < 3 && (at[0] < 0 || at[1] < 0 || at[0] > w || at[1] > h); i++) { x += at[0] < 0 ? across / 2 : at[0] > w ? -across / 2 : 0; y += at[1] < 0 ? down / 2 : at[1] > h ? -down / 2 : 0; at = to([x, y]); } }
   return at;
@@ -495,28 +527,28 @@ const rulersOn = () => rulersShown && rulers.length > 0;
 function setRulers(next, chosen = null) { note(); past.push(items); future = []; items = [...items]; rulers = next; note(); ruler = chosen; refresh(); }
 function addRuler(axis) {
   if (rulersLocked) { toast('Guide lines are locked. Press Lock to unlock them first'); return; }
-  setTool('move'); rulersShown = true; if (!grid && !rulers.length) snapOn = true; const from = axis ? desk.scrollTop : desk.scrollLeft, view = axis ? desk.clientHeight : desk.clientWidth, long = axis ? canvas.offsetHeight : canvas.offsetWidth;
-  let at = [FROM[axis], long / 2].find(v => v > 0 && v < long && v >= from && v <= from + view) ?? from + view / 2; // through 0,0, unless that is on the edge or out of view
+  setTool('move'); rulersShown = true; if (!grid && !rulers.length) snapOn = true; const from = view()[axis], to = view()[axis + 2], long = axis ? PAGE[1] : PAGE[0];
+  let at = [FROM[axis], long / 2].find(v => v > 0 && v < long && v >= from && v <= to) ?? Math.max(0, Math.min(long, (from + to) / 2)); // through 0,0, unless that is on the edge or out of view
   while (rulers.some(r => r.axis === axis && Math.abs(r.at - at) < 1)) at += 40;
   const made = { axis, at }; setRulers([...rulers, made], made);
 }
 /** The guide line under the pointer, when it can be moved. */
 function rulerAt(x, y) {
-  if (rulersLocked || !rulersOn()) return null; let best = null, near = 6;
+  if (rulersLocked || !rulersOn()) return null; let best = null, near = sc(6);
   for (const r of rulers) { const d = Math.abs((r.axis ? y : x) - r.at); if (d < near) { near = d; best = r; } } return best;
 }
 /** Where a guide line being moved settles: on the edges or the middle of the page, then on the grid when snapping, otherwise on edges and middles of items. */
 function settleRuler(axis, at) {
-  const long = axis ? canvas.offsetHeight : canvas.offsetWidth; if (at < -6 || at > long + 6) return at; // on its way off the page
-  const page = [0, long / 2, long].find(v => Math.abs(v - at) < 6); if (page !== undefined) return page;
+  const long = axis ? PAGE[1] : PAGE[0]; if (at < -sc(6) || at > long + sc(6)) return at; // on its way off the page
+  const page = [0, long / 2, long].find(v => Math.abs(v - at) < sc(6)); if (page !== undefined) return page;
   if (toGrid()) { const step = grid === 'iso' ? axis ? ISO / 2 : ACROSS : GRID; const v = Math.round((at - FROM[axis]) / step) * step + FROM[axis]; return v < 0 ? v + step : v > long ? v - step : v; }
-  let best = at, near = 6; for (const v of seen().flatMap(o => edges(span(o, true), axis))) { const d = Math.abs(v - at); if (d < near) { near = d; best = v; } } return best;
+  let best = at, near = sc(6); for (const v of seen().flatMap(o => edges(span(o, true), axis))) { const d = Math.abs(v - at); if (d < near) { near = d; best = v; } } return best;
 }
-const offPage = r => r.at < 0 || r.at > (r.axis ? canvas.offsetHeight : canvas.offsetWidth);
+const offPage = r => r.at < 0 || r.at > (r.axis ? PAGE[1] : PAGE[0]);
 /** A point, put on a guide line that is close by. */
 function toRulers([x, y], [px, py] = [x, y]) {
   if (!toLines()) return [px, py]; const to = [px, py], from = [x, y];
-  for (const axis of [0, 1]) { let near = 6; for (const r of rulers) if (r.axis === axis) { const d = Math.abs(r.at - from[axis]); if (d < near) { near = d; to[axis] = r.at; } } }
+  for (const axis of [0, 1]) { let near = sc(6); for (const r of rulers) if (r.axis === axis) { const d = Math.abs(r.at - from[axis]); if (d < near) { near = d; to[axis] = r.at; } } }
   return to;
 }
 const onRuler = p => toLines() && rulers.some(r => r.at === p[r.axis]);
@@ -524,10 +556,10 @@ function drawRulers(w, h) {
   if (!rulersOn()) return; const hold = action?.ruler, b = isMoving() ? around(picked) : null;
   g.save(); g.strokeStyle = g.fillStyle = dark ? '#3cc8dd' : '#0088a0';
   for (const r of rulers) {
-    const now = hold && r === hold.was ? hold.now : r, a = now.axis; g.lineWidth = r === ruler || b && edges(b, a).some(e => Math.abs(e - now.at) < .01) ? 2.5 : 1.25; g.globalAlpha = hold && r === hold.was && offPage(now) ? .3 : 1;
+    const now = hold && r === hold.was ? hold.now : r, a = now.axis; g.lineWidth = r === ruler || b && edges(b, a).some(e => Math.abs(e - now.at) < .01) ? sc(2.5) : sc(1.25); g.globalAlpha = hold && r === hold.was && offPage(now) ? .3 : 1;
     g.beginPath(); if (a) { g.moveTo(0, now.at); g.lineTo(w, now.at); } else { g.moveTo(now.at, 0); g.lineTo(now.at, h); } g.stroke();
   }
-  g.restore(); if (hold && !offPage(hold.now)) { const { axis: a, at } = hold.now; tag(`${a ? 'Y' : 'X'} ${counted(at, a)}`, a ? 40 : at, a ? at : 26, dark ? '#3cc8dd' : '#007a90'); }
+  g.restore(); if (hold && !offPage(hold.now)) { const { axis: a, at } = hold.now; tag(`${a ? 'Y' : 'X'} ${counted(at, a)}`, a ? VX + sc(40) : at, a ? at : VY + sc(26), dark ? '#3cc8dd' : '#007a90'); }
 }
 const rulerButtons = [
   button(svg('<path d="M9 3v18M15 12h6M18 9v6"/>') + 'Upright', 'Add an upright guide line, then drag it into place', () => addTyped(0), $('rulers')),
@@ -549,7 +581,7 @@ const typedPlaces = () => ($('newat').value.replace(/[−–]/g, '-').match(/-?(
 function addRulers(list) {
   if (rulersLocked) { toast('Guide lines are locked. Press Lock to unlock them first'); return false; }
   const fits = list.filter(r => !offPage(r)), made = []; for (const r of fits) if (![...rulers, ...made].some(q => q.axis === r.axis && Math.abs(q.at - r.at) < .01)) made.push(r);
-  if (fits.length < list.length) { const r = list.find(offPage), a = r.axis, ends = [counted(0, a), counted(a ? canvas.offsetHeight : canvas.offsetWidth, a)].sort((p, q) => p - q); toast(`${a ? 'Y' : 'X'} ${counted(r.at, a)} is off the page, which goes from ${ends[0]} to ${ends[1]}. Grid position moves 0,0`); }
+  if (fits.length < list.length) { const r = list.find(offPage), a = r.axis, ends = [counted(0, a), counted(a ? PAGE[1] : PAGE[0], a)].sort((p, q) => p - q); toast(`${a ? 'Y' : 'X'} ${counted(r.at, a)} is off the page, which goes from ${ends[0]} to ${ends[1]}. Grid position moves 0,0`); }
   else if (!made.length && list.length) toast('Those guide lines are there already');
   if (!made.length) return false; if (rulers.length + made.length > 200) { toast('That is too many guide lines'); return false; }
   setTool('move'); rulersShown = true; if (!grid && !rulers.length) snapOn = true; setRulers([...rulers, ...made], made.length === 1 ? made[0] : null); return true;
@@ -559,10 +591,10 @@ $('newat').onkeydown = e => { if (e.key === 'Enter') addTyped(e.shiftKey ? 1 : 0
 $('newat').oninput = () => listTemplates();
 
 // Templates: sets of guide lines. The ready-made ones follow the size of the page, your own are kept as places from 0,0.
-const parts = list => () => [0, 1].flatMap(axis => list.map(v => ({ axis, at: v * (axis ? canvas.offsetHeight : canvas.offsetWidth) })));
+const parts = list => () => [0, 1].flatMap(axis => list.map(v => ({ axis, at: v * (axis ? PAGE[1] : PAGE[0]) })));
 const marginOf = () => Math.abs(typedPlaces()[0] || 40);
 const READY = [['Centre cross', parts([.5])], ['Thirds', parts([1 / 3, 2 / 3])], ['Quarters', parts([.25, .5, .75])], ['Golden ratio', parts([.381966, .618034])],
-  ['Margins', () => { const m = marginOf(); return [0, 1].flatMap(axis => [m, (axis ? canvas.offsetHeight : canvas.offsetWidth) - m].map(at => ({ axis, at }))); }],
+  ['Margins', () => { const m = marginOf(); return [0, 1].flatMap(axis => [m, (axis ? PAGE[1] : PAGE[0]) - m].map(at => ({ axis, at }))); }],
   ['Through 0,0', () => [0, 1].map(axis => ({ axis, at: FROM[axis] }))]];
 let ownSets = []; try { const was = JSON.parse(localStorage.getItem('sketchpad-templates') || '[]'); if (Array.isArray(was)) ownSets = was.filter(t => typeof t?.name === 'string' && Array.isArray(t.lines) && t.lines.every(l => (l?.[0] === 0 || l?.[0] === 1) && Number.isFinite(l[1]))).slice(0, 50); } catch { }
 $('rulers').insertAdjacentHTML('beforeend', '<select id="sets" aria-label="Add a set of guide lines, ready-made or your own"></select><button type="button" id="keepset" aria-label="Save the guide lines on the page as your own template">Save as template</button><input id="setname" type="text" maxlength="40" placeholder="Name, then Enter" aria-label="Name of the template. Enter saves it, Escape cancels" hidden>');
@@ -600,7 +632,7 @@ function toggleObjects() { setHolds(!objOn, Object.values(holding).some(Boolean)
 const objectsB = button('On', 'Snap to objects on or off (O)', toggleObjects, $('holds'));
 const holdButtons = HOLDS.map(([id, label, name]) => [id, button(label, name, () => setHolds(objOn || !holding[id], { ...holding, [id]: !objOn || !holding[id] }), $('holds'))]);
 const allHoldsB = button('All', 'Snap to all of these, or to none', () => { const all = objOn && HOLDS.every(([id]) => holding[id]); setHolds(!all, everyHold(!all)); }, $('holds'));
-function showHolds(on) { if (on) { showFiles(false); showPlaces(false); showGuides(false); } $('holds').hidden = !on; $('snaps').setAttribute('aria-expanded', on); }
+function showHolds(on) { if (on) { showZooms(false); showWidths(false); showFiles(false); showPlaces(false); showGuides(false); } $('holds').hidden = !on; $('snaps').setAttribute('aria-expanded', on); }
 $('snaps').onclick = () => showHolds($('holds').hidden);
 /** What an item offers to take hold of: its spots, and its lines as short straight pieces. Items never change, so this is worked out once. */
 const offers = new WeakMap();
@@ -643,13 +675,13 @@ function startOf() {
   return action?.item && ['line', 'arrow'].includes(action.item.type) ? points(action.item)[1 - action.point].at : null;
 }
 /** The spot to take hold of near a place, and its kind. Null when there is none. */
-function grab(x, y, reach = 10) {
+function grab(x, y, reach = sc(10)) {
   if (!objOn) return null; let best = null, near = reach; const from = startOf(), pieces = [];
   const offer = (kind, at) => { const d = Math.hypot(at[0] - x, at[1] - y); if (holding[kind] && (best ? d < near - 1e-6 : d <= near)) { near = d; best = { kind, at, d }; } };
   still().forEach(o => {
     const { spots, lines, oval, box: [l, t, r, b] } = offersOf(o); if (x < l - reach || x > r + reach || y < t - reach || y > b + reach) return;
     for (const s of spots) offer(s.kind, s.at);
-    for (const p of lines) for (let i = 0; i + 1 < p.length && pieces.length < 300; i++) if (toSegment(x, y, p[i], p[i + 1]) <= reach + .5) pieces.push({ a: p[i], b: p[i + 1], p, i });
+    for (const p of lines) for (let i = 0; i + 1 < p.length && pieces.length < 300; i++) if (toSegment(x, y, p[i], p[i + 1]) <= reach + sc(.5)) pieces.push({ a: p[i], b: p[i + 1], p, i });
     if (oval && from && oval.rx > 1 && oval.ry > 1) { // seen as a round circle of size 1, where touching is simple
       const u = (from[0] - oval.c[0]) / oval.rx, v = (from[1] - oval.c[1]) / oval.ry, far = Math.hypot(u, v);
       if (far > 1.001) for (const way of [-1, 1]) { const a = Math.atan2(v, u) + way * Math.acos(1 / far); offer('tangent', [oval.c[0] + oval.rx * Math.cos(a), oval.c[1] + oval.ry * Math.sin(a)]); }
@@ -675,9 +707,9 @@ function grabGroup(group, dx, dy) {
 const holdSign = { corner: 'M-7 -7H7V7H-7Z', mid: 'M0 -8L8 6H-8Z', centre: 'M-8 0a8 8 0 1 0 16 0a8 8 0 1 0 -16 0M-3 0H3M0 -3V3', quad: 'M0 -9L9 0L0 9L-9 0Z', cross: 'M-7 -7L7 7M-7 7L7 -7', perp: 'M-7 -8V7H8M-7 0H0V7', tangent: 'M-6 2a6 6 0 1 0 12 0a6 6 0 1 0 -12 0M-9 -4H9', near: 'M-7 -7H7L-7 7H7Z' };
 /** A sign for the kind of spot, with its name beside it. */
 function drawHold({ kind, at: [x, y] }) {
-  const colour = dark ? '#ffb454' : '#a14a00'; g.save(); g.translate(x, y); g.lineJoin = g.lineCap = 'round'; const sign = new Path2D(holdSign[kind]);
+  const colour = dark ? '#ffb454' : '#a14a00'; g.save(); g.translate(x, y); g.scale(1 / Z, 1 / Z); g.lineJoin = g.lineCap = 'round'; const sign = new Path2D(holdSign[kind]);
   for (const [c, w] of [[sheet(), 5], [colour, 2.25]]) { g.strokeStyle = c; g.lineWidth = w; g.stroke(sign); } g.restore();
-  const name = { corner: 'Corner', mid: 'Middle', centre: 'Centre', quad: 'Quarter', cross: 'Crossing', perp: 'Square on', tangent: 'Touching', near: 'On the line' }[kind]; const from = startOf(); tag(name, x + 50, y + (from && y > from[1] ? -22 : 22), colour); // away from the length of the line
+  const name = { corner: 'Corner', mid: 'Middle', centre: 'Centre', quad: 'Quarter', cross: 'Crossing', perp: 'Square on', tangent: 'Touching', near: 'On the line' }[kind]; const from = startOf(); tag(name, x + sc(50), y + sc(from && y > from[1] ? -22 : 22), colour); // away from the length of the line
 }
 
 // --- Style of the text, and of whatever is picked ---
@@ -704,8 +736,9 @@ function setStyles(some, stay) {
   if (typing) { if (!stay) typing.el.focus(); refresh(); } else restyle(o => o.type === 'text' ? 'across' in some || 'down' in some || 'outside' in some ? o : { ...o, ...some } : o.label && Object.keys(some).some(k => o.label[k] !== some[k]) ? { ...o, label: { ...o.label, ...some } } : o);
 }
 function setColour(value) {
+  if (inking === 'fill' && !typing) { setFillColour(value); return; }
   colour = value; styleTyping();
-  if (typing) { typing.el.focus(); refresh(); } else restyle(o => o.type === 'image' ? o : { ...o, colour, ...(o.fill && { fillColour: colour }), ...(o.label && o.label.colour === o.colour && colour !== o.colour && { label: { ...o.label, colour } }) }); // text in another colour than its shape keeps it
+  if (typing) { typing.el.focus(); refresh(); } else restyle(o => o.type === 'image' ? o : { ...o, colour, ...(o.fill && o.fillColour === o.colour && { fillColour: colour }), ...(o.label && o.label.colour === o.colour && colour !== o.colour && { label: { ...o.label, colour } }) }); // text in another colour than its shape keeps it
 }
 /** Changes the picked items, if there are any, as one step that can be undone. */
 function restyle(fn) {
@@ -740,6 +773,8 @@ const HELP = [
   ]],
   ['Colour, thickness and fill', [
     ['', 'Colours [1] to [6]', 'Click a colour, or press its number. The rainbow button offers any colour.'],
+    ['Line colour', 'Line and fill colour [X]', 'The open square is the line colour and the solid square the fill colour. Click one, or press [X], and the colours then change that one, also of what is picked. Choosing a fill colour fills shapes without a fill. The fill starts out the same as the line; click the solid square again to go back to that.'],
+    ['', 'Thickness', 'Five sizes on the toolbar. The button with the dots has more, and a box for any thickness from 0.5 to 200 pixels. It also changes what is picked.'],
     ['', 'Thickness', 'The three dots set thin, medium or thick lines.'],
     ['Hatch', 'Fills', 'Hatch, cross-hatch and light tint are used for new boxes and circles until you choose No fill.'],
     ['Fill a shape', 'Fill tool [F]', 'Click inside a box, circle or closed loop to fill it. With No fill chosen, it takes the fill away.'],
@@ -762,7 +797,8 @@ const HELP = [
     ['', 'Move freely', 'Hold [Alt] while dragging so the item does not settle on the grid or in line with others.'],
   ]],
   ['Copy, paste and duplicate', [
-    ['Copy what is picked', 'Copy what is picked [Ctrl+C]', 'Copies the picked items. With nothing picked, [Ctrl+C] copies the whole picture.'],
+    ['Copy what is picked', 'Copy what is picked [Ctrl+C]', 'Copies only the picked items: here as items, in other programs as a picture of just those. With nothing picked, [Ctrl+C] copies the whole picture.'],
+    ['', 'Cut [Ctrl+X]', 'Copies the picked items and takes them away. The first paste puts them back in the same place.'],
     ['Paste', 'Paste [Ctrl+V]', 'Pastes the items you copied here, or a picture from anywhere, such as a screenshot.'],
     ['Duplicate', 'Duplicate [Ctrl+D]', 'Makes a copy right beside the original, already picked and ready to drag.'],
     ['Copy the whole picture', 'Copy the whole picture', 'The wide Copy button always copies everything, for pasting into a chat, email or document. The grid and guides are never in it.'],
@@ -808,6 +844,16 @@ const HELP = [
     ['Rotate right', 'Quarter turns', 'Turns what is picked left or right by 90°.'],
     ['', 'Any angle', 'Type the degrees in Rotate by on the status bar and press [Enter]. A minus sign turns it left.'],
     ['', 'By hand', 'Drag the round yellow handle. Hold [Shift] for steps of 15°.'],
+  ]],
+  ['Finding your way', [
+    ['', 'What does this button do?', 'Hold the pointer over any button. A label shows its name, its shortcut key if it has one, and what it does. The status bar at the bottom says the same.'],
+  ]],
+  ['Zoom and pan', [
+    ['', 'Zoom', 'Hold [Ctrl] and turn the mouse wheel; it zooms in on the pointer. Or press [Ctrl +] and [Ctrl −]. From 10% to 1600%.'],
+    ['', 'Zoom choices', 'Click the percentage on the status bar. Fit drawing [0] shows everything drawn, Fit page the whole page, and Zoom to selection [Z] fills the window with what is picked. 100% [Ctrl+0] also puts the page back in its normal place.'],
+    ['', 'Move the view', 'Hold [Space] and drag, or drag with the middle mouse button; both work with any tool. Or press Pan on the status bar [H] and drag. The mouse wheel moves up and down, with [Shift] sideways, when part of the page is out of view.'],
+    ['', 'What stays the same', 'Sizes, coordinates, the grid size and everything you copy or save. Only the view changes. Snapping takes hold within the same distance on the screen, so zoom in to place things precisely.'],
+    ['', 'The darker area', 'That is beside the page. The page is as big as the window at 100% and grows when you draw past its right or bottom edge.'],
   ]],
   ['Grid and snapping', [
     ['Square grid', 'Square grid [G]', 'Shows or hides it.'],
@@ -865,9 +911,10 @@ const HELP = [
   ]],
   ['Keyboard shortcuts', [
     ['keys', '[P] [L] [A] [V]', 'Pen, line, arrow, curve'], ['keys', '[B] [C] [T]', 'Box, circle, text'], ['keys', '[F] [E]', 'Fill, eraser'], ['keys', '[M] [N]', 'Select and move, edit points'], ['keys', '[K]', 'Keep going with lines and curves'],
-    ['keys', '[G] [I] [S]', 'Square grid, isometric grid, snap'], ['keys', '[W]', 'Dimension'], ['keys', '[Y]', 'Layers'], ['keys', '[]] [[]', 'Bring to front, send to back'], ['keys', '[R]', 'Live guides off and on'], ['keys', '[D]', 'Dark work area'], ['keys', '[1] to [6]', 'Colours'],
+    ['keys', '[G] [I] [S]', 'Square grid, isometric grid, snap'], ['keys', '[W]', 'Dimension'], ['keys', '[Y]', 'Layers'], ['keys', '[]] [[]', 'Bring to front, send to back'], ['keys', '[R]', 'Live guides off and on'], ['keys', '[D]', 'Dark work area'], ['keys', '[1] to [6]', 'Colours'], ['keys', '[X]', 'Line or fill colour'],
+    ['keys', '[Ctrl] and the wheel', 'Zoom in and out'], ['keys', '[Ctrl +] [Ctrl −]', 'Zoom in, zoom out'], ['keys', '[Ctrl+0]', 'Back to 100%'], ['keys', '[0] [Z]', 'Fit the drawing, zoom to selection'], ['keys', '[H] or [Space]', 'Move the view'],
     ['keys', '[Shift] while drawing', 'Straight lines, squares and round circles'], ['keys', '[Alt] while placing', 'Anywhere, off the grid'], ['keys', '[Shift] and click', 'Pick more items or points'],
-    ['keys', '[Ctrl+Z] [Ctrl+Y]', 'Undo, redo'], ['keys', '[Ctrl+C] [Ctrl+V]', 'Copy, paste'], ['keys', '[Ctrl+D]', 'Duplicate what is picked'], ['keys', '[Ctrl+S] [Ctrl+O]', 'Save as PNG, open a SketchPad file'],
+    ['keys', '[Ctrl+Z] [Ctrl+Y]', 'Undo, redo'], ['keys', '[Ctrl+C] [Ctrl+V]', 'Copy, paste'], ['keys', '[Ctrl+X]', 'Cut'], ['keys', '[Ctrl+A]', 'Select everything'], ['keys', '[Ctrl+D]', 'Duplicate what is picked'], ['keys', '[Ctrl+S] [Ctrl+O]', 'Save as PNG, open a SketchPad file'],
     ['keys', '[Delete]', 'Remove what is picked, or the selected points'], ['keys', '[Esc]', 'Finish, close or let go'], ['keys', '[F1] or [?]', 'This help'],
   ]],
   ['Fixing problems', [
@@ -1025,7 +1072,7 @@ const TIPS = [ // the same kind of rows as in the help; the first one is for the
   ['Duplicate', 'Make copies', 'Pick something and press [Ctrl+D]. The copy is picked, ready to drag into place.'],
   ['Centre side', 'Right in the middle', 'Pick something, turn on Page, and press both centre buttons to put it in the middle of the page.'],
   ['Rotate right', 'Turn it exactly', 'Pick something, type the degrees in Rotate by on the status bar and press [Enter].'],
-  ['Fill a shape', 'Hatching', 'Press [F] and click inside a shape to hatch it. Cross-hatch and a light tint are on the toolbar too.'],
+  ['Fill a shape', 'Hatching', 'Press [F] and click inside a shape to hatch it. Cross-hatch, a light tint and a solid fill are on the toolbar too, and [X] lets you choose another colour for the fill.'],
   ['Dark work area', 'Easy on the eyes', 'Press [D] for a dark work area. Press it again to go back; your colours are kept.'],
   ['Open, save', 'Carry on tomorrow', 'The down arrow button saves a SketchPad file that you can open and change again later.'],
   ['Open, save', 'Into your CAD program', 'Export a DXF: 1 grid square becomes 10 mm.'],
@@ -1057,10 +1104,29 @@ const HOW = {
   text: 'Text: click where it should go, or inside a shape to write in it. Shift+click ignores the shape. Click text to change it', fill: 'Fill: click inside a box, a circle or a closed loop', eraser: 'Eraser: drag over what you want to remove. Pictures stay',
   move: 'Select and move: click something or drag a frame around it. Shift+click picks more. Double-click a shape to write in it',
   dim: 'Dimension: drag from one corner or end to the other. Shift keeps it straight, Alt places it anywhere',
+  hand: 'Hand: drag to move the view. Ctrl and the mouse wheel zooms',
   points: 'Edit points: click a line or shape, then drag its points. Double-click the line to add a point',
 };
 const howTo = () => HOW[tool] + (toGrid() && ['line', 'arrow', 'curve', 'box', 'circle'].includes(tool) ? '. Alt places the end off the grid' : toLines() && ['line', 'arrow', 'curve', 'box', 'circle'].includes(tool) ? '. Alt ignores the guide lines' : objOn && ['line', 'arrow', 'curve', 'box', 'circle'].includes(tool) ? '. Alt ignores other objects' : '');
 let pointed = null;
+// A label beside the button under the pointer: its name, its key and what it does.
+const isKey = /^(?:F\d+|[A-Z0-9\[\]]|Delete|Esc|Space|Enter|(?:Ctrl|Shift)(?:\+| and ).{1,2})$/;
+function hintParts(label) {
+  let key = ''; const text = label.replace(/ ?\(([^()]+)\)/g, (all, inside) => { const k = inside.split(/, | or /)[0]; if (key || !isKey.test(k)) return all; key = k.replace(' and ', ' '); return ''; });
+  const cut = text.search(/[.:] /), name = cut < 0 ? text : text.slice(0, cut), more = cut < 0 ? '' : text.slice(cut + 2); return { name, key, more: more && more[0].toUpperCase() + more.slice(1) };
+}
+let hintTimer, hintOver = null, hintGone = 0;
+function hint(b) {
+  if (b === hintOver) return; hintOver = b; clearTimeout(hintTimer); const h = $('whatis'); if (!h.hidden) { h.hidden = true; hintGone = performance.now(); }
+  const label = b?.getAttribute('aria-label'); if (label) hintTimer = setTimeout(showHint, performance.now() - hintGone < 300 ? 0 : 450, b, hintParts(label));
+}
+function showHint(b, { name, key, more }) {
+  if (!b.isConnected || pan || action) return; const h = $('whatis'), part = (tag, text) => { const e = document.createElement(tag); e.textContent = text; return e; };
+  h.replaceChildren(part('b', name)); if (key) h.append(part('kbd', key)); if (more) h.append(part('p', more)); h.hidden = false;
+  const r = (b.closest('#any') || b).getBoundingClientRect(), w = h.offsetWidth, t = h.offsetHeight, side = bar.contains(b), top = $('head').contains(b);
+  h.style.left = Math.max(6, Math.min(innerWidth - w - 6, side ? r.left - w - 10 : r.left + r.width / 2 - w / 2)) + 'px'; h.style.top = Math.max(6, Math.min(innerHeight - t - 6, side ? r.top + r.height / 2 - t / 2 : top ? r.bottom + 8 : r.top - t - 8)) + 'px';
+}
+for (const kind of ['pointerdown', 'keydown']) addEventListener(kind, () => { clearTimeout(hintTimer); $('whatis').hidden = true; }, true);
 const bends = o => o.type === 'curve' || o.type === 'path' && !o.straight;
 function tell() {
   if (pointed && !pointed.isConnected) pointed = null;
@@ -1073,8 +1139,8 @@ function tell() {
     : tool === 'points' && selected && marked().size ? `${marked().size} of ${points(selected).length} points selected: drag one to move ${marked().size > 1 ? 'them all' : 'it'}, Delete removes ${marked().size > 1 ? 'them' : 'it'}. Shift+click or drag a frame to select more`
     : tool === 'points' && selected ? `Drag a ${bends(selected) ? 'square to move a point, or a round handle to bend' : selected.type === 'box' ? 'corner. Shift keeps it a box' : selected.type === 'circle' ? 'point to stretch it' : 'point to move it'}. Double-click the line to add a point`.concat(toGrid() ? '. Alt places it off the grid' : toLines() ? '. Alt ignores the guide lines' : objOn ? '. Alt ignores other objects' : '') : howTo();
 }
-for (const place of [bar, $('words'), $('cell'), $('spin'), $('where'), $('pts'), $('look'), $('places'), $('files'), $('guides'), $('rulers'), $('ruler'), $('holds'), $('snaps'), $('layers'), $('live'), $('helpb'), $('ver')]) {
-  const over = e => { pointed = e.target.closest?.('button, input, select') || e.target.closest?.('#any')?.lastChild || null; tell(); }, out = () => { pointed = null; tell(); };
+for (const place of [bar, $('words'), $('cell'), $('spin'), $('where'), $('pts'), $('look'), $('places'), $('files'), $('guides'), $('rulers'), $('ruler'), $('holds'), $('snaps'), $('widths'), $('zooms'), $('zoom'), $('hand'), $('layers'), $('live'), $('helpb'), $('ver')]) {
+  const over = e => { pointed = e.target.closest?.('button, input, select') || e.target.closest?.('#any')?.lastChild || null; tell(); hint(pointed); }, out = () => { pointed = null; tell(); hint(null); };
   place.addEventListener('pointerover', over); place.addEventListener('pointerleave', out);
   place.addEventListener('focusin', e => { if (e.target.matches(':focus-visible')) over(e); }); place.addEventListener('focusout', out);
 }
@@ -1083,18 +1149,20 @@ function toggleDark() {
   dark = !dark; try { localStorage.setItem('sketchpad-dark', dark ? '1' : '0'); } catch { }
   styleTyping(); if (typing) typing.el.focus(); refresh();
 }
-const cursorOf = t => t === 'text' ? 'text' : t === 'move' ? 'move' : t === 'points' ? 'default' : 'crosshair';
-function setTool(t) { finishText(); siting = false; tool = t; selected = null; picked = []; if (t === 'fill' && !fill) fill = 'hatch'; canvas.style.cursor = cursorOf(t); refresh(); }
+const cursorOf = t => t === 'hand' ? 'grab' : t === 'text' ? 'text' : t === 'move' ? 'move' : t === 'points' ? 'default' : 'crosshair';
+function setTool(t) { finishText(); if (t === 'fill') inking = 'fill'; else if (tool === 'fill') inking = 'line'; siting = false; tool = t; selected = null; picked = []; if (t === 'fill' && !fill) fill = 'hatch'; canvas.style.cursor = cursorOf(t); refresh(); }
 function refresh() {
-  for (const [id, b] of toolButtons) b.setAttribute('aria-pressed', id === tool);
+  for (const [id, b] of toolButtons) b.setAttribute('aria-pressed', id === tool); $('hand').setAttribute('aria-pressed', tool === 'hand');
   keepB.setAttribute('aria-pressed', keepOn);
   document.documentElement.classList.toggle('dark', dark); darkB.setAttribute('aria-pressed', dark);
+  const ink = inking === 'fill' && !typing ? fillNow() : colour; for (const [id, b] of inkButtons) { b.setAttribute('aria-pressed', id === (typing ? 'line' : inking)); b.firstChild.style.color = shown(id === 'fill' ? fillNow() : colour); }
   colourButtons.forEach(([v, b], i) => {
-    b.setAttribute('aria-pressed', v === colour); b.firstChild.style.background = shown(v);
+    b.setAttribute('aria-pressed', v === ink); b.firstChild.style.background = shown(v);
     b.setAttribute('aria-label', `${COLOURS[dark && i % 5 === 0 ? 5 - i : i][0]} (${i + 1})`); // black and white trade places
   });
-  any.classList.toggle('on', !COLOURS.some(c => c[1] === colour));
-  for (const [v, b] of sizeButtons) b.setAttribute('aria-pressed', v === size);
+  any.classList.toggle('on', !COLOURS.some(c => c[1] === ink));
+  for (const [v, b] of sizeButtons) b.setAttribute('aria-pressed', v === size); for (const [v, b] of widthButtons) b.setAttribute('aria-pressed', v === size); if (document.activeElement !== $('width')) $('width').value = size;
+  { const odd = !SIZES.some(s => s[1] === size); moreSizes.setAttribute('aria-pressed', odd); if (moreSizes.textContent !== (odd ? String(size) : '…')) moreSizes.textContent = odd ? size : '…'; }
   for (const [v, b] of fillButtons) b.setAttribute('aria-pressed', v === fill);
   if (!grid && !rulers.length) snapOn = false; // nothing left to snap to
   if (!rulers.includes(ruler) || tool !== 'move' || picked.length) ruler = null;
@@ -1175,7 +1243,7 @@ function labelLines(o, room = labelRoom(o, 0)) {
 function paintLabel(c, o) {
   const { lines, w, h } = labelLines(o), room = labelRoom(o, h), l = o.label, x = room.align * room.wide / 2, from = x - w * (1 + room.align) / 2;
   c.save(); c.translate(room.x, room.y); c.rotate(l.angle || 0);
-  if (!l.outside && (o.fill === 'hatch' || o.fill === 'cross')) { c.fillStyle = l.colour === '#ffffff' ? shown('#111111') : sheet(); c.fillRect(from - 5, -h / 2, w + 10, h); } // or the hatching runs through the letters
+  if (!l.outside && (o.fill === 'hatch' || o.fill === 'cross' || o.fill === 'solid' && o.fillColour === l.colour)) { c.fillStyle = l.colour === '#ffffff' ? shown('#111111') : sheet(); c.fillRect(from - 5, -h / 2, w + 10, h); } // or the hatching runs through the letters
   c.fillStyle = shown(l.colour); c.font = fontOf(l); c.textBaseline = 'middle'; c.textAlign = ['left', 'center', 'right'][1 + room.align];
   lines.forEach((t, i) => c.fillText(t, x, -h / 2 + (i + .5) * lineHeight(l))); c.restore();
 }
@@ -1195,6 +1263,7 @@ function hostAt(x, y) {
 function paintFill(c, o) {
   const [l, t, r, b] = bounds(o), step = 9;
   c.save(); c.beginPath(); trace(c, o); c.strokeStyle = c.fillStyle = shown(o.fillColour);
+  if (o.fill === 'solid') { c.fill(); c.restore(); return; }
   if (o.fill === 'tint') { c.globalAlpha = .25; c.fill(); c.restore(); return; }
   c.clip();
   c.lineWidth = 1.5; c.beginPath();
@@ -1251,13 +1320,13 @@ function smooth(k, closed) {
 }
 function chained(knots, closed) {
   const straight = tool === 'line';
-  return { type: 'path', colour, size, straight, closed, path: straight ? knots : smooth(knots, closed), ...(closed && fill && { fill, fillColour: colour }) };
+  return { type: 'path', colour, size, straight, closed, path: straight ? knots : smooth(knots, closed), ...(closed && fill && { fill, fillColour: fillNow() }) };
 }
 const closes = () => chain.at && chain.knots.length > 2 && chain.at === chain.knots[0];
 /** Where the next point goes: on the first one when close to it, otherwise at the pointer. */
 function aim(e, x, y) {
   const k = chain.knots, last = k[k.length - 1];
-  if (k.length > 2 && Math.hypot(k[0][0] - x, k[0][1] - y) < 10) return k[0];
+  if (k.length > 2 && Math.hypot(k[0][0] - x, k[0][1] - y) < sc(10)) return k[0];
   if (free(e)) return [x, y];
   if (e.shiftKey) { const [dx, dy] = straighten(x - last[0], y - last[1]); return [last[0] + dx, last[1] + dy]; }
   return snap(x, y);
@@ -1383,7 +1452,7 @@ function swapSelected(now, at) {
 /** Adds a point where the line was double-clicked. */
 function addPointAt(x, y) {
   if (selected.type === 'dim') { toast('A dimension always has two points'); return; }
-  const o = loose(selected); let best = [12];
+  const o = loose(selected); let best = [sc(12)];
   outlines(o).forEach(({ p, closed }, r) => p.forEach((a, j) => {
     const b = p[j + 1] || (closed ? p[0] : null); if (!b) return;
     const d = toSegment(x, y, a, b), dx = b[0] - a[0], dy = b[1] - a[1];
@@ -1431,18 +1500,18 @@ $('addpt').onclick = addPoint; $('delpt').onclick = deletePoints;
 /** The number of the point under the pointer, or -1. */
 function pointAt(x, y) {
   if (!selected) return -1;
-  const near = points(selected).map((q, i) => [Math.hypot(q.at[0] - x, q.at[1] - y), i]).reduce((a, b) => b[0] < a[0] ? b : a, [12, -1]); return near[1];
+  const near = points(selected).map((q, i) => [Math.hypot(q.at[0] - x, q.at[1] - y), i]).reduce((a, b) => b[0] < a[0] ? b : a, [sc(12), -1]); return near[1];
 }
 function drawPoints(o) {
-  g.strokeStyle = accent(); g.lineWidth = 1;
-  if (o.type === 'curve') { g.setLineDash([4, 3]); g.beginPath(); g.moveTo(o.x, o.y); g.lineTo(o.ax, o.ay); g.moveTo(o.x2, o.y2); g.lineTo(o.bx, o.by); g.stroke(); g.setLineDash([]); }
-  if (o.type === 'path' && !o.straight) { g.setLineDash([4, 3]); g.beginPath(); o.path.forEach((q, i, p) => { if (i % 3) { const k = p[i % 3 === 1 ? i - 1 : i + 1]; g.moveTo(...k); g.lineTo(...q); } }); g.stroke(); g.setLineDash([]); }
-  g.lineWidth = 2;
+  g.strokeStyle = accent(); g.lineWidth = sc(1);
+  if (o.type === 'curve') { g.setLineDash([sc(4), sc(3)]); g.beginPath(); g.moveTo(o.x, o.y); g.lineTo(o.ax, o.ay); g.moveTo(o.x2, o.y2); g.lineTo(o.bx, o.by); g.stroke(); g.setLineDash([]); }
+  if (o.type === 'path' && !o.straight) { g.setLineDash([sc(4), sc(3)]); g.beginPath(); o.path.forEach((q, i, p) => { if (i % 3) { const k = p[i % 3 === 1 ? i - 1 : i + 1]; g.moveTo(...k); g.lineTo(...q); } }); g.stroke(); g.setLineDash([]); }
+  g.lineWidth = sc(2);
   const on = marked();
   points(o).forEach(({ at: [x, y], bend }, i) => { // selected ones are bigger and solid blue with a white rim
-    const r = on.has(i) ? 7 : 5; g.beginPath(); if (bend) g.arc(x, y, r + 2, 0, 7); else g.rect(x - r, y - r, 2 * r, 2 * r);
+    const r = sc(on.has(i) ? 7 : 5); g.beginPath(); if (bend) g.arc(x, y, r + sc(2), 0, 7); else g.rect(x - r, y - r, 2 * r, 2 * r);
     g.fillStyle = on.has(i) ? accent() : bend ? '#ffc107' : sheet(); g.fill(); g.stroke();
-    if (on.has(i)) { g.strokeStyle = sheet(); g.lineWidth = 1.5; g.beginPath(); if (bend) g.arc(x, y, r - .5, 0, 7); else g.rect(x - r + 2.5, y - r + 2.5, 2 * r - 5, 2 * r - 5); g.stroke(); g.strokeStyle = accent(); g.lineWidth = 2; }
+    if (on.has(i)) { g.strokeStyle = sheet(); g.lineWidth = sc(1.5); g.beginPath(); if (bend) g.arc(x, y, r - sc(.5), 0, 7); else g.rect(x - r + sc(2.5), y - r + sc(2.5), 2 * r - sc(5), 2 * r - sc(5)); g.stroke(); g.strokeStyle = accent(); g.lineWidth = sc(2); }
   });
 }
 const headLength = o => { const [a, b] = o.path ? o.path.slice(-2) : [[o.x, o.y], [o.x2, o.y2]]; return Math.min(8 + o.size * 4, Math.hypot(b[0] - a[0], b[1] - a[1])); };
@@ -1494,27 +1563,27 @@ const isMoving = () => !!action?.group && !action.turn && items !== action.befor
 /** The space several items take up, without the thickness of their lines. */
 const around = list => list.map(o => span(o, true)).reduce((a, b) => [Math.min(a[0], b[0]), Math.min(a[1], b[1]), Math.max(a[2], b[2]), Math.max(a[3], b[3])]);
 function fromMiddle() {
-  const [l, t, r, b] = around(picked), x = Math.round((l + r - canvas.offsetWidth) / 2), y = Math.round((t + b - canvas.offsetHeight) / 2);
+  const [l, t, r, b] = around(picked), x = Math.round((l + r - PAGE[0]) / 2), y = Math.round((t + b - PAGE[1]) / 2);
   return x || y ? `From the middle of the page: ${[x && `${Math.abs(x)} ${x > 0 ? 'right' : 'left'}`, y && `${Math.abs(y)} ${y > 0 ? 'down' : 'up'}`].filter(Boolean).join(', ')}` : 'In the middle of the page';
 }
 /** What a moving item can line up with: the edges and middles of the others, and the middle of the page. Axis 0 is across, 1 is down. */
-const targets = (others, axis) => [...others.flatMap(b => [b[axis], (b[axis] + b[axis + 2]) / 2, b[axis + 2]].map(at => ({ at, b }))), { at: (axis ? canvas.offsetHeight : canvas.offsetWidth) / 2, page: true }, ...(toLines() ? rulers.filter(r => r.axis === axis).map(r => ({ at: r.at, line: true })) : [])];
+const targets = (others, axis) => [...others.flatMap(b => [b[axis], (b[axis] + b[axis + 2]) / 2, b[axis + 2]].map(at => ({ at, b }))), { at: (axis ? PAGE[1] : PAGE[0]) / 2, page: true }, ...(toLines() ? rulers.filter(r => r.axis === axis).map(r => ({ at: r.at, line: true })) : [])];
 const edges = (b, axis) => [b[axis], (b[axis] + b[axis + 2]) / 2, b[axis + 2]];
 /** How far to shift to line up, when that is only a few pixels. */
 function pull(b, others, axis) {
-  let best = 6; for (const { at, page, line } of targets(others, axis)) if (line || (page ? show.centre : show.line)) for (const e of page ? [(b[axis] + b[axis + 2]) / 2] : edges(b, axis)) if (Math.abs(at - e) < Math.abs(best)) best = at - e; // for the page only its own middle counts
-  return Math.abs(best) < 6 ? best : 0;
+  let best = sc(6); for (const { at, page, line } of targets(others, axis)) if (line || (page ? show.centre : show.line)) for (const e of page ? [(b[axis] + b[axis + 2]) / 2] : edges(b, axis)) if (Math.abs(at - e) < Math.abs(best)) best = at - e; // for the page only its own middle counts
+  return Math.abs(best) < sc(6) ? best : 0;
 }
 const guideColour = () => dark ? '#ff7ad1' : '#c2188b';
-function tag(text, x, y, colour) {
-  g.save(); g.font = '600 13px system-ui, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; const w = g.measureText(text).width + 12;
-  x = Math.max(desk.scrollLeft + w / 2 + 2, Math.min(desk.scrollLeft + desk.clientWidth - w / 2 - 2, x)); y = Math.max(desk.scrollTop + 12, Math.min(desk.scrollTop + desk.clientHeight - 12, y));
+function tag(text, x, y, colour) { // for a place on the page, but always the same size and kept on the screen
+  g.save(); onScreen(); x = (x - VX) * Z; y = (y - VY) * Z; g.font = '600 13px system-ui, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; const w = g.measureText(text).width + 12;
+  x = Math.max(w / 2 + 2, Math.min(desk.clientWidth - w / 2 - 2, x)); y = Math.max(12, Math.min(desk.clientHeight - 12, y));
   g.fillStyle = colour; g.beginPath(); g.roundRect(x - w / 2, y - 10, w, 20, 5); g.fill(); g.fillStyle = dark ? '#171b21' : '#fff'; g.fillText(text, x, y + .5); g.restore();
 }
 /** The length of a line, beside its moving end. */
 function tagLine([x, y], [x2, y2]) {
   const long = Math.hypot(x2 - x, y2 - y); if (long < 1 || !show.size) return;
-  tag(String(Math.round(long)), x2 + (x2 - x) / long * 34, y2 + (y2 - y) / long * 24, accent());
+  tag(String(Math.round(long)), x2 + (x2 - x) / long * sc(34), y2 + (y2 - y) / long * sc(24), accent());
 }
 /** The directions in which lines leave from a spot. */
 function raysAt([x, y], list) {
@@ -1528,19 +1597,19 @@ function raysAt([x, y], list) {
 const between = (a, b) => Math.atan2(Math.sin(b - a), Math.cos(b - a));
 /** The angle at a spot between a line going one way and the nearest of some others, or else level to the right. Green at 45, 90 and so on. */
 function drawAngle([x, y], to, others) {
-  const long = Math.hypot(to[0] - x, to[1] - y); if (!show.angle || long < 12) return;
+  const long = Math.hypot(to[0] - x, to[1] - y); if (!show.angle || long < sc(12)) return;
   const a = Math.atan2(to[1] - y, to[0] - x), from = others.length ? others.reduce((p, q) => Math.abs(between(q, a)) < Math.abs(between(p, a)) ? q : p) : 0, by = between(from, a), size = Math.abs(by) * 180 / Math.PI;
-  const neat = Math.abs(size / 45 - Math.round(size / 45)) < .001, colour = neat ? dark ? '#3ccf70' : '#15883e' : dark ? '#ffb454' : '#a14a00', r = Math.max(14, Math.min(30, long * .6)), at = (w, d) => [x + d * Math.cos(w), y + d * Math.sin(w)];
-  g.save(); g.strokeStyle = colour; g.lineWidth = 1.5;
-  if (!others.length) { g.setLineDash([3, 3]); g.beginPath(); g.moveTo(x, y); g.lineTo(x + r + 22, y); g.stroke(); g.setLineDash([]); }
+  const neat = Math.abs(size / 45 - Math.round(size / 45)) < .001, colour = neat ? dark ? '#3ccf70' : '#15883e' : dark ? '#ffb454' : '#a14a00', r = Math.max(sc(14), Math.min(sc(30), long * .6)), at = (w, d) => [x + d * Math.cos(w), y + d * Math.sin(w)];
+  g.save(); g.strokeStyle = colour; g.lineWidth = sc(1.5);
+  if (!others.length) { g.setLineDash([sc(3), sc(3)]); g.beginPath(); g.moveTo(x, y); g.lineTo(x + r + sc(22), y); g.stroke(); g.setLineDash([]); }
   g.beginPath(); if (Math.abs(size - 90) < .05) { const k = r * .6, [p, q] = [at(from, k), at(a, k)]; g.moveTo(...p); g.lineTo(p[0] + q[0] - x, p[1] + q[1] - y); g.lineTo(...q); } else g.arc(x, y, r, from, a, by < 0); g.stroke(); g.restore();
-  const mid = from + by / 2, spot = size < 40 ? at(mid + Math.PI, 26) : at(mid, r + 20); // a narrow angle has no room inside, so then it goes behind the corner
+  const mid = from + by / 2, spot = size < 40 ? at(mid + Math.PI, sc(26)) : at(mid, r + sc(20)); // a narrow angle has no room inside, so then it goes behind the corner
   tag(`${+size.toFixed(1)}°`, ...spot, colour);
 }
 function tagSize(o) {
   if (!show.size) return;
   const [l, t, r, b] = span(o, true), w = Math.round(r - l), h = Math.round(b - t); if (!w && !h) return;
-  tag(o.type === 'circle' && Math.abs(r - l - b + t) < .5 ? `Ø ${w}` : `${w} × ${h}`, (l + r) / 2, b + o.size / 2 + 18, accent());
+  tag(o.type === 'circle' && Math.abs(r - l - b + t) < .5 ? `Ø ${w}` : `${w} × ${h}`, (l + r) / 2, b + o.size / 2 + sc(18), accent());
 }
 function drawMeasures() {
   const moving = isMoving(), shape = draft?.type === 'box' || draft?.type === 'circle';
@@ -1561,23 +1630,23 @@ function drawMeasures() {
 }
 /** Green lines through the page when something, or a whole group, is in the middle of it. Also after letting go, for as long as it is picked. */
 function drawMiddle(b, moving) {
-  const w = canvas.offsetWidth, h = canvas.offsetHeight, x = w / 2, y = h / 2, colour = dark ? '#3ccf70' : '#15883e', across = Math.abs(b[0] + b[2] - w) <= 1, down = Math.abs(b[1] + b[3] - h) <= 1;
-  g.save(); g.strokeStyle = colour; g.lineWidth = 1.5; g.beginPath();
+  const w = PAGE[0], h = PAGE[1], x = w / 2, y = h / 2, colour = dark ? '#3ccf70' : '#15883e', across = Math.abs(b[0] + b[2] - w) <= 1, down = Math.abs(b[1] + b[3] - h) <= 1;
+  g.save(); g.strokeStyle = colour; g.lineWidth = sc(1.5); g.beginPath();
   if (across) { g.moveTo(x, 0); g.lineTo(x, h); } if (down) { g.moveTo(0, y); g.lineTo(w, y); }
-  if (moving && !(across && down)) { g.moveTo(x - 9, y); g.lineTo(x + 9, y); g.moveTo(x, y - 9); g.lineTo(x, y + 9); } // a small cross to aim for
-  g.stroke(); if (across && down) { g.beginPath(); g.arc(x, y, 9, 0, 7); g.stroke(); } g.restore();
-  if (across) tag(down ? 'Page centre' : 'Centred left to right', x, 14, colour); else if (down) tag('Centred top to bottom', 84, y, colour);
+  if (moving && !(across && down)) { g.moveTo(x - sc(9), y); g.lineTo(x + sc(9), y); g.moveTo(x, y - sc(9)); g.lineTo(x, y + sc(9)); } // a small cross to aim for
+  g.stroke(); if (across && down) { g.beginPath(); g.arc(x, y, sc(9), 0, 7); g.stroke(); } g.restore();
+  if (across) tag(down ? 'Page centre' : 'Centred left to right', x, VY + sc(14), colour); else if (down) tag('Centred top to bottom', VX + sc(84), y, colour);
 }
 function drawGuides(b, moving) {
   const others = action.others ??= seen().filter(o => !moving || !picked.includes(o)).map(o => span(o, true)), colour = guideColour();
-  g.save(); g.strokeStyle = colour; g.lineWidth = 1;
+  g.save(); g.strokeStyle = colour; g.lineWidth = sc(1);
   const line = (axis, at, from, to) => { g.beginPath(); axis ? (g.moveTo(from, at), g.lineTo(to, at)) : (g.moveTo(at, from), g.lineTo(at, to)); g.stroke(); };
-  g.setLineDash([5, 4]);
+  g.setLineDash([sc(5), sc(4)]);
   if (show.line) for (const axis of [0, 1]) {
     const lines = new Map(), o = 1 - axis;
     for (const { at, b: other } of targets(others, axis).filter(t => t.b)) for (const e of edges(b, axis)) {
       if (Math.abs(at - e) > .5) continue; // the page and the guide lines are drawn elsewhere
-      const k = Math.round(at), had = lines.get(k) || [b[o] - 8, b[o + 2] + 8]; lines.set(k, [Math.min(had[0], other[o] - 8), Math.max(had[1], other[o + 2] + 8)]);
+      const k = Math.round(at), had = lines.get(k) || [b[o] - sc(8), b[o + 2] + sc(8)]; lines.set(k, [Math.min(had[0], other[o] - sc(8)), Math.max(had[1], other[o + 2] + sc(8))]);
     }
     for (const [at, [from, to]] of lines) line(axis, at, from, to);
   }
@@ -1591,75 +1660,73 @@ function drawGuides(b, moving) {
       if (gap > .5 && (!best || gap < best.gap)) best = { gap, at: (Math.max(q[o], b[o]) + Math.min(q[o + 2], b[o + 2])) / 2 };
     }
     if (!best) continue;
-    const from = b[near], to = from + best.gap * way, mid = (from + to) / 2; line(o, best.at, Math.min(from, to), Math.max(from, to)); for (const e of [from, to]) line(axis, e, best.at - 5, best.at + 5);
-    const aside = best.gap < 46 ? axis ? [26, 0] : [0, 18] : [0, 0]; tag(String(Math.round(best.gap)), (axis ? best.at : mid) + aside[0], (axis ? mid : best.at) + aside[1], colour);
+    const from = b[near], to = from + best.gap * way, mid = (from + to) / 2; line(o, best.at, Math.min(from, to), Math.max(from, to)); for (const e of [from, to]) line(axis, e, best.at - sc(5), best.at + sc(5));
+    const aside = best.gap < sc(46) ? axis ? [sc(26), 0] : [0, sc(18)] : [0, 0]; tag(String(Math.round(best.gap)), (axis ? best.at : mid) + aside[0], (axis ? mid : best.at) + aside[1], colour);
   }
   g.restore();
 }
 function drawLanding() {
   const at = landing(); landed = String(at); if (!at) return; const hold = !siting && grab(...at, .01); if (hold) { drawHold(hold); return; }
-  const ring = (r, colour, width) => { g.beginPath(); g.arc(...at, r, 0, 7); g.strokeStyle = colour; g.lineWidth = width; g.stroke(); };
-  ring(7, sheet(), 4); ring(7, accent(), 2); g.beginPath(); g.arc(...at, 3, 0, 7); g.fillStyle = accent(); g.fill();
+  const ring = (r, colour, width) => { g.beginPath(); g.arc(...at, sc(r), 0, 7); g.strokeStyle = colour; g.lineWidth = sc(width); g.stroke(); };
+  ring(7, sheet(), 4); ring(7, accent(), 2); g.beginPath(); g.arc(...at, sc(3), 0, 7); g.fillStyle = accent(); g.fill();
 }
 let sizeWas = [0, 0]; // of the page at the last drawing, to keep 0,0 of an empty sheet in its corner or middle when the window changes
 function draw() {
-  const shows = seen(), list = draft ? [...shows, draft] : shows; sizeWas = [canvas.offsetWidth, canvas.offsetHeight]; const dpr = window.devicePixelRatio || 1;
-  let w, h; const e = shows.length ? extent(shows, true) : [0, 0, 0, 0];
-  // After the window shrinks, the sheet stays big enough to scroll to everything on it. The edge of a thick line sticking out a little is no reason for scroll bars.
-  // The second time is for the room that a scroll bar takes.
-  for (let i = 0; i < 2; i++) {
-    w = desk.clientWidth; h = desk.clientHeight; if (e[2] > w + 12) w = Math.ceil(e[2]); if (e[3] > h + 12) h = Math.ceil(e[3]);
-    canvas.style.width = w + 'px'; canvas.style.height = h + 'px';
-  }
-  if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
-    canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr); canvas.style.width = w + 'px'; canvas.style.height = h + 'px';
-  }
-  g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, w, h);
+  const shows = seen(), list = draft ? [...shows, draft] : shows; sizeWas = [PAGE[0], PAGE[1]]; const dpr = window.devicePixelRatio || 1;
+  const e = shows.length ? extent(shows, true) : [0, 0, 0, 0], W = desk.clientWidth, H = desk.clientHeight;
+  // The page grows with what is on it. The edge of a thick line sticking out a little is no reason for that.
+  PAGE = [e[2] > W + 12 ? Math.ceil(e[2]) : W, e[3] > H + 12 ? Math.ceil(e[3]) : H]; const [w, h] = PAGE;
+  if (canvas.width !== Math.round(W * dpr) || canvas.height !== Math.round(H * dpr)) { canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr); }
+  canvas.style.width = W + 'px'; canvas.style.height = H + 'px';
+  g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H); const [vl, vt, vr, vb] = view();
+  if (vl < 0 || vt < 0 || vr > w + 1e-6 || vb > h + 1e-6) { g.fillStyle = dark ? '#0b0e12' : '#d3dae2'; g.fillRect(0, 0, W, H); g.clearRect(-VX * Z, -VY * Z, w * Z, h * Z); } // beside the page
+  g.setTransform(dpr * Z, 0, 0, dpr * Z, -VX * Z * dpr, -VY * Z * dpr);
   for (const o of list) if (o !== typing?.item) paint(g, o === typing?.host ? { ...o, label: null } : o);
   const [ox, oy] = FROM, first = (at, by) => { const r = at - Math.floor(at / by) * by; return r > .01 ? r : r + by; }; // the first line inside the sheet
+  let few = 1; while ((grid === 'iso' ? ISO : GRID) * few * Z < 5) few *= 2; // zoomed out: only every second, fourth... line, or it would be one grey area
   if (grid && dots) {
-    const iso = grid === 'iso', across = iso ? ACROSS : GRID, down = iso ? ISO : GRID, s = down < 12 ? 1.5 : 2.5;
+    const iso = grid === 'iso', across = (iso ? ACROSS : GRID) * few, down = (iso ? ISO : GRID) * few, s = sc(down * Z < 12 ? 1.5 : 2.5);
     g.fillStyle = dark ? 'rgba(150,195,240,.6)' : 'rgba(40,110,190,.55)'; g.beginPath();
     for (let i = Math.round((first(ox, across) - ox) / across); ox + i * across < w; i++) for (let y = first(oy + (iso && i % 2 ? down / 2 : 0), down); y < h; y += down) g.rect(ox + i * across - s / 2, y - s / 2, s, s);
     g.fill();
   } else if (grid) { // over everything, so it also shows on a pasted picture
-    g.strokeStyle = dark ? 'rgba(130,180,235,.2)' : 'rgba(40,110,190,.2)'; g.lineWidth = 1; g.beginPath();
-    for (let by = grid === 'iso' ? ACROSS : GRID, x = first(ox, by); x < w; x += by) { g.moveTo(x, 0); g.lineTo(x, h); }
-    if (grid === 'square') for (let y = first(oy, GRID); y < h; y += GRID) { g.moveTo(0, y); g.lineTo(w, y); }
-    else for (const slope of [Math.tan(Math.PI / 6), -Math.tan(Math.PI / 6)]) { const rise = w * slope; for (let y = first(oy - ox * slope, ISO) - Math.ceil(Math.max(0, rise) / ISO + 1) * ISO; y < h + Math.max(0, -rise); y += ISO) { g.moveTo(0, y); g.lineTo(w, y + rise); } }
+    g.strokeStyle = dark ? 'rgba(130,180,235,.2)' : 'rgba(40,110,190,.2)'; g.lineWidth = sc(1); const cell = GRID * few, slant = ISO * few; g.beginPath();
+    for (let by = grid === 'iso' ? ACROSS * few : cell, x = first(ox, by); x < w; x += by) { g.moveTo(x, 0); g.lineTo(x, h); }
+    if (grid === 'square') for (let y = first(oy, cell); y < h; y += cell) { g.moveTo(0, y); g.lineTo(w, y); }
+    else for (const slope of [Math.tan(Math.PI / 6), -Math.tan(Math.PI / 6)]) { const rise = w * slope; for (let y = first(oy - ox * slope, slant) - Math.ceil(Math.max(0, rise) / slant + 1) * slant; y < h + Math.max(0, -rise); y += slant) { g.moveTo(0, y); g.lineTo(w, y + rise); } }
     g.stroke();
   }
-  if (!startsAt([0, 0])) { g.strokeStyle = accent(); g.lineWidth = 1.5; g.beginPath(); g.moveTo(ox - 9, oy); g.lineTo(ox + 9, oy); g.moveTo(ox, oy - 9); g.lineTo(ox, oy + 9); g.stroke(); } // a small cross at 0,0
+  if (!startsAt([0, 0])) { g.strokeStyle = accent(); g.lineWidth = sc(1.5); g.beginPath(); g.moveTo(ox - sc(9), oy); g.lineTo(ox + sc(9), oy); g.moveTo(ox, oy - sc(9)); g.lineTo(ox, oy + sc(9)); g.stroke(); } // a small cross at 0,0
   drawRulers(w, h); if (signsOn) drawSigns();
   if (chain) {
     const { knots: k, at } = chain, shut = closes(), list = shut || !at ? k : [...k, at];
     if (list.length > 1) paint(g, chained(list, shut));
-    g.strokeStyle = accent(); g.fillStyle = sheet(); g.lineWidth = 2;
-    k.forEach(([x, y], i) => { const r = shut && !i ? 8 : 4; g.beginPath(); g.rect(x - r, y - r, 2 * r, 2 * r); g.fill(); g.stroke(); });
+    g.strokeStyle = accent(); g.fillStyle = sheet(); g.lineWidth = sc(2);
+    k.forEach(([x, y], i) => { const r = sc(shut && !i ? 8 : 4); g.beginPath(); g.rect(x - r, y - r, 2 * r, 2 * r); g.fill(); g.stroke(); });
   }
   if (selected && (tool === 'curve' || tool === 'points') && !draft) drawPoints(selected);
   if (!action?.turn) picked.forEach((o, i) => {
-    const [l, t, r, b] = bounds(o); g.strokeStyle = accent(); g.lineWidth = i || picked.length < 2 ? 1 : 2.5; g.setLineDash(i || picked.length < 2 ? [5, 4] : []);
-    g.strokeRect(l - 5, t - 5, r - l + 10, b - t + 10); g.setLineDash([]);
+    const [l, t, r, b] = bounds(o); g.strokeStyle = accent(); g.lineWidth = sc(i || picked.length < 2 ? 1 : 2.5); g.setLineDash(i || picked.length < 2 ? [sc(5), sc(4)] : []);
+    g.strokeRect(l - sc(5), t - sc(5), r - l + sc(10), b - t + sc(10)); g.setLineDash([]);
   });
   if (tool === 'move' && picked.length && !action?.frame) drawTurner();
-  if (action?.frame) { const [x, y, x2, y2] = action.frame; g.fillStyle = dark ? 'rgba(109,179,242,.16)' : 'rgba(28,93,153,.12)'; g.strokeStyle = accent(); g.lineWidth = 1; g.fillRect(x, y, x2 - x, y2 - y); g.strokeRect(x, y, x2 - x, y2 - y); }
-  drawMeasures(); drawLanding(); tellPlace();
+  if (action?.frame) { const [x, y, x2, y2] = action.frame; g.fillStyle = dark ? 'rgba(109,179,242,.16)' : 'rgba(28,93,153,.12)'; g.strokeStyle = accent(); g.lineWidth = sc(1); g.fillRect(x, y, x2 - x, y2 - y); g.strokeRect(x, y, x2 - x, y2 - y); }
+  drawMeasures(); drawLanding(); tellPlace(); placeTyping(); if ($('zoom').textContent !== `${Math.round(Z * 100)}%`) $('zoom').textContent = `${Math.round(Z * 100)}%`;
 }
 /** Where the round handle for rotating sits: above what is picked, or below or inside when there is no room. */
 function turner() {
   const [l, t, r, b] = extent(picked), x = (l + r) / 2;
-  return t > 45 ? [x, t - 31, t - 5] : b < canvas.offsetHeight - 45 ? [x, b + 31, b + 5] : [x, t + 31, t + 5];
+  const [, top, , bottom] = view(); return t - top > sc(45) || t > bottom ? [x, t - sc(31), t - sc(5)] : b < bottom - sc(45) ? [x, b + sc(31), b + sc(5)] : [x, t + sc(31), t + sc(5)];
 }
 function drawTurner() {
   const turn = action?.turn, [x, y, edge] = turn ? turn.at : turner();
-  g.save(); g.strokeStyle = accent(); g.lineWidth = 1;
+  g.save(); g.strokeStyle = accent(); g.lineWidth = sc(1);
   if (turn) { g.translate(...turn.centre); g.rotate(turn.by); g.translate(-turn.centre[0], -turn.centre[1]); }
   g.beginPath(); g.moveTo(x, turn ? turn.centre[1] : edge); g.lineTo(x, y); g.stroke();
-  g.beginPath(); g.arc(x, y, 7, 0, 7); g.fillStyle = '#ffc107'; g.lineWidth = 2; g.fill(); g.stroke(); g.restore();
+  g.beginPath(); g.arc(x, y, sc(7), 0, 7); g.fillStyle = '#ffc107'; g.lineWidth = sc(2); g.fill(); g.stroke(); g.restore();
   if (!turn) return;
-  const text = `${Math.round(turn.by * 180 / Math.PI)}°`; g.save(); g.font = '600 15px system-ui, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
-  g.fillStyle = dark ? '#e8edf2' : '#1d2733'; g.fillRect(turn.centre[0] - 26, turn.centre[1] - 13, 52, 26); g.fillStyle = dark ? '#1d2733' : '#fff'; g.fillText(text, ...turn.centre); g.restore();
+  const text = `${Math.round(turn.by * 180 / Math.PI)}°`; g.save(); g.translate(...turn.centre); g.scale(1 / Z, 1 / Z); g.font = '600 15px system-ui, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.fillStyle = dark ? '#e8edf2' : '#1d2733'; g.fillRect(-26, -13, 52, 26); g.fillStyle = dark ? '#1d2733' : '#fff'; g.fillText(text, 0, 0); g.restore();
 }
 let queued = false;
 function drawSoon() { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; draw(); }); } }
@@ -1677,7 +1744,7 @@ function inside(o, x, y) {
   g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.beginPath(); trace(g, o); const yes = g.isPointInPath(x, y); g.restore(); return yes;
 }
 function hits(o, x, y) {
-  const near = o.size / 2 + 7;
+  const near = o.size / 2 + sc(7);
   if (o.type === 'dim') { const { p, q } = dimParts(o), w = dimWords(o); return toSegment(x, y, p, q) <= near || Math.hypot(x - w.at[0], y - w.at[1]) <= o.px * .8; }
   if (o.fill && inside(o, x, y)) return true;
   if (o.type === 'shape') return o.rings.some(ring => ring.some((p, i) => toSegment(x, y, p, ring[(i + 1) % ring.length]) <= near));
@@ -1802,18 +1869,62 @@ function combine(op) {
 /** Lines up what is picked: with each other, or with the page if that is chosen or only one is picked. Axis 0 is across, 1 is down; at runs from 0 (left, top) to 1. */
 function align(axis, at) {
   const list = chosen(); if (!list.length) return;
-  const to = toPage || list.length < 2 ? [0, 0, canvas.offsetWidth, canvas.offsetHeight] : extent(list), want = to[axis] + (to[axis + 2] - to[axis]) * at;
+  const to = toPage || list.length < 2 ? [0, 0, PAGE[0], PAGE[1]] : extent(list), want = to[axis] + (to[axis + 2] - to[axis]) * at;
   restyle(o => { const b = bounds(o), d = want - b[axis] - (b[axis + 2] - b[axis]) * at; return Math.abs(d) < .01 ? o : axis ? moved(o, 0, d) : moved(o, d, 0); });
 }
 function removePicked() { const gone = picked; picked = []; change(items.filter(o => !gone.includes(o))); }
 
+// --- Zooming and moving the view. Nothing on the page changes ---
+
+const STEPS = [.1, .25, .33, .5, .67, .75, 1, 1.25, 1.5, 2, 3, 4, 6, 8, 12, 16];
+/** The page with everything on it, also what sticks out to the left or above. */
+function whole() { const s = seen(), e = s.length ? extent(s, true) : [0, 0, 0, 0]; return [Math.min(0, e[0]), Math.min(0, e[1]), Math.max(PAGE[0], e[2]), Math.max(PAGE[1], e[3])]; }
+function look(x, y, z = Z) {
+  Z = Math.max(STEPS[0], Math.min(STEPS.at(-1), z)); if (Math.abs(Z - 1) < .002) Z = 1;
+  const b = whole(), W = sc(desk.clientWidth), H = sc(desk.clientHeight), m = sc(80); // some of the page always stays on the screen
+  VX = Math.max(b[0] + m - W, Math.min(b[2] - m, x)); VY = Math.max(b[1] + m - H, Math.min(b[3] - m, y));
+  if (lastMove && hover) hover = place(lastMove); drawSoon();
+}
+/** Zooms so that the spot at sx, sy on the screen stays where it is. */
+function zoomTo(z, sx = desk.clientWidth / 2, sy = desk.clientHeight / 2) { const x = VX + sc(sx), y = VY + sc(sy); z = Math.max(STEPS[0], Math.min(STEPS.at(-1), z)); look(x - sx / z, y - sy / z, z); }
+const zoomStep = way => zoomTo((way > 0 ? STEPS.find(v => v > Z * 1.01) : STEPS.findLast(v => v < Z / 1.01)) ?? Z);
+function fit([l, t, r, b], most = 4) { const W = desk.clientWidth, H = desk.clientHeight, m = 40, z = Math.max(STEPS[0], Math.min(most, (W - 2 * m) / Math.max(1, r - l), (H - 2 * m) / Math.max(1, b - t))); look((l + r) / 2 - W / z / 2, (t + b) / 2 - H / z / 2, z); }
+function fitDrawing() { finishText(); const s = seen(); if (s.length) fit(extent(s, true)); else zoomHome(); }
+function fitPicked() { const list = picked.length ? picked : [selected].filter(Boolean); if (list.length) fit(extent(list, true), 8); else toast('First pick what to zoom in on'); }
+const zoomHome = () => look(0, 0, 1);
+const zoomButtons = [
+  button('−', 'Zoom out (Ctrl+−, or Ctrl and the mouse wheel)', () => zoomStep(-1), $('zooms')), button('+', 'Zoom in (Ctrl and +, or Ctrl and the mouse wheel)', () => zoomStep(1), $('zooms')),
+  button('100%', 'Back to 100%, with the page in its normal place (Ctrl+0)', zoomHome, $('zooms')), button('Fit drawing', 'Show everything that is drawn (0)', fitDrawing, $('zooms')),
+  button('Fit page', 'Show the whole page', () => fit(whole(), 1), $('zooms')), button('Zoom to selection', 'Fill the window with what is picked (Z)', fitPicked, $('zooms'))];
+function showZooms(on) { if (on) { showFiles(false); showPlaces(false); showGuides(false); showHolds(false); } $('zooms').hidden = !on; $('zoom').setAttribute('aria-expanded', on); }
+$('zoom').onclick = () => showZooms($('zooms').hidden); $('hand').onclick = () => setTool(tool === 'hand' ? 'move' : 'hand');
+desk.addEventListener('wheel', e => {
+  e.preventDefault(); const unit = e.deltaMode === 1 ? 33 : e.deltaMode === 2 ? desk.clientHeight : 1, r = desk.getBoundingClientRect();
+  if (e.ctrlKey || e.metaKey) { zoomTo(Z * Math.exp(-Math.max(-150, Math.min(150, e.deltaY * unit)) * .0016), e.clientX - r.left, e.clientY - r.top); return; }
+  let dx = e.deltaX * unit, dy = e.deltaY * unit; if (e.shiftKey && !dx) [dx, dy] = [dy, 0];
+  const b = whole(), v = view(); if (v[0] <= b[0] && v[2] >= b[2]) dx = 0; if (v[1] <= b[1] && v[3] >= b[3]) dy = 0; // all of it shows already
+  if (dx || dy) look(VX + sc(dx), VY + sc(dy));
+}, { passive: false });
+// Moving the view: the hand tool, Space, or the middle mouse button, whatever the tool is.
+let spaceDown = false, pan = null;
+const handles = () => { canvas.style.cursor = pan ? 'grabbing' : spaceDown || tool === 'hand' ? 'grab' : siting ? 'crosshair' : cursorOf(tool); };
+canvas.addEventListener('pointerdown', e => {
+  if (pan) { e.stopImmediatePropagation(); return; } if (action || !(e.button === 1 || e.button === 0 && (spaceDown || tool === 'hand'))) return;
+  e.preventDefault(); e.stopImmediatePropagation(); try { canvas.setPointerCapture(e.pointerId); } catch { }
+  pan = { id: e.pointerId, button: e.button, x: e.clientX, y: e.clientY, vx: VX, vy: VY }; handles();
+}, true);
+canvas.addEventListener('pointermove', e => { if (!pan) return; e.stopImmediatePropagation(); if (e.pointerId === pan.id) look(pan.vx + sc(pan.x - e.clientX), pan.vy + sc(pan.y - e.clientY)); }, true);
+for (const kind of ['pointerup', 'pointercancel']) canvas.addEventListener(kind, e => { if (!pan) return; e.stopImmediatePropagation(); if (e.pointerId === pan.id) { pan = null; handles(); } }, true);
+canvas.addEventListener('mousedown', e => { if (e.button === 1) e.preventDefault(); }); // or Windows starts scrolling by itself
+addEventListener('keyup', e => { if (e.key === ' ' && spaceDown) { spaceDown = false; handles(); } }); addEventListener('blur', () => { spaceDown = false; if (!pan) handles(); });
+
 // --- Pointer ---
 
 let action = null;
-const place = e => { const r = canvas.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+const place = e => { const r = canvas.getBoundingClientRect(); return [VX + sc(e.clientX - r.left), VY + sc(e.clientY - r.top)]; };
 canvas.addEventListener('pointerdown', e => {
   if (e.button !== 0 || action) return;
-  e.preventDefault(); showFiles(false); showGuides(false); showPlaces(false); showHolds(false);
+  e.preventDefault(); showFiles(false); showGuides(false); showPlaces(false); showHolds(false); showZooms(false); showWidths(false);
   if (document.activeElement.closest('#float, #status, #layers')) document.activeElement.blur(); // takes in a size just typed, and gives the shortcut keys back
   const [x, y] = place(e);
   if (siting) { startGrid(e.altKey ? [x, y] : siteSpot(x, y)); return; }
@@ -1830,7 +1941,7 @@ canvas.addEventListener('pointerdown', e => {
     action.chain = true; selected = null;
     if (chain) chain.at = aim(e, x, y); else chain = { knots: [snap(x, y)], at: null };
   }
-  else if (tool === 'move' && picked.length && Math.hypot(turner()[0] - x, turner()[1] - y) < 13) {
+  else if (tool === 'move' && picked.length && Math.hypot(turner()[0] - x, turner()[1] - y) < sc(13)) {
     action.group = picked; action.turn = { at: turner(), centre: middle(picked), by: 0 };
   }
   else if (tool === 'move' && !e.shiftKey && rulerAt(x, y) && [pickAt(x, y)].every(o => !o || o.type === 'image')) { const was = rulerAt(x, y); ruler = was; picked = []; action.ruler = { was, now: was }; }
@@ -1843,7 +1954,7 @@ canvas.addEventListener('pointerdown', e => {
   else if (tool === 'fill') {
     action = null; const o = live().findLast(o => inside(o, x, y));
     if (!o) toast('Click inside a box, a circle or a loop drawn with the pen');
-    else if ((o.fill || '') !== fill || fill && o.fillColour !== colour) change(items.map(i => i === o ? { ...o, fill, fillColour: colour } : i));
+    else if ((o.fill || '') !== fill || fill && o.fillColour !== fillNow()) change(items.map(i => i === o ? { ...o, fill, fillColour: fillNow() } : i));
     return;
   } else if ((tool === 'curve' || tool === 'points') && pointAt(x, y) >= 0) {
     const i = pointAt(x, y); action.item = selected; action.point = i; action.shift = e.shiftKey; action.had = marked();
@@ -1859,7 +1970,7 @@ canvas.addEventListener('pointerdown', e => {
   else {
     const [sx, sy] = snap(x, y); draft = { type: tool, colour, size, x: sx, y: sy, x2: sx, y2: sy };
     if (tool === 'curve') draft = straight(draft);
-    if (fill && (tool === 'box' || tool === 'circle')) { draft.fill = fill; draft.fillColour = colour; }
+    if (fill && (tool === 'box' || tool === 'circle')) { draft.fill = fill; draft.fillColour = fillNow(); }
   }
   refresh();
 });
@@ -1881,7 +1992,7 @@ canvas.addEventListener('pointermove', e => {
   const [x, y] = place(e);
   if (tool === 'pen' && draft) for (const p of (e.getCoalescedEvents?.() || []).concat(e)) {
     const q = place(p), last = draft.points[draft.points.length - 1];
-    if (Math.hypot(q[0] - last[0], q[1] - last[1]) >= 1.5) draft.points.push(q);
+    if (Math.hypot(q[0] - last[0], q[1] - last[1]) >= sc(1.5)) draft.points.push(q);
   } else if (draft) {
     const [sx, sy] = draft.type === 'dim' ? e.altKey ? [x, y] : dimSpot(x, y) : free(e) ? [x, y] : snap(x, y); let dx = sx - draft.x, dy = sy - draft.y;
     if (e.shiftKey && !free(e)) {
@@ -1892,7 +2003,7 @@ canvas.addEventListener('pointermove', e => {
     if (draft.type === 'curve') draft = straight(draft); else if (draft.type === 'dim') draft = dimSide(draft);
   } else if (tool === 'eraser') erase(x, y);
   else if (action.ruler) {
-    const { was, now } = action.ruler, by = was.axis ? y - action.y : x - action.x; if (now === was && Math.abs(by) < 3) return;
+    const { was, now } = action.ruler, by = was.axis ? y - action.y : x - action.x; if (now === was && Math.abs(by) < sc(3)) return;
     action.ruler.now = { axis: was.axis, at: e.altKey ? was.at + by : settleRuler(was.axis, was.at + by) }; tell();
   } else if (action.frame) {
     action.frame = [action.x, action.y, x, y];
@@ -1906,7 +2017,7 @@ canvas.addEventListener('pointermove', e => {
     const map = new Map(action.group.map(o => [o, by ? turned(o, by, [cx, cy]) : o]));
     items = action.before.map(o => map.get(o) || o); picked = action.group.map(o => map.get(o));
   } else if (action.group) {
-    if (items === action.before && Math.hypot(x - action.x, y - action.y) < 3) return;
+    if (items === action.before && Math.hypot(x - action.x, y - action.y) < sc(3)) return;
     let dx = x - action.x, dy = y - action.y;
     action.land = null;
     if (free(e)) { /* wherever the pointer is */ }
@@ -1923,7 +2034,7 @@ canvas.addEventListener('pointermove', e => {
     const map = new Map(action.group.map(o => [o, moved(o, dx, dy)]));
     items = action.before.map(o => map.get(o) || o); picked = action.group.map(o => map.get(o));
   } else if (action.item) {
-    if (items === action.before && Math.hypot(x - action.x, y - action.y) < 3) return;
+    if (items === action.before && Math.hypot(x - action.x, y - action.y) < sc(3)) return;
     const at = points(action.item)[action.point].at, go = [at[0] + x - action.x, at[1] + y - action.y], hold = free(e) ? null : grab(...go), to = free(e) ? go : hold?.at || snap(...go); action.land = hold?.at;
     selected = marksOf = shifted(action.item, [...marks], to[0] - at[0], to[1] - at[1], e.shiftKey);
     items = action.before.map(o => o === action.item ? selected : o);
@@ -1936,17 +2047,17 @@ function endStroke(e, keep) {
   if (action.chain) {
     action = null; const k = chain.knots, last = k[k.length - 1], at = chain.at;
     if (keep && closes()) { finishChain(true); return; }
-    if (keep && at && Math.hypot(at[0] - last[0], at[1] - last[1]) > 3) k.push(at);
+    if (keep && at && Math.hypot(at[0] - last[0], at[1] - last[1]) > sc(3)) k.push(at);
     chain.at = null; refresh(); return;
   }
   if (action.ruler) { const { was, now } = action.ruler; action = null; if (keep && offPage(now)) setRulers(rulers.filter(r => r !== was)); else if (keep && now.at !== was.at) setRulers(rulers.map(r => r === was ? now : r), now); else refresh(); return; }
   const { before, item, point, group, frame, had, shift, x, y } = action, d = draft; action = null; draft = null;
   let after = items; items = before;
-  if (d && keep && (d.type === 'pen' || Math.hypot(d.x2 - d.x, d.y2 - d.y) > 3)) { const made = onLayer(d); after = [...before, made]; if (d.type === 'curve') selected = made; }
+  if (d && keep && (d.type === 'pen' || Math.hypot(d.x2 - d.x, d.y2 - d.y) > sc(3))) { const made = onLayer(d); after = [...before, made]; if (d.type === 'curve') selected = made; }
   else if (d?.type === 'curve' && keep) selected = before.findLast(o => o.type === 'curve' && hits(o, x, y)); // a click picks a curve to bend
   if (item && !keep) { selected = item; mark(had); }
   if (item && keep && after === before) mark(!shift ? [point] : had.has(point) ? [...had].filter(i => i !== point) : [...had, point]); // a click: only this one, or with Shift on or off
-  if (tool === 'points' && frame && Math.hypot(frame[2] - x, frame[3] - y) < 3 && !had.size) showPoints(x, y);
+  if (tool === 'points' && frame && Math.hypot(frame[2] - x, frame[3] - y) < sc(3) && !had.size) showPoints(x, y);
   if (group && !keep) picked = group;
   if (keep && after !== before) change(after); else refresh();
 }
@@ -1964,14 +2075,13 @@ function startText(x, y, item, host) {
   if (old) { ({ colour } = old); style = { font: old.font, px: old.px, bold: old.bold, italic: old.italic, across: old.across || 0, down: old.down || 0, outside: !!old.outside }; t.value = old.text; }
   if (item) { ({ x, y } = item); }
   else if (!host) { [x, y] = snap(x, y - lineHeight(style) / 2); y = Math.max(0, y); }
-  t.style.left = x + 'px'; t.style.top = y + 'px'; if (item?.angle) t.style.transform = `rotate(${item.angle}rad)`;
   t.oninput = styleTyping;
   t.onkeydown = e => {
     if (e.key !== 'F1') e.stopPropagation();
     if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); finishText(); }
     if (e.key === 'Escape') { t.value = old ? old.text : ''; if (old) typing.cancel = true; finishText(); }
   };
-  if (host) { t.className = 'inside'; t.style.transform = `translate(-50%, -50%) rotate(${host.label?.angle || 0}rad)`; }
+  if (host) t.className = 'inside';
   typing = { el: t, x, y, item, host }; picked = [];
   desk.append(t); styleTyping(); t.focus(); t.select();
   // Going to the bars to change the font or colour is still part of typing.
@@ -1983,8 +2093,13 @@ function styleTyping() {
   const s = typing.el.style; s.font = fontOf(style); s.lineHeight = '1.25'; s.color = shown(colour);
   s.background = colour !== '#ffffff' ? '' : dark ? '#bbb' : '#555';
   if (typing.host) { const how = { ...style, angle: typing.host.label?.angle }; 
-    s.height = '0'; s.width = labelRoom(typing.host, 0, how).wide + 2 + 'px'; const h = typing.el.scrollHeight, room = labelRoom(typing.host, h, how); s.textAlign = ['left', 'center', 'right'][1 + room.align]; s.height = h + 'px'; s.left = room.x + 'px'; s.top = room.y + 'px'; return; }
-  s.width = s.height = '0'; s.width = typing.el.scrollWidth + 14 + 'px'; s.height = typing.el.scrollHeight + 'px';
+    s.height = '0'; s.width = labelRoom(typing.host, 0, how).wide + 2 + 'px'; const h = typing.el.scrollHeight, room = labelRoom(typing.host, h, how); s.textAlign = ['left', 'center', 'right'][1 + room.align]; s.height = h + 'px'; typing.x = room.x; typing.y = room.y; placeTyping(); return; }
+  s.width = s.height = '0'; s.width = typing.el.scrollWidth + 14 + 'px'; s.height = typing.el.scrollHeight + 'px'; placeTyping();
+}
+/** Keeps the box being typed in on its place when the view moves. */
+function placeTyping() {
+  if (!typing) return; const s = typing.el.style; s.left = (typing.x - VX) * Z + 'px'; s.top = (typing.y - VY) * Z + 'px';
+  s.transform = typing.host ? `translate(-50%, -50%) scale(${Z}) rotate(${typing.host.label?.angle || 0}rad)` : `scale(${Z}) rotate(${typing.item?.angle || 0}rad)`;
 }
 function finishText() {
   finishChain();
@@ -2017,7 +2132,7 @@ async function addPicture(file) {
   // Shown small enough to fit, but copied at full detail.
   const room = 20, k = Math.min(1 / (window.devicePixelRatio || 1), (desk.clientWidth - 2 * room) / img.width, (desk.clientHeight - 2 * room) / img.height);
   const w = img.width * k, h = img.height * k, n = items.filter(o => o.type === 'image').length * 24;
-  change([...items, onLayer({ type: 'image', img, x: room + n, y: room + n, w, h, size: 0, colour: '#000' })]);
+  change([...items, onLayer({ type: 'image', img, x: Math.max(0, VX) + room + n, y: Math.max(0, VY) + room + n, w, h, size: 0, colour: '#000' })]);
 }
 addEventListener('paste', e => {
   $('tipbox').close(); // a screenshot pasted straight away matters more
@@ -2041,11 +2156,17 @@ function addCopies(list, times, here) { // here: on the chosen layer, instead of
   const made = list.map(o => moved(here ? onLayer(o) : o, dx * times, dy * times));
   setTool('move'); picked = made; change([...items, ...made]);
 }
+/** Everything that shows and isn't locked. While editing points: all points of that item. */
+function pickAll() {
+  if (tool === 'points' && selected) { mark(points(selected).map((_, i) => i)); refresh(); return; }
+  setTool('move'); picked = [...live()]; if (!picked.length) toast(items.length ? 'Everything is on locked or hidden layers' : 'There is nothing to select yet'); refresh();
+}
 const inOrder = list => items.filter(o => list.includes(o)); // so what was in front stays in front
 function duplicate() { finishText(); const list = chosen(); if (list.length) addCopies(inOrder(list), 1); }
 function copyPicked() { finishText(); const list = chosen(); if (list.length) copy(inOrder(list)); }
+function cutPicked() { finishText(); const list = chosen(); if (!list.length) return; copy(inOrder(list)); held.times = -1; picked = []; change(items.filter(o => !list.includes(o))); } // the first paste puts it back in the same place
 function pasteHeld() { finishText(); const kinds = held.list.map(o => o.type === 'dim' ? 'dims' : active); if (kinds.every(id => canDraw(id))) addCopies(held.list, ++held.times, true); }
-/** The clipboard holds the whole picture after copying items here. That one means the items; any other is a new picture. */
+/** The clipboard holds a picture of the items after copying them here. That one means the items; any other is a new picture. */
 async function pastePicture(file) {
   if (held) {
     const size = await held.size, img = await createImageBitmap(file).catch(() => null);
@@ -2064,8 +2185,8 @@ async function pasteClick() {
 // --- Pictures out ---
 
 /** The sketch trimmed to what is on it, with a small white margin. */
-async function picture(type = 'image/png', clear = false) {
-  const shows = seen(), e = extent(shows, true), m = 16, w = e[2] - e[0] + 2 * m, h = e[3] - e[1] + 2 * m;
+async function picture(type = 'image/png', clear = false, shows = seen()) {
+  const e = extent(shows, true), m = 16, w = e[2] - e[0] + 2 * m, h = e[3] - e[1] + 2 * m;
   let k = Math.max(window.devicePixelRatio || 1, ...shows.filter(o => o.type === 'image').map(o => o.img.width / o.w));
   k = Math.min(k, 4000 / Math.max(w, h));
   const out = document.createElement('canvas'); out.width = Math.round(w * k); out.height = Math.round(h * k);
@@ -2076,14 +2197,14 @@ async function picture(type = 'image/png', clear = false) {
   const data = atob(out.toDataURL(type, .93).split(',')[1]);
   return new Blob([Uint8Array.from(data, ch => ch.charCodeAt(0))], { type });
 }
-/** Copies the whole picture. With a list, pasting here gives those items; anywhere else it still gives the picture. */
+/** Copies the whole picture. With a list, pasting here gives those items; anywhere else it gives a picture of only those. */
 async function copy(list) {
   finishText(); if (!items.length) return; if (!seen().length) { toast('Everything is on hidden layers, so there is nothing to copy'); return; }
-  const made = picture();
+  const made = picture('image/png', false, list || seen());
   held = list ? { list, times: 0, size: made.then(createImageBitmap).then(b => [b.width, b.height]).catch(() => null) } : null; away = false;
   try {
-    await navigator.clipboard.write([new ClipboardItem({ 'image/png': made })]); dirty = false;
-    toast(list ? `Copied ${list.length} item${list.length > 1 ? 's' : ''}. Ctrl+V adds ${list.length > 1 ? 'them' : 'it'} here; in the chat it gives the whole picture` : 'Copied. Paste it into the chat with Ctrl+V');
+    await navigator.clipboard.write([new ClipboardItem({ 'image/png': made })]); if (!list) dirty = false;
+    toast(list ? `Copied ${list.length} item${list.length > 1 ? 's' : ''}. Ctrl+V adds ${list.length > 1 ? 'them' : 'it'} here; in other programs it gives a picture of ${list.length > 1 ? 'them' : 'it'}` : 'Copied. Paste it into the chat with Ctrl+V');
   } catch { if (list) { toast('Copied. Use the Paste button to add it here'); return; } toast("The browser didn't allow copying. Use Save instead"); }
 }
 function download(blob, ending) {
@@ -2106,7 +2227,7 @@ async function save(kind = 'png') {
   download(blob, kind === 'clear' ? 'png' : kind); dirty = false;
   toast(`Saved to your Downloads folder${kind === 'dxf' ? '. 1 grid square is 10 mm' : ''}`);
 }
-function showFiles(on) { if (on) { showGuides(false); showPlaces(false); } $('files').hidden = !on; saveB.setAttribute('aria-expanded', on); }
+function showFiles(on) { if (on) { showHolds(false); showZooms(false); showWidths(false); showGuides(false); showPlaces(false); } $('files').hidden = !on; saveB.setAttribute('aria-expanded', on); }
 $('open').onclick = () => { showFiles(false); $('file').click(); };
 $('file').onchange = e => { const [file] = e.target.files; e.target.value = ''; if (file) openFile(file); };
 const exportButtons = Object.entries(EXPORTS).map(([kind, [label, name]]) => button(label, name, () => save(kind), $('files')));
@@ -2226,16 +2347,20 @@ function toast(text) { const t = $('toast'); t.textContent = text; t.classList.a
 
 addEventListener('keydown', e => {
   if (e.key === 'F1') { e.preventDefault(); if ($('help').open) { $('help').close(); return; } $('tipbox').close(); if (!covered() && !action) openHelp(); return; }
+  if (!covered() && (e.ctrlKey || e.metaKey) && !e.altKey && ['+', '=', '-', '0'].includes(e.key)) { e.preventDefault(); if (e.key === '0') zoomHome(); else zoomStep(e.key === '-' ? -1 : 1); return; }
+  if (e.key === ' ' && !covered() && !typing && !chain && !e.target.matches?.('select, input:not([type=color]), button:focus-visible')) { e.preventDefault(); if (!spaceDown) { spaceDown = true; if (!action) handles(); } return; }
   if (covered() || typing || action || e.altKey || e.target.matches?.('select, input:not([type=color])')) return;
   const k = e.key.toLowerCase();
   if (chain && (k === 'escape' || k === ' ' || k === 'enter')) { e.preventDefault(); finishChain(); return; }
   if (e.ctrlKey || e.metaKey) {
-    const run = k === 'z' ? (e.shiftKey ? redo : undo) : { y: redo, o: () => $('open').click(), c: () => picked.length || selected ? copyPicked() : copy(), d: duplicate, s: () => save() }[k];
+    const run = k === 'z' ? (e.shiftKey ? redo : undo) : { y: redo, o: () => $('open').click(), c: () => picked.length || selected ? copyPicked() : copy(), x: () => picked.length || selected ? cutPicked() : toast('First pick something to cut'), d: duplicate, s: () => save(), a: pickAll }[k];
     if (run) { e.preventDefault(); run(); }
     return;
   }
   if (k === 'escape' && siting) { site(false); return; }
   if (k === 'escape' && !$('places').hidden) { showPlaces(false); return; }
+  if (k === 'escape' && !$('widths').hidden) { showWidths(false); return; }
+  if (k === 'escape' && !$('zooms').hidden) { showZooms(false); showWidths(false); return; }
   if (k === 'escape' && !$('holds').hidden) { showHolds(false); return; }
   if (k === 'escape' && !$('guides').hidden) { showGuides(false); return; }
   if (k === 'escape' && !$('files').hidden) { showFiles(false); return; }
@@ -2247,10 +2372,10 @@ addEventListener('keydown', e => {
   if (k === 'enter' && tool === 'move' && picked.length === 1 && area(picked[0]) && !e.target.closest?.('button')) { e.preventDefault(); startText(0, 0, null, picked[0]); return; }
   if (k === '?') { e.preventDefault(); openHelp(); return; }
   const t = TOOLS.find(t => t[2].toLowerCase() === k), c = COLOURS[+k - 1];
-  if (t) setTool(t[0]); else if (c) setColour(c[1]); else if (k === 'g') setGrid('square'); else if (k === 'i') setGrid('iso'); else if (k === 's') toggleSnap(); else if (k === 'o') toggleObjects(); else if (k === 'k') toggleKeep(); else if (k === 'd') toggleDark(); else if (k === 'r') toggleLive(); else if (k === 'y') showLayers($('layers').hidden); else if (k === ']') stack(true); else if (k === '[') stack(false);
+  if (t) setTool(t[0]); else if (c) setColour(c[1]); else if (k === 'g') setGrid('square'); else if (k === 'i') setGrid('iso'); else if (k === 's') toggleSnap(); else if (k === 'o') toggleObjects(); else if (k === 'h') setTool('hand'); else if (k === 'x') { inking = inking === 'fill' ? 'line' : 'fill'; refresh(); } else if (k === '0') fitDrawing(); else if (k === 'z') fitPicked(); else if (k === 'k') toggleKeep(); else if (k === 'd') toggleDark(); else if (k === 'r') toggleLive(); else if (k === 'y') showLayers($('layers').hidden); else if (k === ']') stack(true); else if (k === '[') stack(false);
 });
 /** After the page changes size: on an empty one, 0,0 stays in the corner or middle that was chosen. Otherwise it stays where it is, so what is drawn keeps its place on the grid. */
-function resized(how) { const kept = !items.length && ANCHORS.find(a => startsAt(anchorAt(a, sizeWas))); how?.(); canvas.width = 0; canvas.style.width = canvas.style.height = '0'; draw(); if (kept) FROM = anchorAt(kept); refresh(); }
+function resized(how) { const kept = !items.length && ANCHORS.find(a => startsAt(anchorAt(a, sizeWas))); how?.(); draw(); if (kept) FROM = anchorAt(kept); refresh(); }
 addEventListener('resize', () => resized()); // so the old size doesn't leave scroll bars behind
 addEventListener('beforeunload', e => { if (dirty || chain) e.preventDefault(); });
 refresh();
