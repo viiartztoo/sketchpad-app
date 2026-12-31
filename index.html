@@ -24,7 +24,7 @@
   #bar .size, #bar .align button, #bar .last button, #bar .turn button, #bar .colours button, #bar .fills button { min-width: 0; padding: 0; }
   #bar button { height: 32px; }
   #bar > .last { margin-top: auto; }
-  @media (max-height: 1079px) { :root { --wide: 156px; } #bar > div, #bar > .last, #bar > .turn { grid-template-columns: repeat(4, 1fr); } #bar > .colours, #bar > .fills { grid-template-columns: repeat(5, 1fr); } #bar > .sizes { grid-template-columns: repeat(6, 1fr); } #bar > .align { grid-template-columns: repeat(6, 1fr); } #bar #page { grid-area: 1 / 4; } #page span { display: none; } #grid { grid-area: 2 / 4; } #iso { grid-area: 1 / 5; } #snap { grid-area: 2 / 5; } #objects { grid-area: 1 / 6; } #bar button { height: 32px; } }
+  @media (max-height: 1079px) { :root { --wide: 156px; } #bar > div, #bar > .last, #bar > .turn { grid-template-columns: repeat(4, 1fr); } #bar > .colours { grid-template-columns: repeat(5, 1fr); } #bar > .fills, #bar > .sizes { grid-template-columns: repeat(6, 1fr); } #bar > .align { grid-template-columns: repeat(6, 1fr); } #bar #page { grid-area: 1 / 4; } #page span { display: none; } #grid { grid-area: 2 / 4; } #iso { grid-area: 1 / 5; } #snap { grid-area: 2 / 5; } #objects { grid-area: 1 / 6; } #bar button { height: 32px; } }
   @media (max-height: 622px) { #bar button, #any { height: 27px; } #any { min-height: 0; } }
   @media (max-height: 566px) { #bar button, #any { height: 25px; } }
   @media (max-height: 535px) { #bar button, #any { height: 23px; } #bar > div { padding: 3px 0; } }
@@ -41,8 +41,13 @@
   #status { grid-area: 3 / 1 / 4 / 3; display: flex; align-items: center; gap: 16px; padding: 0 12px; background: var(--bar); border-top: 1px solid var(--line); font-size: 13px; white-space: nowrap; }
   #tip { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
   #ver { font-weight: 600; font-size: 14px; height: 25px; padding: 0 7px; color: #fff; }
-  #ver:hover { border-color: rgba(255,255,255,.45); }
-  #ver:focus-visible { outline-color: #fff; outline-offset: -2px; }
+  #topzoom { display: flex; gap: 2px; flex: none; }
+  #topzoom button { height: 25px; min-width: 30px; padding: 0 5px; color: #fff; font-size: 13px; }
+  #topzoom button:nth-child(2) { min-width: 54px; }
+  #topzoom svg { width: 18px; height: 18px; }
+  @media (max-width: 560px) { #owner { display: none; } }
+  #ver:hover, #topzoom button:hover { border-color: rgba(255,255,255,.45); }
+  #ver:focus-visible, #topzoom button:focus-visible { outline-color: #fff; outline-offset: -2px; }
   #ver img { width: 18px; height: 18px; border-radius: 4px; }
   #about { width: min(440px, calc(100vw - 32px)); max-height: calc(100vh - 24px); overflow: auto; padding: 22px 26px; border: 1px solid var(--line); border-radius: 16px; background: var(--bar); color: var(--ink); text-align: center; line-height: 1.5; box-shadow: 0 12px 50px rgba(0,0,0,.45); }
   #about::backdrop { background: rgba(0,0,0,.45); }
@@ -121,18 +126,24 @@
   #places #anchors button { height: 17px; min-width: 0; padding: 0; border-color: transparent; border-radius: 4px; }
   #anchors i { width: 6px; height: 6px; border-radius: 50%; background: currentColor; opacity: .6; }
   #anchors button[aria-pressed=true] i { opacity: 1; }
-  #spin button, #ruler button, #where, #pts button, #look button, #hand, #zoom, #snaps, #live, #helpb { height: 22px; margin-left: 6px; padding: 0 9px; border-color: var(--line); border-radius: 5px; }
+  #spin button, #ruler button, #where, #pts button, #look button, #unitb, #hand, #zoom, #snaps, #live, #helpb { height: 22px; margin-left: 6px; padding: 0 9px; border-color: var(--line); border-radius: 5px; }
   #status input { font: inherit; width: 58px; height: 22px; margin-left: 6px; padding: 0 4px; color: var(--ink); background: var(--desk); border: 1px solid var(--line); border-radius: 5px; }
   #desk { grid-area: 2 / 1; overflow: clip; position: relative; }
+  .scaled #desk { margin: 22px 0 0 22px; }
+  .scale, #corner { display: none; grid-area: 2 / 1; touch-action: none; }
+  .scaled .scale { display: block; }
+  #topscale { height: 22px; margin-left: 22px; align-self: start; cursor: s-resize; }
+  #leftscale { width: 22px; margin-top: 22px; justify-self: start; cursor: e-resize; }
+  .scaled #corner { display: flex; align-self: start; justify-self: start; width: 22px; min-width: 0; height: 22px; padding: 0; border-radius: 0; background: var(--bar); font-size: 10px; font-weight: 600; }
   canvas { display: block; background: var(--sheet); touch-action: none; cursor: crosshair; }
   #type { position: absolute; transform-origin: 0 0; margin: 0; padding: 0; border: 0; outline: 1px dashed var(--mark); background: rgba(255,255,255,.85); resize: none; overflow: hidden; white-space: pre; line-height: 1.25; }
   #type.inside { transform-origin: center; text-align: center; white-space: pre-wrap; overflow-wrap: normal; }
   #float { position: fixed; left: calc(50% - (var(--wide) + var(--side)) / 2); bottom: 44px; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 8px; }
   .panel { display: flex; align-items: center; gap: 4px; padding: 5px 8px; border-radius: 11px; background: var(--bar); border: 1px solid var(--line); box-shadow: 0 3px 14px rgba(0,0,0,.3); }
   .panel[hidden], #file { display: none !important; }
-  #files, #words, #guides, #places, #rulers, #holds, #zooms, #widths { flex-wrap: wrap; justify-content: center; max-width: calc(100vw - var(--wide) - var(--side) - 30px); width: max-content; }
-  #files span, #guides span, #places span, #rulers > span, #holds > span, #zooms > span, #widths > span { margin: 0 4px 0 12px; opacity: .75; }
-  #files button, #guides button, #places button, #rulers button, #holds button, #zooms button, #widths button { border-color: var(--line); padding: 0 11px; }
+  #files, #words, #guides, #places, #rulers, #holds, #zooms, #widths, #units, #strokes { flex-wrap: wrap; justify-content: center; max-width: calc(100vw - var(--wide) - var(--side) - 30px); width: max-content; }
+  #files span, #guides span, #places span, #rulers > span, #holds > span, #zooms > span, #widths > span, #units > span, #strokes > span:first-child { margin: 0 4px 0 12px; opacity: .75; }
+  #files button, #guides button, #places button, #rulers button, #holds button, #zooms button, #widths button, #units button, #strokes button { border-color: var(--line); padding: 0 11px; }
   .panel select, .panel input { font: inherit; height: 34px; padding: 0 8px; color: var(--ink); background: var(--desk); border: 1px solid var(--line); border-radius: 7px; }
   .panel option { font-size: 16px; }
   #placing { display: flex; gap: 2px; margin-left: 4px; padding-left: 8px; border-left: 1px solid var(--line); }
@@ -140,6 +151,16 @@
   #px { width: 68px; }
   #widths button { min-width: 40px; padding: 0 6px; flex-direction: column; gap: 2px; font-size: 11px; line-height: 1; height: 44px; }
   #widths i { width: 26px; border-radius: 2px; background: currentColor; }
+  #strokes button { padding: 0 7px; }
+  #strokes svg { width: 58px; height: 10px; }
+  #strokes > span:not(:first-child) { display: contents; }
+  #strokes label { margin-left: 10px; white-space: nowrap; }
+  #dashes { width: 96px; margin-left: 6px; }
+  #units label { margin-left: 10px; white-space: nowrap; }
+  #units label[hidden] { display: none; }
+  #squareis { width: 84px; margin: 0 6px; }
+  #status > #unitb { min-width: 38px; padding: 0 6px; }
+  @media (max-width: 1280px) { #status { gap: 8px; } }
   #widths label { margin-left: 8px; }
   #width { width: 68px; margin-left: 6px; }
   #newat { width: 104px; margin-left: 6px; }
@@ -161,11 +182,11 @@
 </style>
 </head>
 <body>
-<header id="head"><button type="button" id="ver" aria-label="About SketchPad"><img alt=""><span></span></button><span id="owner">© 2026 Rick Jara</span></header>
+<header id="head"><button type="button" id="ver" aria-label="About SketchPad"><img alt=""><span></span></button><div id="topzoom" role="group" aria-label="Zoom"></div><span id="owner">© 2026 Rick Jara</span></header>
 <div id="bar" role="toolbar" aria-label="Drawing tools"></div>
-<div id="desk"><canvas id="c"></canvas></div>
+<div id="desk"><canvas id="c"></canvas></div><canvas id="topscale" class="scale" aria-hidden="true"></canvas><canvas id="leftscale" class="scale" aria-hidden="true"></canvas><button type="button" id="corner" aria-label="Units and scale of the ruler">px</button>
 <aside id="layers" aria-label="Layers" hidden><h2>Layers</h2><div id="layerlist"></div><div id="layertools"></div></aside>
-<div id="status"><span id="tip"></span><span id="ruler" hidden><label><span id="rulername"></span><input id="rulerat" type="number" step="any" aria-label="Where the guide line is, in pixels from 0,0. Type a number and press Enter"></label><button type="button" id="rulerdel" aria-label="Remove this guide line (Delete)">Remove line</button></span><span id="pts" hidden><button type="button" id="addpt" aria-label="Add a point after the selected one. Double-clicking the line adds one right there">Add point</button><button type="button" id="delpt" aria-label="Delete the selected points (Delete)">Delete point</button></span><span id="spin" hidden><label>Rotate by<input id="deg" type="number" step="any" value="45" aria-label="Degrees to rotate by, then Enter. A minus sign turns it left"></label> °<button type="button" id="spinnow" aria-label="Rotate what is picked by this many degrees">Rotate</button></span><span id="look" hidden><button type="button" id="aslines" aria-label="Show the grid as lines">Lines</button><button type="button" id="asdots" aria-label="Show the grid as dots, one on each crossing">Dots</button></span><button type="button" id="where" aria-expanded="false" aria-label="Where the pointer is. Click to choose where 0,0 is. The grid starts there too"></button><button type="button" id="hand" aria-label="Hand: drag to move the view (H). Holding Space or the middle mouse button does the same with any tool">Pan</button><button type="button" id="zoom" aria-expanded="false" aria-label="Zoom. Click for the choices">100%</button><label id="cell" hidden>Grid size<input id="cellpx" type="number" min="5" max="200" step="5" aria-label="Grid size in pixels, 5 to 200"></label><button type="button" id="snaps" aria-expanded="false" aria-label="Snap to objects: choose what to take hold of, such as corners, middles and centres">Objects</button><button type="button" id="live" aria-expanded="false" aria-label="Add guide lines and lock them, or choose which live guides to show">Guides</button><button type="button" id="helpb" aria-label="Help: how everything works, with a search (F1)">Help</button></div>
+<div id="status"><span id="tip"></span><span id="ruler" hidden><label><span id="rulername"></span><input id="rulerat" type="number" step="any" aria-label="Where the guide line is, counted from 0,0. Type a number and press Enter"></label><button type="button" id="rulerdel" aria-label="Remove this guide line (Delete)">Remove line</button></span><span id="pts" hidden><button type="button" id="addpt" aria-label="Add a point after the selected one. Double-clicking the line adds one right there">Add point</button><button type="button" id="delpt" aria-label="Delete the selected points (Delete)">Delete point</button></span><span id="spin" hidden><label>Rotate by<input id="deg" type="number" step="any" value="45" aria-label="Degrees to rotate by, then Enter. A minus sign turns it left"></label> °<button type="button" id="spinnow" aria-label="Rotate what is picked by this many degrees">Rotate</button></span><span id="look" hidden><button type="button" id="aslines" aria-label="Show the grid as lines">Lines</button><button type="button" id="asdots" aria-label="Show the grid as dots, one on each crossing">Dots</button></span><button type="button" id="where" aria-expanded="false" aria-label="Where the pointer is. Click to choose where 0,0 is. The grid starts there too"></button><button type="button" id="unitb" aria-expanded="false" aria-label="Units: pixels, mm, cm, m, inches or feet, and the scale">px</button><button type="button" id="hand" aria-label="Hand: drag to move the view (H). Holding Space or the middle mouse button does the same with any tool">Pan</button><button type="button" id="zoom" aria-expanded="false" aria-label="Zoom. Click for the choices">100%</button><label id="cell" hidden>Grid size<input id="cellpx" type="number" min="5" max="200" step="5" aria-label="Grid size: how far apart the lines are, from 5 to 200 pixels"></label><button type="button" id="snaps" aria-expanded="false" aria-label="Snap to objects: choose what to take hold of, such as corners, middles and centres">Objects</button><button type="button" id="live" aria-expanded="false" aria-label="Add guide lines and lock them, or choose which live guides to show">Guides</button><button type="button" id="helpb" aria-label="Help: how everything works, with a search (F1)">Help</button></div>
 <dialog id="about" aria-labelledby="aboutname">
   <img id="logo" alt="The SketchPad logo: a ring-bound sketch pad with a square, a circle and a curve, and a pencil" src="data:image/webp;base64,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">
   <h1 id="aboutname">SketchPad</h1>
@@ -176,7 +197,7 @@
   <div id="more"><button type="button" aria-expanded="false" aria-controls="pc" aria-label="What it does on this computer">On this PC</button><button type="button" aria-expanded="false" aria-controls="license" aria-label="MIT License">MIT License</button><button type="button" aria-expanded="false" aria-controls="libraries" aria-label="Libraries by others">Libraries by others</button></div>
   <div id="pc" class="small box" hidden>
     <p><b>Nothing is installed.</b> SketchPad is one web page, opened from a file or from a website. It runs inside the browser and stops when you close the tab.</p>
-    <p><b>What stays behind:</b> six small settings in the browser (your guide line templates, dark work area, grid as lines or dots, which live guides are on, what Snap to objects takes hold of, and the last tip shown). Clearing the browser's site data removes them. Like any page, it can also be in your browsing history.</p>
+    <p><b>What stays behind:</b> nine small settings in the browser (whether the ruler shows, your own line styles, the units with their scale and the dimension colour, your guide line templates, dark work area, grid as lines or dots, which live guides are on, what Snap to objects takes hold of, and the last tip shown). Clearing the browser's site data removes them. Like any page, it can also be in your browsing history.</p>
     <p><b>Your sketches</b> are only in memory until you save or copy them. Saved files go to your Downloads folder. Closing the tab without saving loses the sketch.</p>
     <p><b>Your sketches are not sent anywhere.</b> Everything is drawn on this computer. Opened from a file, SketchPad works without internet. Opened from a website, that site (GitHub, for the online copy) sees that the page was visited, as with any website.</p>
     <p><b>Browser:</b> made for and tested in up-to-date Chrome and Microsoft Edge. Others may work but are not tested.</p>
@@ -205,7 +226,7 @@
   <div id="helptext" tabindex="-1"></div>
 </dialog>
 <div id="whatis" aria-hidden="true" hidden></div>
-<div id="float"><div id="widths" class="panel" role="group" aria-label="Line thickness" hidden><span>Thickness</span></div><div id="zooms" class="panel" role="group" aria-label="Zoom" hidden><span>Zoom</span></div><div id="holds" class="panel" role="group" aria-label="Snap to objects" hidden><span>Snap to objects</span></div><div id="rulers" class="panel" role="group" aria-label="Guide lines" hidden><span>Guide lines</span></div><div id="places" class="panel" role="group" aria-label="Where 0,0 is" hidden><span>0,0 is at</span><div id="anchors"></div></div><div id="guides" class="panel" role="group" aria-label="Live guides" hidden><span>Live guides</span></div><div id="files" class="panel" role="group" aria-label="Open, save and export" hidden><button type="button" id="open" aria-label="Open a SketchPad file (Ctrl+O)">Open…</button><span>Save as</span><input type="file" id="file" accept=".sketchpad" aria-label="SketchPad file to open" hidden></div>
+<div id="float"><div id="strokes" class="panel" role="group" aria-label="Line style" hidden><span>Line style</span></div><div id="units" class="panel" role="group" aria-label="Units" hidden><span>Units</span></div><div id="widths" class="panel" role="group" aria-label="Line thickness" hidden><span>Thickness</span></div><div id="zooms" class="panel" role="group" aria-label="Zoom" hidden><span>Zoom</span></div><div id="holds" class="panel" role="group" aria-label="Snap to objects" hidden><span>Snap to objects</span></div><div id="rulers" class="panel" role="group" aria-label="Guide lines" hidden><span>Guide lines</span></div><div id="places" class="panel" role="group" aria-label="Where 0,0 is" hidden><span>0,0 is at</span><div id="anchors"></div></div><div id="guides" class="panel" role="group" aria-label="Live guides" hidden><span>Live guides</span></div><div id="files" class="panel" role="group" aria-label="Open, save and export" hidden><button type="button" id="open" aria-label="Open a SketchPad file (Ctrl+O)">Open…</button><span>Save as</span><input type="file" id="file" accept=".sketchpad" aria-label="SketchPad file to open" hidden></div>
   <div id="words" class="panel" role="toolbar" aria-label="Text style" hidden>
     <select id="font" aria-label="Font"></select>
     <input id="px" type="number" min="8" max="300" aria-label="Text size">
@@ -238,7 +259,7 @@
     ***************************************************************************** */function t(t,e){var n,r,i,o,s={label:0,sent:function(){if(1&i[0])throw i[1];return i[1]},trys:[],ops:[]};return o={next:l(0),throw:l(1),return:l(2)},"function"==typeof Symbol&&(o[Symbol.iterator]=function(){return this}),o;function l(o){return function(l){return function(o){if(n)throw new TypeError("Generator is already executing.");for(;s;)try{if(n=1,r&&(i=2&o[0]?r.return:o[0]?r.throw||((i=r.return)&&i.call(r),0):r.next)&&!(i=i.call(r,o[1])).done)return i;switch(r=0,i&&(o=[2&o[0],i.value]),o[0]){case 0:case 1:i=o;break;case 4:return s.label++,{value:o[1],done:!1};case 5:s.label++,r=o[1],o=[0];continue;case 7:o=s.ops.pop(),s.trys.pop();continue;default:if(!(i=s.trys,(i=i.length>0&&i[i.length-1])||6!==o[0]&&2!==o[0])){s=0;continue}if(3===o[0]&&(!i||o[1]>i[0]&&o[1]<i[3])){s.label=o[1];break}if(6===o[0]&&s.label<i[1]){s.label=i[1],i=o;break}if(i&&s.label<i[2]){s.label=i[2],s.ops.push(o);break}i[2]&&s.ops.pop(),s.trys.pop();continue}o=e.call(t,s)}catch(t){o=[6,t],r=0}finally{n=i=0}if(5&o[0])throw o[1];return{value:o[0]?o[1]:void 0,done:!0}}([o,l])}}}var e=function(t,e){this.next=null,this.key=t,this.data=e,this.left=null,this.right=null};function n(t,e){return t>e?1:t<e?-1:0}function r(t,n,r){for(var i=new e(null,null),o=i,s=i;;){var l=r(t,n.key);if(l<0){if(null===n.left)break;if(r(t,n.left.key)<0){var h=n.left;if(n.left=h.right,h.right=n,null===(n=h).left)break}s.left=n,s=n,n=n.left}else{if(!(l>0))break;if(null===n.right)break;if(r(t,n.right.key)>0){h=n.right;if(n.right=h.left,h.left=n,null===(n=h).right)break}o.right=n,o=n,n=n.right}}return o.right=n.left,s.left=n.right,n.left=i.right,n.right=i.left,n}function i(t,n,i,o){var s=new e(t,n);if(null===i)return s.left=s.right=null,s;var l=o(t,(i=r(t,i,o)).key);return l<0?(s.left=i.left,s.right=i,i.left=null):l>=0&&(s.right=i.right,s.left=i,i.right=null),s}function o(t,e,n){var i=null,o=null;if(e){var s=n((e=r(t,e,n)).key,t);0===s?(i=e.left,o=e.right):s<0?(o=e.right,e.right=null,i=e):(i=e.left,e.left=null,o=e)}return{left:i,right:o}}function s(t,e,n,r,i){if(t){r(e+(n?"└── ":"├── ")+i(t)+"\n");var o=e+(n?"    ":"│   ");t.left&&s(t.left,o,!1,r,i),t.right&&s(t.right,o,!0,r,i)}}var l=function(){function l(t){void 0===t&&(t=n),this._root=null,this._size=0,this._comparator=t}return l.prototype.insert=function(t,e){return this._size++,this._root=i(t,e,this._root,this._comparator)},l.prototype.add=function(t,n){var i=new e(t,n);null===this._root&&(i.left=i.right=null,this._size++,this._root=i);var o=this._comparator,s=r(t,this._root,o),l=o(t,s.key);return 0===l?this._root=s:(l<0?(i.left=s.left,i.right=s,s.left=null):l>0&&(i.right=s.right,i.left=s,s.right=null),this._size++,this._root=i),this._root},l.prototype.remove=function(t){this._root=this._remove(t,this._root,this._comparator)},l.prototype._remove=function(t,e,n){var i;return null===e?null:0===n(t,(e=r(t,e,n)).key)?(null===e.left?i=e.right:(i=r(t,e.left,n)).right=e.right,this._size--,i):e},l.prototype.pop=function(){var t=this._root;if(t){for(;t.left;)t=t.left;return this._root=r(t.key,this._root,this._comparator),this._root=this._remove(t.key,this._root,this._comparator),{key:t.key,data:t.data}}return null},l.prototype.findStatic=function(t){for(var e=this._root,n=this._comparator;e;){var r=n(t,e.key);if(0===r)return e;e=r<0?e.left:e.right}return null},l.prototype.find=function(t){return this._root&&(this._root=r(t,this._root,this._comparator),0!==this._comparator(t,this._root.key))?null:this._root},l.prototype.contains=function(t){for(var e=this._root,n=this._comparator;e;){var r=n(t,e.key);if(0===r)return!0;e=r<0?e.left:e.right}return!1},l.prototype.forEach=function(t,e){for(var n=this._root,r=[],i=!1;!i;)null!==n?(r.push(n),n=n.left):0!==r.length?(n=r.pop(),t.call(e,n),n=n.right):i=!0;return this},l.prototype.range=function(t,e,n,r){for(var i=[],o=this._comparator,s=this._root;0!==i.length||s;)if(s)i.push(s),s=s.left;else{if(o((s=i.pop()).key,e)>0)break;if(o(s.key,t)>=0&&n.call(r,s))return this;s=s.right}return this},l.prototype.keys=function(){var t=[];return this.forEach((function(e){var n=e.key;return t.push(n)})),t},l.prototype.values=function(){var t=[];return this.forEach((function(e){var n=e.data;return t.push(n)})),t},l.prototype.min=function(){return this._root?this.minNode(this._root).key:null},l.prototype.max=function(){return this._root?this.maxNode(this._root).key:null},l.prototype.minNode=function(t){if(void 0===t&&(t=this._root),t)for(;t.left;)t=t.left;return t},l.prototype.maxNode=function(t){if(void 0===t&&(t=this._root),t)for(;t.right;)t=t.right;return t},l.prototype.at=function(t){for(var e=this._root,n=!1,r=0,i=[];!n;)if(e)i.push(e),e=e.left;else if(i.length>0){if(e=i.pop(),r===t)return e;r++,e=e.right}else n=!0;return null},l.prototype.next=function(t){var e=this._root,n=null;if(t.right){for(n=t.right;n.left;)n=n.left;return n}for(var r=this._comparator;e;){var i=r(t.key,e.key);if(0===i)break;i<0?(n=e,e=e.left):e=e.right}return n},l.prototype.prev=function(t){var e=this._root,n=null;if(null!==t.left){for(n=t.left;n.right;)n=n.right;return n}for(var r=this._comparator;e;){var i=r(t.key,e.key);if(0===i)break;i<0?e=e.left:(n=e,e=e.right)}return n},l.prototype.clear=function(){return this._root=null,this._size=0,this},l.prototype.toList=function(){return function(t){var n=t,r=[],i=!1,o=new e(null,null),s=o;for(;!i;)n?(r.push(n),n=n.left):r.length>0?n=(n=s=s.next=r.pop()).right:i=!0;return s.next=null,o.next}(this._root)},l.prototype.load=function(t,n,r){void 0===n&&(n=[]),void 0===r&&(r=!1);var i=t.length,o=this._comparator;if(r&&f(t,n,0,i-1,o),null===this._root)this._root=h(t,n,0,i),this._size=i;else{var s=function(t,n,r){var i=new e(null,null),o=i,s=t,l=n;for(;null!==s&&null!==l;)r(s.key,l.key)<0?(o.next=s,s=s.next):(o.next=l,l=l.next),o=o.next;null!==s?o.next=s:null!==l&&(o.next=l);return i.next}(this.toList(),function(t,n){for(var r=new e(null,null),i=r,o=0;o<t.length;o++)i=i.next=new e(t[o],n[o]);return i.next=null,r.next}(t,n),o);i=this._size+i,this._root=u({head:s},0,i)}return this},l.prototype.isEmpty=function(){return null===this._root},Object.defineProperty(l.prototype,"size",{get:function(){return this._size},enumerable:!0,configurable:!0}),Object.defineProperty(l.prototype,"root",{get:function(){return this._root},enumerable:!0,configurable:!0}),l.prototype.toString=function(t){void 0===t&&(t=function(t){return String(t.key)});var e=[];return s(this._root,"",!0,(function(t){return e.push(t)}),t),e.join("")},l.prototype.update=function(t,e,n){var s=this._comparator,l=o(t,this._root,s),h=l.left,u=l.right;s(t,e)<0?u=i(e,n,u,s):h=i(e,n,h,s),this._root=function(t,e,n){return null===e?t:(null===t||((e=r(t.key,e,n)).left=t),e)}(h,u,s)},l.prototype.split=function(t){return o(t,this._root,this._comparator)},l.prototype[Symbol.iterator]=function(){var e,n,r;return t(this,(function(t){switch(t.label){case 0:e=this._root,n=[],r=!1,t.label=1;case 1:return r?[3,6]:null===e?[3,2]:(n.push(e),e=e.left,[3,5]);case 2:return 0===n.length?[3,4]:[4,e=n.pop()];case 3:return t.sent(),e=e.right,[3,5];case 4:r=!0,t.label=5;case 5:return[3,1];case 6:return[2]}}))},l}();function h(t,n,r,i){var o=i-r;if(o>0){var s=r+Math.floor(o/2),l=t[s],u=n[s],f=new e(l,u);return f.left=h(t,n,r,s),f.right=h(t,n,s+1,i),f}return null}function u(t,e,n){var r=n-e;if(r>0){var i=e+Math.floor(r/2),o=u(t,e,i),s=t.head;return s.left=o,t.head=t.head.next,s.right=u(t,i+1,n),s}return null}function f(t,e,n,r,i){if(!(n>=r)){for(var o=t[n+r>>1],s=n-1,l=r+1;;){do{s++}while(i(t[s],o)<0);do{l--}while(i(t[l],o)>0);if(s>=l)break;var h=t[s];t[s]=t[l],t[l]=h,h=e[s],e[s]=e[l],e[l]=h}f(t,e,n,l,i),f(t,e,l+1,r,i)}}const c=(t,e)=>t.ll.x<=e.x&&e.x<=t.ur.x&&t.ll.y<=e.y&&e.y<=t.ur.y,p=(t,e)=>{if(e.ur.x<t.ll.x||t.ur.x<e.ll.x||e.ur.y<t.ll.y||t.ur.y<e.ll.y)return null;const n=t.ll.x<e.ll.x?e.ll.x:t.ll.x,r=t.ur.x<e.ur.x?t.ur.x:e.ur.x;return{ll:{x:n,y:t.ll.y<e.ll.y?e.ll.y:t.ll.y},ur:{x:r,y:t.ur.y<e.ur.y?t.ur.y:e.ur.y}}};let g=Number.EPSILON;void 0===g&&(g=Math.pow(2,-52));const a=g*g,y=(t,e)=>{if(-g<t&&t<g&&-g<e&&e<g)return 0;const n=t-e;return n*n<a*t*e?0:t<e?-1:1};class x{constructor(){this.tree=new l,this.round(0)}round(t){const e=this.tree.add(t),n=this.tree.prev(e);if(null!==n&&0===y(e.key,n.key))return this.tree.remove(t),n.key;const r=this.tree.next(e);return null!==r&&0===y(e.key,r.key)?(this.tree.remove(t),r.key):t}}const b=new class{constructor(){this.reset()}reset(){this.xRounder=new x,this.yRounder=new x}round(t,e){return{x:this.xRounder.round(t),y:this.yRounder.round(e)}}},v=11102230246251565e-32,d=134217729,m=(3+8*v)*v;function E(t,e,n,r,i){let o,s,l,h,u=e[0],f=r[0],c=0,p=0;f>u==f>-u?(o=u,u=e[++c]):(o=f,f=r[++p]);let g=0;if(c<t&&p<n)for(f>u==f>-u?(s=u+o,l=o-(s-u),u=e[++c]):(s=f+o,l=o-(s-f),f=r[++p]),o=s,0!==l&&(i[g++]=l);c<t&&p<n;)f>u==f>-u?(s=o+u,h=s-o,l=o-(s-h)+(u-h),u=e[++c]):(s=o+f,h=s-o,l=o-(s-h)+(f-h),f=r[++p]),o=s,0!==l&&(i[g++]=l);for(;c<t;)s=o+u,h=s-o,l=o-(s-h)+(u-h),u=e[++c],o=s,0!==l&&(i[g++]=l);for(;p<n;)s=o+f,h=s-o,l=o-(s-h)+(f-h),f=r[++p],o=s,0!==l&&(i[g++]=l);return 0===o&&0!==g||(i[g++]=o),g}function S(t){return new Float64Array(t)}const _=22204460492503146e-32,w=11093356479670487e-47,k=S(4),R=S(8),I=S(12),P=S(16),N=S(4);function A(t,e,n,r,i,o){const s=(e-o)*(n-i),l=(t-i)*(r-o),h=s-l,u=Math.abs(s+l);return Math.abs(h)>=33306690738754716e-32*u?h:-function(t,e,n,r,i,o,s){let l,h,u,f,c,p,g,a,y,x,b,v,S,A,O,L,$,M;const z=t-i,B=n-i,G=e-o,T=r-o;A=z*T,p=d*z,g=p-(p-z),a=z-g,p=d*T,y=p-(p-T),x=T-y,O=a*x-(A-g*y-a*y-g*x),L=G*B,p=d*G,g=p-(p-G),a=G-g,p=d*B,y=p-(p-B),x=B-y,$=a*x-(L-g*y-a*y-g*x),b=O-$,c=O-b,k[0]=O-(b+c)+(c-$),v=A+b,c=v-A,S=A-(v-c)+(b-c),b=S-L,c=S-b,k[1]=S-(b+c)+(c-L),M=v+b,c=M-v,k[2]=v-(M-c)+(b-c),k[3]=M;let q=function(t,e){let n=e[0];for(let r=1;r<t;r++)n+=e[r];return n}(4,k),C=_*s;if(q>=C||-q>=C)return q;if(c=t-z,l=t-(z+c)+(c-i),c=n-B,u=n-(B+c)+(c-i),c=e-G,h=e-(G+c)+(c-o),c=r-T,f=r-(T+c)+(c-o),0===l&&0===h&&0===u&&0===f)return q;if(C=w*s+m*Math.abs(q),q+=z*f+T*l-(G*u+B*h),q>=C||-q>=C)return q;A=l*T,p=d*l,g=p-(p-l),a=l-g,p=d*T,y=p-(p-T),x=T-y,O=a*x-(A-g*y-a*y-g*x),L=h*B,p=d*h,g=p-(p-h),a=h-g,p=d*B,y=p-(p-B),x=B-y,$=a*x-(L-g*y-a*y-g*x),b=O-$,c=O-b,N[0]=O-(b+c)+(c-$),v=A+b,c=v-A,S=A-(v-c)+(b-c),b=S-L,c=S-b,N[1]=S-(b+c)+(c-L),M=v+b,c=M-v,N[2]=v-(M-c)+(b-c),N[3]=M;const F=E(4,k,4,N,R);A=z*f,p=d*z,g=p-(p-z),a=z-g,p=d*f,y=p-(p-f),x=f-y,O=a*x-(A-g*y-a*y-g*x),L=G*u,p=d*G,g=p-(p-G),a=G-g,p=d*u,y=p-(p-u),x=u-y,$=a*x-(L-g*y-a*y-g*x),b=O-$,c=O-b,N[0]=O-(b+c)+(c-$),v=A+b,c=v-A,S=A-(v-c)+(b-c),b=S-L,c=S-b,N[1]=S-(b+c)+(c-L),M=v+b,c=M-v,N[2]=v-(M-c)+(b-c),N[3]=M;const j=E(F,R,4,N,I);A=l*f,p=d*l,g=p-(p-l),a=l-g,p=d*f,y=p-(p-f),x=f-y,O=a*x-(A-g*y-a*y-g*x),L=h*u,p=d*h,g=p-(p-h),a=h-g,p=d*u,y=p-(p-u),x=u-y,$=a*x-(L-g*y-a*y-g*x),b=O-$,c=O-b,N[0]=O-(b+c)+(c-$),v=A+b,c=v-A,S=A-(v-c)+(b-c),b=S-L,c=S-b,N[1]=S-(b+c)+(c-L),M=v+b,c=M-v,N[2]=v-(M-c)+(b-c),N[3]=M;const U=E(j,I,4,N,P);return P[U-1]}(t,e,n,r,i,o,u)}const O=(t,e)=>t.x*e.y-t.y*e.x,L=(t,e)=>t.x*e.x+t.y*e.y,$=(t,e,n)=>{const r=A(t.x,t.y,e.x,e.y,n.x,n.y);return r>0?-1:r<0?1:0},M=t=>Math.sqrt(L(t,t)),z=(t,e,n)=>{const r={x:e.x-t.x,y:e.y-t.y},i={x:n.x-t.x,y:n.y-t.y};return O(i,r)/M(i)/M(r)},B=(t,e,n)=>{const r={x:e.x-t.x,y:e.y-t.y},i={x:n.x-t.x,y:n.y-t.y};return L(i,r)/M(i)/M(r)},G=(t,e,n)=>0===e.y?null:{x:t.x+e.x/e.y*(n-t.y),y:n},T=(t,e,n)=>0===e.x?null:{x:n,y:t.y+e.y/e.x*(n-t.x)};class q{static compare(t,e){const n=q.comparePoints(t.point,e.point);return 0!==n?n:(t.point!==e.point&&t.link(e),t.isLeft!==e.isLeft?t.isLeft?1:-1:F.compare(t.segment,e.segment))}static comparePoints(t,e){return t.x<e.x?-1:t.x>e.x?1:t.y<e.y?-1:t.y>e.y?1:0}constructor(t,e){void 0===t.events?t.events=[this]:t.events.push(this),this.point=t,this.isLeft=e}link(t){if(t.point===this.point)throw new Error("Tried to link already linked events");const e=t.point.events;for(let t=0,n=e.length;t<n;t++){const n=e[t];this.point.events.push(n),n.point=this.point}this.checkForConsuming()}checkForConsuming(){const t=this.point.events.length;for(let e=0;e<t;e++){const n=this.point.events[e];if(void 0===n.segment.consumedBy)for(let r=e+1;r<t;r++){const t=this.point.events[r];void 0===t.consumedBy&&(n.otherSE.point.events===t.otherSE.point.events&&n.segment.consume(t.segment))}}}getAvailableLinkedEvents(){const t=[];for(let e=0,n=this.point.events.length;e<n;e++){const n=this.point.events[e];n!==this&&!n.segment.ringOut&&n.segment.isInResult()&&t.push(n)}return t}getLeftmostComparator(t){const e=new Map,n=n=>{const r=n.otherSE;e.set(n,{sine:z(this.point,t.point,r.point),cosine:B(this.point,t.point,r.point)})};return(t,r)=>{e.has(t)||n(t),e.has(r)||n(r);const{sine:i,cosine:o}=e.get(t),{sine:s,cosine:l}=e.get(r);return i>=0&&s>=0?o<l?1:o>l?-1:0:i<0&&s<0?o<l?-1:o>l?1:0:s<i?-1:s>i?1:0}}}let C=0;class F{static compare(t,e){const n=t.leftSE.point.x,r=e.leftSE.point.x,i=t.rightSE.point.x,o=e.rightSE.point.x;if(o<n)return 1;if(i<r)return-1;const s=t.leftSE.point.y,l=e.leftSE.point.y,h=t.rightSE.point.y,u=e.rightSE.point.y;if(n<r){if(l<s&&l<h)return 1;if(l>s&&l>h)return-1;const n=t.comparePoint(e.leftSE.point);if(n<0)return 1;if(n>0)return-1;const r=e.comparePoint(t.rightSE.point);return 0!==r?r:-1}if(n>r){if(s<l&&s<u)return-1;if(s>l&&s>u)return 1;const n=e.comparePoint(t.leftSE.point);if(0!==n)return n;const r=t.comparePoint(e.rightSE.point);return r<0?1:r>0?-1:1}if(s<l)return-1;if(s>l)return 1;if(i<o){const n=e.comparePoint(t.rightSE.point);if(0!==n)return n}if(i>o){const n=t.comparePoint(e.rightSE.point);if(n<0)return 1;if(n>0)return-1}if(i!==o){const t=h-s,e=i-n,f=u-l,c=o-r;if(t>e&&f<c)return 1;if(t<e&&f>c)return-1}return i>o?1:i<o||h<u?-1:h>u?1:t.id<e.id?-1:t.id>e.id?1:0}constructor(t,e,n,r){this.id=++C,this.leftSE=t,t.segment=this,t.otherSE=e,this.rightSE=e,e.segment=this,e.otherSE=t,this.rings=n,this.windings=r}static fromRing(t,e,n){let r,i,o;const s=q.comparePoints(t,e);if(s<0)r=t,i=e,o=1;else{if(!(s>0))throw new Error(`Tried to create degenerate segment at [${t.x}, ${t.y}]`);r=e,i=t,o=-1}const l=new q(r,!0),h=new q(i,!1);return new F(l,h,[n],[o])}replaceRightSE(t){this.rightSE=t,this.rightSE.segment=this,this.rightSE.otherSE=this.leftSE,this.leftSE.otherSE=this.rightSE}bbox(){const t=this.leftSE.point.y,e=this.rightSE.point.y;return{ll:{x:this.leftSE.point.x,y:t<e?t:e},ur:{x:this.rightSE.point.x,y:t>e?t:e}}}vector(){return{x:this.rightSE.point.x-this.leftSE.point.x,y:this.rightSE.point.y-this.leftSE.point.y}}isAnEndpoint(t){return t.x===this.leftSE.point.x&&t.y===this.leftSE.point.y||t.x===this.rightSE.point.x&&t.y===this.rightSE.point.y}comparePoint(t){if(this.isAnEndpoint(t))return 0;const e=this.leftSE.point,n=this.rightSE.point,r=this.vector();if(e.x===n.x)return t.x===e.x?0:t.x<e.x?1:-1;const i=(t.y-e.y)/r.y,o=e.x+i*r.x;if(t.x===o)return 0;const s=(t.x-e.x)/r.x,l=e.y+s*r.y;return t.y===l?0:t.y<l?-1:1}getIntersection(t){const e=this.bbox(),n=t.bbox(),r=p(e,n);if(null===r)return null;const i=this.leftSE.point,o=this.rightSE.point,s=t.leftSE.point,l=t.rightSE.point,h=c(e,s)&&0===this.comparePoint(s),u=c(n,i)&&0===t.comparePoint(i),f=c(e,l)&&0===this.comparePoint(l),g=c(n,o)&&0===t.comparePoint(o);if(u&&h)return g&&!f?o:!g&&f?l:null;if(u)return f&&i.x===l.x&&i.y===l.y?null:i;if(h)return g&&o.x===s.x&&o.y===s.y?null:s;if(g&&f)return null;if(g)return o;if(f)return l;const a=((t,e,n,r)=>{if(0===e.x)return T(n,r,t.x);if(0===r.x)return T(t,e,n.x);if(0===e.y)return G(n,r,t.y);if(0===r.y)return G(t,e,n.y);const i=O(e,r);if(0==i)return null;const o={x:n.x-t.x,y:n.y-t.y},s=O(o,e)/i,l=O(o,r)/i;return{x:(t.x+l*e.x+(n.x+s*r.x))/2,y:(t.y+l*e.y+(n.y+s*r.y))/2}})(i,this.vector(),s,t.vector());return null===a?null:c(r,a)?b.round(a.x,a.y):null}split(t){const e=[],n=void 0!==t.events,r=new q(t,!0),i=new q(t,!1),o=this.rightSE;this.replaceRightSE(i),e.push(i),e.push(r);const s=new F(r,o,this.rings.slice(),this.windings.slice());return q.comparePoints(s.leftSE.point,s.rightSE.point)>0&&s.swapEvents(),q.comparePoints(this.leftSE.point,this.rightSE.point)>0&&this.swapEvents(),n&&(r.checkForConsuming(),i.checkForConsuming()),e}swapEvents(){const t=this.rightSE;this.rightSE=this.leftSE,this.leftSE=t,this.leftSE.isLeft=!0,this.rightSE.isLeft=!1;for(let t=0,e=this.windings.length;t<e;t++)this.windings[t]*=-1}consume(t){let e=this,n=t;for(;e.consumedBy;)e=e.consumedBy;for(;n.consumedBy;)n=n.consumedBy;const r=F.compare(e,n);if(0!==r){if(r>0){const t=e;e=n,n=t}if(e.prev===n){const t=e;e=n,n=t}for(let t=0,r=n.rings.length;t<r;t++){const r=n.rings[t],i=n.windings[t],o=e.rings.indexOf(r);-1===o?(e.rings.push(r),e.windings.push(i)):e.windings[o]+=i}n.rings=null,n.windings=null,n.consumedBy=e,n.leftSE.consumedBy=e.leftSE,n.rightSE.consumedBy=e.rightSE}}prevInResult(){return void 0!==this._prevInResult||(this.prev?this.prev.isInResult()?this._prevInResult=this.prev:this._prevInResult=this.prev.prevInResult():this._prevInResult=null),this._prevInResult}beforeState(){if(void 0!==this._beforeState)return this._beforeState;if(this.prev){const t=this.prev.consumedBy||this.prev;this._beforeState=t.afterState()}else this._beforeState={rings:[],windings:[],multiPolys:[]};return this._beforeState}afterState(){if(void 0!==this._afterState)return this._afterState;const t=this.beforeState();this._afterState={rings:t.rings.slice(0),windings:t.windings.slice(0),multiPolys:[]};const e=this._afterState.rings,n=this._afterState.windings,r=this._afterState.multiPolys;for(let t=0,r=this.rings.length;t<r;t++){const r=this.rings[t],i=this.windings[t],o=e.indexOf(r);-1===o?(e.push(r),n.push(i)):n[o]+=i}const i=[],o=[];for(let t=0,r=e.length;t<r;t++){if(0===n[t])continue;const r=e[t],s=r.poly;if(-1===o.indexOf(s))if(r.isExterior)i.push(s);else{-1===o.indexOf(s)&&o.push(s);const t=i.indexOf(r.poly);-1!==t&&i.splice(t,1)}}for(let t=0,e=i.length;t<e;t++){const e=i[t].multiPoly;-1===r.indexOf(e)&&r.push(e)}return this._afterState}isInResult(){if(this.consumedBy)return!1;if(void 0!==this._isInResult)return this._isInResult;const t=this.beforeState().multiPolys,e=this.afterState().multiPolys;switch(H.type){case"union":{const n=0===t.length,r=0===e.length;this._isInResult=n!==r;break}case"intersection":{let n,r;t.length<e.length?(n=t.length,r=e.length):(n=e.length,r=t.length),this._isInResult=r===H.numMultiPolys&&n<r;break}case"xor":{const n=Math.abs(t.length-e.length);this._isInResult=n%2==1;break}case"difference":{const n=t=>1===t.length&&t[0].isSubject;this._isInResult=n(t)!==n(e);break}default:throw new Error(`Unrecognized operation type found ${H.type}`)}return this._isInResult}}class j{constructor(t,e,n){if(!Array.isArray(t)||0===t.length)throw new Error("Input geometry is not a valid Polygon or MultiPolygon");if(this.poly=e,this.isExterior=n,this.segments=[],"number"!=typeof t[0][0]||"number"!=typeof t[0][1])throw new Error("Input geometry is not a valid Polygon or MultiPolygon");const r=b.round(t[0][0],t[0][1]);this.bbox={ll:{x:r.x,y:r.y},ur:{x:r.x,y:r.y}};let i=r;for(let e=1,n=t.length;e<n;e++){if("number"!=typeof t[e][0]||"number"!=typeof t[e][1])throw new Error("Input geometry is not a valid Polygon or MultiPolygon");let n=b.round(t[e][0],t[e][1]);n.x===i.x&&n.y===i.y||(this.segments.push(F.fromRing(i,n,this)),n.x<this.bbox.ll.x&&(this.bbox.ll.x=n.x),n.y<this.bbox.ll.y&&(this.bbox.ll.y=n.y),n.x>this.bbox.ur.x&&(this.bbox.ur.x=n.x),n.y>this.bbox.ur.y&&(this.bbox.ur.y=n.y),i=n)}r.x===i.x&&r.y===i.y||this.segments.push(F.fromRing(i,r,this))}getSweepEvents(){const t=[];for(let e=0,n=this.segments.length;e<n;e++){const n=this.segments[e];t.push(n.leftSE),t.push(n.rightSE)}return t}}class U{constructor(t,e){if(!Array.isArray(t))throw new Error("Input geometry is not a valid Polygon or MultiPolygon");this.exteriorRing=new j(t[0],this,!0),this.bbox={ll:{x:this.exteriorRing.bbox.ll.x,y:this.exteriorRing.bbox.ll.y},ur:{x:this.exteriorRing.bbox.ur.x,y:this.exteriorRing.bbox.ur.y}},this.interiorRings=[];for(let e=1,n=t.length;e<n;e++){const n=new j(t[e],this,!1);n.bbox.ll.x<this.bbox.ll.x&&(this.bbox.ll.x=n.bbox.ll.x),n.bbox.ll.y<this.bbox.ll.y&&(this.bbox.ll.y=n.bbox.ll.y),n.bbox.ur.x>this.bbox.ur.x&&(this.bbox.ur.x=n.bbox.ur.x),n.bbox.ur.y>this.bbox.ur.y&&(this.bbox.ur.y=n.bbox.ur.y),this.interiorRings.push(n)}this.multiPoly=e}getSweepEvents(){const t=this.exteriorRing.getSweepEvents();for(let e=0,n=this.interiorRings.length;e<n;e++){const n=this.interiorRings[e].getSweepEvents();for(let e=0,r=n.length;e<r;e++)t.push(n[e])}return t}}class Y{constructor(t,e){if(!Array.isArray(t))throw new Error("Input geometry is not a valid Polygon or MultiPolygon");try{"number"==typeof t[0][0][0]&&(t=[t])}catch(t){}this.polys=[],this.bbox={ll:{x:Number.POSITIVE_INFINITY,y:Number.POSITIVE_INFINITY},ur:{x:Number.NEGATIVE_INFINITY,y:Number.NEGATIVE_INFINITY}};for(let e=0,n=t.length;e<n;e++){const n=new U(t[e],this);n.bbox.ll.x<this.bbox.ll.x&&(this.bbox.ll.x=n.bbox.ll.x),n.bbox.ll.y<this.bbox.ll.y&&(this.bbox.ll.y=n.bbox.ll.y),n.bbox.ur.x>this.bbox.ur.x&&(this.bbox.ur.x=n.bbox.ur.x),n.bbox.ur.y>this.bbox.ur.y&&(this.bbox.ur.y=n.bbox.ur.y),this.polys.push(n)}this.isSubject=e}getSweepEvents(){const t=[];for(let e=0,n=this.polys.length;e<n;e++){const n=this.polys[e].getSweepEvents();for(let e=0,r=n.length;e<r;e++)t.push(n[e])}return t}}class V{static factory(t){const e=[];for(let n=0,r=t.length;n<r;n++){const r=t[n];if(!r.isInResult()||r.ringOut)continue;let i=null,o=r.leftSE,s=r.rightSE;const l=[o],h=o.point,u=[];for(;i=o,o=s,l.push(o),o.point!==h;)for(;;){const t=o.getAvailableLinkedEvents();if(0===t.length){const t=l[0].point,e=l[l.length-1].point;throw new Error(`Unable to complete output ring starting at [${t.x}, ${t.y}]. Last matching segment found ends at [${e.x}, ${e.y}].`)}if(1===t.length){s=t[0].otherSE;break}let n=null;for(let t=0,e=u.length;t<e;t++)if(u[t].point===o.point){n=t;break}if(null!==n){const t=u.splice(n)[0],r=l.splice(t.index);r.unshift(r[0].otherSE),e.push(new V(r.reverse()));continue}u.push({index:l.length,point:o.point});const r=o.getLeftmostComparator(i);s=t.sort(r)[0].otherSE;break}e.push(new V(l))}return e}constructor(t){this.events=t;for(let e=0,n=t.length;e<n;e++)t[e].segment.ringOut=this;this.poly=null}getGeom(){let t=this.events[0].point;const e=[t];for(let n=1,r=this.events.length-1;n<r;n++){const r=this.events[n].point,i=this.events[n+1].point;0!==$(r,t,i)&&(e.push(r),t=r)}if(1===e.length)return null;const n=e[0],r=e[1];0===$(n,t,r)&&e.shift(),e.push(e[0]);const i=this.isExteriorRing()?1:-1,o=this.isExteriorRing()?0:e.length-1,s=this.isExteriorRing()?e.length:-1,l=[];for(let t=o;t!=s;t+=i)l.push([e[t].x,e[t].y]);return l}isExteriorRing(){if(void 0===this._isExteriorRing){const t=this.enclosingRing();this._isExteriorRing=!t||!t.isExteriorRing()}return this._isExteriorRing}enclosingRing(){return void 0===this._enclosingRing&&(this._enclosingRing=this._calcEnclosingRing()),this._enclosingRing}_calcEnclosingRing(){let t=this.events[0];for(let e=1,n=this.events.length;e<n;e++){const n=this.events[e];q.compare(t,n)>0&&(t=n)}let e=t.segment.prevInResult(),n=e?e.prevInResult():null;for(;;){if(!e)return null;if(!n)return e.ringOut;if(n.ringOut!==e.ringOut)return n.ringOut.enclosingRing()!==e.ringOut?e.ringOut:e.ringOut.enclosingRing();e=n.prevInResult(),n=e?e.prevInResult():null}}}class X{constructor(t){this.exteriorRing=t,t.poly=this,this.interiorRings=[]}addInterior(t){this.interiorRings.push(t),t.poly=this}getGeom(){const t=[this.exteriorRing.getGeom()];if(null===t[0])return null;for(let e=0,n=this.interiorRings.length;e<n;e++){const n=this.interiorRings[e].getGeom();null!==n&&t.push(n)}return t}}class Q{constructor(t){this.rings=t,this.polys=this._composePolys(t)}getGeom(){const t=[];for(let e=0,n=this.polys.length;e<n;e++){const n=this.polys[e].getGeom();null!==n&&t.push(n)}return t}_composePolys(t){const e=[];for(let n=0,r=t.length;n<r;n++){const r=t[n];if(!r.poly)if(r.isExteriorRing())e.push(new X(r));else{const t=r.enclosingRing();t.poly||e.push(new X(t)),t.poly.addInterior(r)}}return e}}class W{constructor(t){let e=arguments.length>1&&void 0!==arguments[1]?arguments[1]:F.compare;this.queue=t,this.tree=new l(e),this.segments=[]}process(t){const e=t.segment,n=[];if(t.consumedBy)return t.isLeft?this.queue.remove(t.otherSE):this.tree.remove(e),n;const r=t.isLeft?this.tree.add(e):this.tree.find(e);if(!r)throw new Error(`Unable to find segment #${e.id} [${e.leftSE.point.x}, ${e.leftSE.point.y}] -> [${e.rightSE.point.x}, ${e.rightSE.point.y}] in SweepLine tree.`);let i,o,s=r,l=r;for(;void 0===i;)s=this.tree.prev(s),null===s?i=null:void 0===s.key.consumedBy&&(i=s.key);for(;void 0===o;)l=this.tree.next(l),null===l?o=null:void 0===l.key.consumedBy&&(o=l.key);if(t.isLeft){let r=null;if(i){const t=i.getIntersection(e);if(null!==t&&(e.isAnEndpoint(t)||(r=t),!i.isAnEndpoint(t))){const e=this._splitSafely(i,t);for(let t=0,r=e.length;t<r;t++)n.push(e[t])}}let s=null;if(o){const t=o.getIntersection(e);if(null!==t&&(e.isAnEndpoint(t)||(s=t),!o.isAnEndpoint(t))){const e=this._splitSafely(o,t);for(let t=0,r=e.length;t<r;t++)n.push(e[t])}}if(null!==r||null!==s){let t=null;if(null===r)t=s;else if(null===s)t=r;else{t=q.comparePoints(r,s)<=0?r:s}this.queue.remove(e.rightSE),n.push(e.rightSE);const i=e.split(t);for(let t=0,e=i.length;t<e;t++)n.push(i[t])}n.length>0?(this.tree.remove(e),n.push(t)):(this.segments.push(e),e.prev=i)}else{if(i&&o){const t=i.getIntersection(o);if(null!==t){if(!i.isAnEndpoint(t)){const e=this._splitSafely(i,t);for(let t=0,r=e.length;t<r;t++)n.push(e[t])}if(!o.isAnEndpoint(t)){const e=this._splitSafely(o,t);for(let t=0,r=e.length;t<r;t++)n.push(e[t])}}}this.tree.remove(e)}return n}_splitSafely(t,e){this.tree.remove(t);const n=t.rightSE;this.queue.remove(n);const r=t.split(e);return r.push(n),void 0===t.consumedBy&&this.tree.add(t),r}}const Z="undefined"!=typeof process&&process.env.POLYGON_CLIPPING_MAX_QUEUE_SIZE||1e6,D="undefined"!=typeof process&&process.env.POLYGON_CLIPPING_MAX_SWEEPLINE_SEGMENTS||1e6;const H=new class{run(t,e,n){H.type=t,b.reset();const r=[new Y(e,!0)];for(let t=0,e=n.length;t<e;t++)r.push(new Y(n[t],!1));if(H.numMultiPolys=r.length,"difference"===H.type){const t=r[0];let e=1;for(;e<r.length;)null!==p(r[e].bbox,t.bbox)?e++:r.splice(e,1)}if("intersection"===H.type)for(let t=0,e=r.length;t<e;t++){const e=r[t];for(let n=t+1,i=r.length;n<i;n++)if(null===p(e.bbox,r[n].bbox))return[]}const i=new l(q.compare);for(let t=0,e=r.length;t<e;t++){const e=r[t].getSweepEvents();for(let t=0,n=e.length;t<n;t++)if(i.insert(e[t]),i.size>Z)throw new Error("Infinite loop when putting segment endpoints in a priority queue (queue size too big).")}const o=new W(i);let s=i.size,h=i.pop();for(;h;){const t=h.key;if(i.size===s){const e=t.segment;throw new Error(`Unable to pop() ${t.isLeft?"left":"right"} SweepEvent [${t.point.x}, ${t.point.y}] from segment #${e.id} [${e.leftSE.point.x}, ${e.leftSE.point.y}] -> [${e.rightSE.point.x}, ${e.rightSE.point.y}] from queue.`)}if(i.size>Z)throw new Error("Infinite loop when passing sweep line over endpoints (queue size too big).");if(o.segments.length>D)throw new Error("Infinite loop when passing sweep line over endpoints (too many sweep line segments).");const e=o.process(t);for(let t=0,n=e.length;t<n;t++){const n=e[t];void 0===n.consumedBy&&i.insert(n)}s=i.size,h=i.pop()}b.reset();const u=V.factory(o.segments);return new Q(u).getGeom()}};var J={union:function(t){for(var e=arguments.length,n=new Array(e>1?e-1:0),r=1;r<e;r++)n[r-1]=arguments[r];return H.run("union",t,n)},intersection:function(t){for(var e=arguments.length,n=new Array(e>1?e-1:0),r=1;r<e;r++)n[r-1]=arguments[r];return H.run("intersection",t,n)},xor:function(t){for(var e=arguments.length,n=new Array(e>1?e-1:0),r=1;r<e;r++)n[r-1]=arguments[r];return H.run("xor",t,n)},difference:function(t){for(var e=arguments.length,n=new Array(e>1?e-1:0),r=1;r<e;r++)n[r-1]=arguments[r];return H.run("difference",t,n)}};return J}));</script>
 <script>
 'use strict';
-const VERSION = '0.13.0';
+const VERSION = '0.14.0';
 const $ = id => document.getElementById(id);
 const canvas = $('c'), g = canvas.getContext('2d'), desk = $('desk'), bar = $('bar');
 // The page is as big as the window at 100%, or bigger when something sticks out. The view is the part of it on the screen:
@@ -272,6 +293,28 @@ const FILLS = [
 const FONTS = [['Segoe UI', 'system-ui, sans-serif'], ['Arial', 'sans-serif'], ['Verdana', 'sans-serif'], ['Georgia', 'serif'], ['Times New Roman', 'serif'],
   ['Consolas', 'monospace'], ['Comic Sans MS', 'cursive'], ['Segoe Print', 'cursive'], ['Impact', 'sans-serif']];
 const SIZES = [['Fine line', 1, 4], ['Thin line', 2, 6], ['Medium line', 4, 10], ['Thick line', 8, 14], ['Extra thick line', 14, 19]], WIDTHS = [1, 2, 3, 4, 5, 6, 8, 10, 12, 16, 20, 30, 40];
+
+// Units. Everything is kept in pixels; a unit only changes how sizes are shown and typed. mmPer is how many millimetres a pixel stands for, 0 until a unit is chosen.
+const UNITS = [['px', 'Pixels'], ['mm', 'Millimetres', 1, 1], ['cm', 'Centimetres', 10, 2], ['m', 'Metres', 1000, 3], ['in', 'Inches', 25.4, 2], ['ft', 'Feet', 304.8, 2]];
+let unit = 'px', mmPer = 0, dimInk = '#7a3cc8';
+const unitOk = (u, mm) => UNITS.some(r => r[0] === u) && Number.isFinite(mm) && mm >= 0 && mm < 1e9 && (u === 'px' || mm > 0);
+try { const [u, mm, ink] = (localStorage.getItem('sketchpad-units') || '').split('|'); if (unitOk(u, +mm)) { unit = u; mmPer = +mm; } if (/^#[0-9a-f]{6}$/.test(ink)) dimInk = ink; } catch { }
+const keepUnits = () => { try { localStorage.setItem('sketchpad-units', `${unit}|${mmPer}|${dimInk}`); } catch { } };
+const per = () => unit === 'px' ? 1 : mmPer / UNITS.find(u => u[0] === unit)[2]; // units in a pixel
+/** Pixels as a number in the chosen unit; whole pixels unless more digits are asked for. */
+const inUnit = (n, digits = 0) => +(n * per()).toFixed(unit === 'px' ? digits : UNITS.find(u => u[0] === unit)[3]) || 0;
+const named = text => unit === 'px' ? String(text) : `${text} ${unit}`, say = (n, digits) => named(inUnit(n, digits));
+
+// Line styles. A ready-made one is kept by name and grows with the thickness: these are the lengths of a dash, a gap and so on, in thicknesses.
+// One of your own is kept as its lengths in pixels.
+const DASHES = [['Solid', ''], ['Dashed', 'dash', [5, 3]], ['Long dashes', 'long', [10, 3.5]], ['Dotted', 'dot', [1, 1.5]], ['Dash and dot', 'dashdot', [7, 2, 1, 2]], ['Dash and two dots', 'dashdots', [7, 2, 1, 2, 1, 2]]];
+const dashOk = v => v === undefined || DASHES.some(d => d[1] === v) || Array.isArray(v) && v.length > 1 && v.length <= 8 && v.every(n => Number.isFinite(n) && n > 0 && n <= 1000);
+let dash = '', ownDashes = []; try { const was = JSON.parse(localStorage.getItem('sketchpad-strokes') || '[]'); if (Array.isArray(was)) ownDashes = was.filter(v => Array.isArray(v) && dashOk(v)).slice(0, 5); } catch { }
+const dashed = () => dash.length ? { dash } : {};
+/** The lengths as they show: dash, gap, dash, gap. */
+function beatOf(o) { const own = Array.isArray(o.dash), p = own ? o.dash : DASHES.find(d => d[1] === o.dash)[2].map(v => v * Math.max(o.size, 2)); return p.length % 2 ? [...p, ...p] : p; }
+/** What to tell a canvas: the round ends stick out half the thickness on both sides, so a dash gets shorter and a gap longer. */
+const dashOf = o => beatOf(o).map((v, i) => i % 2 ? v + o.size : Math.max(.01, v - o.size));
 
 // Dark work area: colours are kept as they were chosen and only shown differently, so a sketch can go back and forth.
 let dark = false; try { dark = localStorage.getItem('sketchpad-dark') === '1'; } catch { }
@@ -328,7 +371,7 @@ const colourButtons = COLOURS.map(([name, value], i) => {
   b.className = 'colour'; return [value, b];
 });
 const any = document.createElement('label'); any.id = 'any'; any.innerHTML = '<i></i><input type="color" value="#8a2be2" aria-label="Any colour">'; part.append(any);
-any.lastChild.oninput = e => { if (inking === 'fill' && !typing) fillInk = e.target.value; else colour = e.target.value; styleTyping(); refresh(); };
+any.lastChild.oninput = e => { if (tool === 'dim' && !typing) dimInk = e.target.value; else if (inking === 'fill' && !typing) fillInk = e.target.value; else colour = e.target.value; styleTyping(); refresh(); };
 any.lastChild.onchange = e => setColour(e.target.value);
 group('Thickness', 'sizes');
 const setSize = v => { size = v; restyle(o => o.type === 'text' || o.type === 'image' ? o : { ...o, size }); };
@@ -341,10 +384,26 @@ const widthButtons = WIDTHS.map(v => [v, button(`<i style="height:${Math.min(v, 
 $('widths').insertAdjacentHTML('beforeend', '<label>Other<input id="width" type="number" min="0.5" max="200" step="0.5" aria-label="Any thickness from 0.5 to 200 pixels, then Enter"></label>');
 $('width').onchange = e => { const v = Math.max(.5, Math.min(200, Math.round(e.target.valueAsNumber * 10) / 10)); if (v) setSize(v); e.target.value = size; };
 $('width').onkeydown = e => { if (e.key === 'Enter' || e.key === 'Escape') e.target.blur(); };
-function showWidths(on) { if (on) { showFiles(false); showPlaces(false); showGuides(false); showHolds(false); showZooms(false); } $('widths').hidden = !on; moreSizes.setAttribute('aria-expanded', on); }
-group('Fill', 'fills');
+function showWidths(on) { if (on) { showFiles(false); showPlaces(false); showGuides(false); showHolds(false); showZooms(false); showUnits(false); showStrokes(false); } $('widths').hidden = !on; moreSizes.setAttribute('aria-expanded', on); }
+group('Fill and line style', 'fills');
 const fillButtons = FILLS.map(([name, value, icon]) =>
   [value, button(svg('<rect x="3" y="3" width="18" height="18" rx="2"/>' + icon), name, () => { fill = value; restyle(o => area(o) ? { ...o, fill, fillColour: o.fill ? o.fillColour : fillInk || o.colour } : o); })]);
+const strokesB = button(svg('<path d="M3 6h18"/><path d="M3 12h18" stroke-dasharray="5 4"/><path d="M3 18h18" stroke-dasharray=".1 4"/>'), 'Line style: solid, dashed, dotted, or your own', () => showStrokes($('strokes').hidden));
+const sample = v => `<svg viewBox="0 0 58 10" aria-hidden="true"><path d="M4 5h50" stroke-width="3" stroke-linecap="round"${v.length ? ` stroke-dasharray="${dashOf({ dash: v, size: 3 }).join(' ')}"` : ''}/></svg>`;
+const setDash = v => { dash = v; restyle(o => ['text', 'image', 'dim'].includes(o.type) || !v.length && !o.dash ? o : { ...o, dash: v }); };
+let strokeButtons = []; const ownSpan = document.createElement('span');
+for (const [name, id] of DASHES) strokeButtons.push([id, button(sample(id), `${name} line`, () => setDash(id), $('strokes'))]);
+$('strokes').append(ownSpan); $('strokes').insertAdjacentHTML('beforeend', '<label>Your own<input id="dashes" type="text" autocomplete="off" placeholder="12, 6" aria-label="Your own line style: the length of a dash and of a gap in pixels, such as 12, 6. More pairs work too: 20, 5, 2, 5. Then press Enter"></label>');
+function listDashes() { strokeButtons = strokeButtons.slice(0, DASHES.length); ownSpan.replaceChildren(); for (const v of ownDashes) strokeButtons.push([v, button(sample(v), `Your own: ${v.join(', ')} pixels`, () => setDash(v), ownSpan)]); }
+listDashes();
+$('dashes').onkeydown = e => {
+  if (e.key === 'Escape') { e.target.blur(); return; } if (e.key !== 'Enter') return;
+  let v = (e.target.value.match(/\d+\.?\d*|\.\d+/g) || []).map(Number); if (v.length === 1) v = [v[0], v[0]];
+  if (!v.length || !dashOk(v)) { toast('Type the length of a dash and of a gap, such as 12, 6. Up to 8 numbers'); return; }
+  ownDashes = [v, ...ownDashes.filter(d => String(d) !== String(v))].slice(0, 5); try { localStorage.setItem('sketchpad-strokes', JSON.stringify(ownDashes)); } catch { }
+  listDashes(); e.target.value = ''; e.target.blur(); setDash(v);
+};
+function showStrokes(on) { if (on) { showZooms(false); showUnits(false); showWidths(false); showHolds(false); showFiles(false); showPlaces(false); showGuides(false); } $('strokes').hidden = !on; strokesB.setAttribute('aria-expanded', on); }
 group('Combine shapes');
 // The filled part of each symbol is what is left.
 const back = 'M3 3h12v12H3z', front = 'M9 9h12v12H9z', faint = d => `<path d="${d}" stroke-width="1.2" stroke-dasharray="2 2.5"/>`, solid = d => `<path d="${d}" fill="currentColor" fill-rule="evenodd" stroke-width="1"/>`;
@@ -376,14 +435,15 @@ const snapB = button(svg('<path d="M5 3h4v9a3 3 0 006 0V3h4v9a7 7 0 01-14 0zM5 7
 const objB = button(svg('<rect x="3" y="10" width="11" height="11"/><path d="M14 3v14M7 10h14" stroke-width="1.3" stroke-dasharray="2 2.5"/><circle cx="14" cy="10" r="3.4" fill="currentColor"/>'), 'Snap to objects: corners, middles, centres and more (O)', () => toggleObjects());
 objB.id = 'objects'; gridB.id = 'grid'; isoB.id = 'iso'; snapB.id = 'snap';
 function setGrid(kind) { grid = grid === kind ? '' : kind; if (!grid && !rulers.length) snapOn = false; refresh(); }
+const cellNow = () => grid === 'iso' ? ISO : GRID;
 function setCell(v, done) {
-  if (!done && !(+v >= 5 && +v <= 200)) return; // still typing
-  const px = Math.max(5, Math.min(200, Math.round(+v) || (grid === 'iso' ? ISO : GRID)));
+  v = v === '' ? NaN : v / per(); if (!done && !(v > 4.999 && v < 200.001)) return; // still typing
+  const px = Math.max(5, Math.min(200, (unit === 'px' ? Math.round(v) : +v.toFixed(6)) || cellNow()));
   if (grid === 'iso') { ISO = px; ACROSS = ISO * Math.cos(Math.PI / 6); } else GRID = px;
   refresh();
 }
 $('cellpx').oninput = e => setCell(e.target.value);
-$('cellpx').onchange = e => { setCell(e.target.value, true); e.target.value = grid === 'iso' ? ISO : GRID; };
+$('cellpx').onchange = e => { setCell(e.target.value, true); e.target.value = inUnit(cellNow()); };
 $('cellpx').onkeydown = e => { if (e.key === 'Enter' || e.key === 'Escape') e.target.blur(); };
 // Live guides, each with its own switch. R turns off the ones that are on, and back on again.
 const GUIDES = [['size', 'Sizes', 'Length, width and height while drawing'], ['angle', 'Angles', 'The angle of a line while drawing it, or between two lines that meet'], ['gap', 'Distances', 'Distance to what is around the item being moved'],
@@ -405,7 +465,7 @@ function toggleLive() { if (anyGuide()) allGuides(false); else if (anyGuide(kept
 let FROM = [0, 0], siting = false; // siting is while a spot for it is being picked
 const pageMiddle = () => [PAGE[0] / 2, PAGE[1] / 2], startsAt = p => FROM[0] === p[0] && FROM[1] === p[1];
 let yUp = false; // whether Y counts upwards, as in CAD, or downwards from the top
-const counted = (at, axis) => { const v = (at - FROM[axis]) * (axis && yUp ? -1 : 1); return +v.toFixed(1) || 0; }, uncounted = (v, axis) => FROM[axis] + v * (axis && yUp ? -1 : 1); // from a place on the sheet to its coordinate, and back
+const counted = (at, axis) => { const v = (at - FROM[axis]) * (axis && yUp ? -1 : 1); return inUnit(v, 1); }, uncounted = (v, axis) => FROM[axis] + v / per() * (axis && yUp ? -1 : 1); // from a place on the sheet to its coordinate, and back
 const ANCHORS = ['Top left', 'Top middle', 'Top right', 'Middle left', 'Middle of the page', 'Middle right', 'Bottom left', 'Bottom middle', 'Bottom right'].map((name, i) => [name, i % 3 / 2, Math.floor(i / 3) / 2]), anchorAt = ([, across, down], [w, h] = [PAGE[0], PAGE[1]]) => [w * across, h * down];
 function startGrid(at) { site(false); FROM = at; refresh(); }
 function site(on) { if (siting === on) return; siting = on; if (on) { finishText(); showPlaces(false); } canvas.style.cursor = on ? 'crosshair' : cursorOf(tool); refresh(); }
@@ -444,10 +504,10 @@ function drawSigns() {
   g.restore(); if (ox >= l && ox <= r && oy >= t && oy <= b) tag('0,0', FROM[0] + sc(ox > r - 60 ? -26 : 26), FROM[1] + sc(oy > b - 40 ? -18 : 18), colour);
 }
 /** The place of the pointer, or of the point it is about to set. */
-function tellPlace() { const p = hover && (landing() || hover), text = p ? `X ${Math.round(counted(p[0], 0))}  Y ${Math.round(counted(p[1], 1))}` : 'Grid position'; if ($('where').textContent !== text) $('where').textContent = text; }
-function showPlaces(on) { if (on) { showZooms(false); showWidths(false); showHolds(false); showFiles(false); showGuides(false); } $('places').hidden = !on; if (!on && signsOn) { signsOn = false; signsB.setAttribute('aria-pressed', false); drawSoon(); } $('where').setAttribute('aria-expanded', on); }
+function tellPlace() { const p = hover && (landing() || hover); drawScale(p); const text = p ? unit === 'px' ? `X ${Math.round(counted(p[0], 0))}  Y ${Math.round(counted(p[1], 1))}` : `X ${counted(p[0], 0)}  Y ${counted(p[1], 1)} ${unit}` : 'Grid position'; if ($('where').textContent !== text) $('where').textContent = text; }
+function showPlaces(on) { if (on) { showZooms(false); showUnits(false); showStrokes(false); showWidths(false); showHolds(false); showFiles(false); showGuides(false); } $('places').hidden = !on; if (!on && signsOn) { signsOn = false; signsB.setAttribute('aria-pressed', false); drawSoon(); } $('where').setAttribute('aria-expanded', on); }
 $('where').onclick = () => showPlaces($('places').hidden);
-function showGuides(on) { if (on) { showZooms(false); showWidths(false); showHolds(false); showFiles(false); showPlaces(false); } $('guides').hidden = $('rulers').hidden = !on; $('live').setAttribute('aria-expanded', on); }
+function showGuides(on) { if (on) { showZooms(false); showUnits(false); showStrokes(false); showWidths(false); showHolds(false); showFiles(false); showPlaces(false); } $('guides').hidden = $('rulers').hidden = !on; $('live').setAttribute('aria-expanded', on); }
 $('live').onclick = () => showGuides($('guides').hidden);
 const allB = button('All', 'Turn all live guides on or off (R switches them quickly while drawing)', () => allGuides(!GUIDES.every(([id]) => show[id])), $('guides'));
 const guideButtons = GUIDES.map(([id, label, name]) => [id, button(label, name, () => setGuides({ ...show, [id]: !show[id] }), $('guides'))]);
@@ -456,7 +516,7 @@ function setDots(on) { dots = on; try { localStorage.setItem('sketchpad-dots', o
 $('aslines').onclick = () => setDots(false); $('asdots').onclick = () => setDots(true);
 function toggleSnap() { snapOn = !snapOn; if (snapOn && !grid && !rulersOn()) grid = 'square'; refresh(); }
 /** Where a point lands: on something drawn, a guide line or the nearest crossing of the grid, whichever of those are on. */
-function snap(x, y) { return grab(x, y)?.at || toRulers([x, y], onGrid(x, y)); }
+function snap(x, y) { return grab(x, y)?.at || toLevel([x, y], toRulers([x, y], onGrid(x, y))); }
 function onGrid(x, y) {
   if (!toGrid()) return [x, y];
   const [ox, oy] = FROM, to = p => { const [sx, sy] = crossing(p[0] - ox, p[1] - oy); return [sx + ox, sy + oy]; }, w = PAGE[0], h = PAGE[1]; let at = to([x, y]);
@@ -553,13 +613,13 @@ function toRulers([x, y], [px, py] = [x, y]) {
 }
 const onRuler = p => toLines() && rulers.some(r => r.at === p[r.axis]);
 function drawRulers(w, h) {
-  if (!rulersOn()) return; const hold = action?.ruler, b = isMoving() ? around(picked) : null;
+  const hold = action?.ruler, fresh = hold && !hold.was; if (!rulersOn() && !fresh) return; const b = isMoving() ? around(picked) : null;
   g.save(); g.strokeStyle = g.fillStyle = dark ? '#3cc8dd' : '#0088a0';
-  for (const r of rulers) {
+  for (const r of [...(rulersOn() ? rulers : []), ...(fresh && !offPage(hold.now) ? [hold.now] : [])]) {
     const now = hold && r === hold.was ? hold.now : r, a = now.axis; g.lineWidth = r === ruler || b && edges(b, a).some(e => Math.abs(e - now.at) < .01) ? sc(2.5) : sc(1.25); g.globalAlpha = hold && r === hold.was && offPage(now) ? .3 : 1;
     g.beginPath(); if (a) { g.moveTo(0, now.at); g.lineTo(w, now.at); } else { g.moveTo(now.at, 0); g.lineTo(now.at, h); } g.stroke();
   }
-  g.restore(); if (hold && !offPage(hold.now)) { const { axis: a, at } = hold.now; tag(`${a ? 'Y' : 'X'} ${counted(at, a)}`, a ? VX + sc(40) : at, a ? at : VY + sc(26), dark ? '#3cc8dd' : '#007a90'); }
+  g.restore(); if (hold && !offPage(hold.now)) { const { axis: a, at } = hold.now; tag(`${a ? 'Y' : 'X'} ${named(counted(at, a))}`, a ? VX + sc(40) : at, a ? at : VY + sc(26), dark ? '#3cc8dd' : '#007a90'); }
 }
 const rulerButtons = [
   button(svg('<path d="M9 3v18M15 12h6M18 9v6"/>') + 'Upright', 'Add an upright guide line, then drag it into place', () => addTyped(0), $('rulers')),
@@ -592,7 +652,7 @@ $('newat').oninput = () => listTemplates();
 
 // Templates: sets of guide lines. The ready-made ones follow the size of the page, your own are kept as places from 0,0.
 const parts = list => () => [0, 1].flatMap(axis => list.map(v => ({ axis, at: v * (axis ? PAGE[1] : PAGE[0]) })));
-const marginOf = () => Math.abs(typedPlaces()[0] || 40);
+const marginOf = () => Math.abs(typedPlaces()[0] / per() || 40);
 const READY = [['Centre cross', parts([.5])], ['Thirds', parts([1 / 3, 2 / 3])], ['Quarters', parts([.25, .5, .75])], ['Golden ratio', parts([.381966, .618034])],
   ['Margins', () => { const m = marginOf(); return [0, 1].flatMap(axis => [m, (axis ? PAGE[1] : PAGE[0]) - m].map(at => ({ axis, at }))); }],
   ['Through 0,0', () => [0, 1].map(axis => ({ axis, at: FROM[axis] }))]];
@@ -600,7 +660,7 @@ let ownSets = []; try { const was = JSON.parse(localStorage.getItem('sketchpad-t
 $('rulers').insertAdjacentHTML('beforeend', '<select id="sets" aria-label="Add a set of guide lines, ready-made or your own"></select><button type="button" id="keepset" aria-label="Save the guide lines on the page as your own template">Save as template</button><input id="setname" type="text" maxlength="40" placeholder="Name, then Enter" aria-label="Name of the template. Enter saves it, Escape cancels" hidden>');
 function listTemplates() {
   const s = $('sets'), block = (label, rows) => { if (!rows.length) return; const b = document.createElement('optgroup'); b.label = label; for (const [value, text] of rows) b.append(new Option(text, value)); s.append(b); };
-  s.replaceChildren(new Option('Add a template…', '')); block('Ready-made', READY.map(([name], i) => [`r${i}`, name === 'Margins' ? `Margins of ${marginOf()}` : name])); block('Your own', ownSets.map((t, i) => [`o${i}`, t.name])); block('Delete one of yours', ownSets.map((t, i) => [`d${i}`, `Delete ${t.name}`])); s.value = '';
+  s.replaceChildren(new Option('Add a template…', '')); block('Ready-made', READY.map(([name], i) => [`r${i}`, name === 'Margins' ? `Margins of ${say(marginOf(), 1)}` : name])); block('Your own', ownSets.map((t, i) => [`o${i}`, t.name])); block('Delete one of yours', ownSets.map((t, i) => [`d${i}`, `Delete ${t.name}`])); s.value = '';
 }
 function keepSets(next) { try { localStorage.setItem('sketchpad-templates', JSON.stringify(next)); } catch { toast('This browser does not let SketchPad save templates'); return false; } ownSets = next; listTemplates(); return true; }
 $('sets').onchange = e => {
@@ -620,19 +680,20 @@ listTemplates();
 // --- Snapping to objects: takes hold of corners, middles, centres and so on of what is already drawn. Separate from the grid ---
 
 const HOLDS = [['corner', 'Corners', 'Corners of shapes and ends of lines'], ['mid', 'Middles', 'Halfway along a line or a side'], ['centre', 'Centres', 'The centre of a shape, circle or picture'], ['quad', 'Quarters', 'The top, bottom, left and right of a circle'],
-  ['cross', 'Crossings', 'Where two lines or outlines cross'], ['perp', 'Square on', 'Where the line being drawn meets another at 90°'], ['tangent', 'Touching', 'Where the line being drawn just touches a circle'], ['near', 'Anywhere on it', 'The nearest spot on a line or outline, when none of the others is close']];
+  ['cross', 'Crossings', 'Where two lines or outlines cross'], ['perp', 'Square on', 'Where the line being drawn meets another at 90°'], ['tangent', 'Touching', 'Where the line being drawn just touches a circle'], ['near', 'Anywhere on it', 'The nearest spot on a line or outline, when none of the others is close'],
+  ['level', 'Level with', 'Shows a dotted line when the point is level with, or straight above or below, a corner, end, middle or centre']];
 let objOn = false, holding = Object.fromEntries(HOLDS.map(([id]) => [id, id !== 'near']));
-try { const was = localStorage.getItem('sketchpad-objects'); if (was !== null) { const [on, list] = was.split('|'); objOn = on === '1'; holding = Object.fromEntries(HOLDS.map(([id]) => [id, (list || '').split(',').includes(id)])); } } catch { }
+try { const was = localStorage.getItem('sketchpad-objects'); if (was !== null) { const [on, list, kept] = was.split('|'); objOn = on === '1'; holding = Object.fromEntries(HOLDS.map(([id]) => [id, (list || '').split(',').includes(id)])); if (!kept && list) holding.level = true; } } catch { }
 function setHolds(on, next = holding) {
   objOn = on && Object.values(next).some(Boolean); holding = next;
-  try { localStorage.setItem('sketchpad-objects', `${objOn ? 1 : 0}|${HOLDS.map(([id]) => id).filter(id => next[id])}`); } catch { } refresh();
+  try { localStorage.setItem('sketchpad-objects', `${objOn ? 1 : 0}|${HOLDS.map(([id]) => id).filter(id => next[id])}|2`); } catch { } refresh();
 }
 const everyHold = on => Object.fromEntries(HOLDS.map(([id]) => [id, on]));
 function toggleObjects() { setHolds(!objOn, Object.values(holding).some(Boolean) ? holding : everyHold(true)); }
 const objectsB = button('On', 'Snap to objects on or off (O)', toggleObjects, $('holds'));
 const holdButtons = HOLDS.map(([id, label, name]) => [id, button(label, name, () => setHolds(objOn || !holding[id], { ...holding, [id]: !objOn || !holding[id] }), $('holds'))]);
 const allHoldsB = button('All', 'Snap to all of these, or to none', () => { const all = objOn && HOLDS.every(([id]) => holding[id]); setHolds(!all, everyHold(!all)); }, $('holds'));
-function showHolds(on) { if (on) { showZooms(false); showWidths(false); showFiles(false); showPlaces(false); showGuides(false); } $('holds').hidden = !on; $('snaps').setAttribute('aria-expanded', on); }
+function showHolds(on) { if (on) { showZooms(false); showUnits(false); showStrokes(false); showWidths(false); showFiles(false); showPlaces(false); showGuides(false); } $('holds').hidden = !on; $('snaps').setAttribute('aria-expanded', on); }
 $('snaps').onclick = () => showHolds($('holds').hidden);
 /** What an item offers to take hold of: its spots, and its lines as short straight pieces. Items never change, so this is worked out once. */
 const offers = new WeakMap();
@@ -704,6 +765,45 @@ function grabGroup(group, dx, dy) {
   for (const { kind, at } of own) if (holding[kind]) { const h = grab(at[0] + dx, at[1] + dy); if (h && (!best || rank(h) < rank(best) - 1e-6)) best = { ...h, by: [h.at[0] - at[0], h.at[1] - at[1]] }; }
   return best;
 }
+// Level with: a point being placed settles straight beside, above or below a spot that is already there.
+const isLevel = () => objOn && holding.level && tool !== 'dim' && tool !== 'text' && !action?.group, same = (a, b) => !!a && !!b && Math.abs(a[0] - b[0]) < .01 && Math.abs(a[1] - b[1]) < .01;
+/** The spots on the screen to be level with, also those of the line being drawn itself. */
+function levelSpots() {
+  if (!isLevel()) return []; const [l, t, r, b] = view(), start = startOf(), item = action?.item, mine = chain ? chain.knots : item?.type === 'path' && item.straight ? item.path.filter((_, i) => i !== action.point) : start ? [start] : [];
+  return [...still().flatMap(o => offersOf(o).spots.filter(s => s.kind === 'corner' || holding[s.kind]).map(s => s.at)), ...mine].filter(([x, y]) => x >= l && x <= r && y >= t && y <= b);
+}
+/** The spot whose place along an axis is nearest to v. When several are the same, the one closest by, and rather not the start of the line. */
+function nearLevel(spots, axis, v, at, reach) {
+  const start = startOf(); let best = null;
+  for (const s of spots) { const d = Math.abs(s[axis] - v); if (d > reach) continue; const own = same(s, start), far = Math.abs(s[1 - axis] - at[1 - axis]); if (!best || d < best.d - .01 || d < best.d + .01 && (own === best.own ? far < best.far : best.own)) best = { s, d, own, far }; }
+  return best?.s;
+}
+const levelReach = () => toGrid() ? grid === 'iso' ? 0 : Math.min(sc(6), GRID * .45) : sc(6);
+function toLevel(p, to) {
+  const spots = levelSpots(), reach = levelReach(), out = [...to]; if (!reach) return to;
+  for (const axis of [0, 1]) { if (toLines() && rulers.some(r => r.axis === axis && r.at === to[axis])) continue; const s = nearLevel(spots, axis, p[axis], p, reach); if (s) out[axis] = s[axis]; }
+  return out;
+}
+/** The same for a line kept straight with Shift: only its length changes. */
+function levelAlong(from, [dx, dy]) {
+  const spots = levelSpots(), reach = levelReach(), d = [dx, dy], p = [from[0] + dx, from[1] + dy]; let by = 1, least = Infinity; if (!reach) return d;
+  for (const axis of [0, 1]) if (Math.abs(d[axis]) > .01) { const s = nearLevel(spots, axis, p[axis], p, reach), f = s && (s[axis] - from[axis]) / d[axis]; if (f > .01 && Math.abs(f - 1) < least) { least = Math.abs(f - 1); by = f; } }
+  return [dx * by, dy * by];
+}
+/** The spots a place is exactly level with, for the dotted lines. */
+function levelMarks(at) {
+  const spots = levelSpots(), start = startOf();
+  return [0, 1].flatMap(axis => { const s = nearLevel(spots, axis, at[axis], at, .01); return s && !same(s, start) && Math.abs(s[1 - axis] - at[1 - axis]) > sc(8) ? [s] : []; });
+}
+function drawLevel() {
+  if (letGo || !show.snap || !isLevel()) return; const p = action?.item && items !== action.before && selected ? points(selected)[action.point] : null, at = p ? !p.bend && p.at : landingAt(); if (!at) return;
+  g.save(); g.lineCap = 'round'; g.strokeStyle = accent();
+  for (const [x, y] of levelMarks(at)) {
+    g.lineWidth = sc(2); g.setLineDash([sc(1), sc(6)]); g.beginPath(); g.moveTo(x, y); g.lineTo(...at); g.stroke();
+    g.setLineDash([]); g.beginPath(); g.moveTo(x - sc(5), y); g.lineTo(x + sc(5), y); g.moveTo(x, y - sc(5)); g.lineTo(x, y + sc(5)); g.stroke();
+  }
+  g.restore();
+}
 const holdSign = { corner: 'M-7 -7H7V7H-7Z', mid: 'M0 -8L8 6H-8Z', centre: 'M-8 0a8 8 0 1 0 16 0a8 8 0 1 0 -16 0M-3 0H3M0 -3V3', quad: 'M0 -9L9 0L0 9L-9 0Z', cross: 'M-7 -7L7 7M-7 7L7 -7', perp: 'M-7 -8V7H8M-7 0H0V7', tangent: 'M-6 2a6 6 0 1 0 12 0a6 6 0 1 0 -12 0M-9 -4H9', near: 'M-7 -7H7L-7 7H7Z' };
 /** A sign for the kind of spot, with its name beside it. */
 function drawHold({ kind, at: [x, y] }) {
@@ -736,6 +836,7 @@ function setStyles(some, stay) {
   if (typing) { if (!stay) typing.el.focus(); refresh(); } else restyle(o => o.type === 'text' ? 'across' in some || 'down' in some || 'outside' in some ? o : { ...o, ...some } : o.label && Object.keys(some).some(k => o.label[k] !== some[k]) ? { ...o, label: { ...o.label, ...some } } : o);
 }
 function setColour(value) {
+  if (tool === 'dim' && !typing) { dimInk = value; keepUnits(); restyle(o => o.type === 'dim' ? { ...o, colour: value } : o); return; } // dimensions have a colour of their own
   if (inking === 'fill' && !typing) { setFillColour(value); return; }
   colour = value; styleTyping();
   if (typing) { typing.el.focus(); refresh(); } else restyle(o => o.type === 'image' ? o : { ...o, colour, ...(o.fill && o.fillColour === o.colour && { fillColour: colour }), ...(o.label && o.label.colour === o.colour && colour !== o.colour && { label: { ...o.label, colour } }) }); // text in another colour than its shape keeps it
@@ -774,6 +875,7 @@ const HELP = [
   ['Colour, thickness and fill', [
     ['', 'Colours [1] to [6]', 'Click a colour, or press its number. The rainbow button offers any colour.'],
     ['Line colour', 'Line and fill colour [X]', 'The open square is the line colour and the solid square the fill colour. Click one, or press [X], and the colours then change that one, also of what is picked. Choosing a fill colour fills shapes without a fill. The fill starts out the same as the line; click the solid square again to go back to that.'],
+    ['Line style', 'Dashed, dotted and your own', 'The button beside the fills. The ready-made ones grow with the thickness. For your own, type the length of a dash and a gap in pixels, such as 12, 6, or more pairs, and press Enter; the last five are kept. It also changes what is picked.'],
     ['', 'Thickness', 'Five sizes on the toolbar. The button with the dots has more, and a box for any thickness from 0.5 to 200 pixels. It also changes what is picked.'],
     ['', 'Thickness', 'The three dots set thin, medium or thick lines.'],
     ['Hatch', 'Fills', 'Hatch, cross-hatch and light tint are used for new boxes and circles until you choose No fill.'],
@@ -822,7 +924,10 @@ const HELP = [
     ['Dimension', 'Dimension [W]', 'Drag from one corner or end to the other. It takes hold of corners, ends and middles, and writes the distance beside them. [Shift] keeps it level or upright, [Alt] places it anywhere.'],
     ['Edit points', 'Move the line further out', 'Press [N], click the dimension and drag its round handle. The square points change what it measures, and the number follows.'],
     ['', 'Where they go', 'Always on the Dimensions layer, so you can hide them all at once.'],
-    ['', 'Units', 'Pixels, like the grid size. In a DXF they are millimetres: 1 grid square is 10 mm.'],
+    ['', 'Their own colour', 'Dimensions are purple. Press [W] and choose another colour to change that for the next ones; it does not change the colour you draw with. To recolour one that is there, pick it and choose a colour.'],
+    ['', 'Units and scale', 'Click px on the status bar to choose pixels, mm, cm, m, inches or feet, then type how big 1 grid square is in real life. All sizes, coordinates and dimensions follow, also those already there. The drawing itself does not change. Changing the grid size later keeps the scale.'],
+    ['', 'Ruler [U]', 'Along the top and the left, in the chosen unit and counted from 0,0. It marks where the pointer is and how big the selected things are. Drag from it onto the page to add a guide line. Its corner opens the units.'],
+    ['', 'In a DXF', 'Always in millimetres, at the real size. With pixels chosen, 1 grid square is 10 mm.'],
   ]],
   ['Layers', [
     ['Layers', 'Show the layers [Y]', 'The list has Guide lines, Dimensions, Shapes and any layers you add. The one on top is in front.'],
@@ -850,7 +955,8 @@ const HELP = [
   ]],
   ['Zoom and pan', [
     ['', 'Zoom', 'Hold [Ctrl] and turn the mouse wheel; it zooms in on the pointer. Or press [Ctrl +] and [Ctrl −]. From 10% to 1600%.'],
-    ['', 'Zoom choices', 'Click the percentage on the status bar. Fit drawing [0] shows everything drawn, Fit page the whole page, and Zoom to selection [Z] fills the window with what is picked. 100% [Ctrl+0] also puts the page back in its normal place.'],
+    ['', 'Zoom buttons', 'On the top bar: zoom out, the percentage (click it to go back to 100%), zoom in, fit drawing, zoom to selection and fit page.'],
+    ['', 'Zoom choices', 'The same choices are under the percentage on the status bar. Fit drawing [0] shows everything drawn, Fit page the whole page, and Zoom to selection [Z] fills the window with what is picked. 100% [Ctrl+0] also puts the page back in its normal place.'],
     ['', 'Move the view', 'Hold [Space] and drag, or drag with the middle mouse button; both work with any tool. Or press Pan on the status bar [H] and drag. The mouse wheel moves up and down, with [Shift] sideways, when part of the page is out of view.'],
     ['', 'What stays the same', 'Sizes, coordinates, the grid size and everything you copy or save. Only the view changes. Snapping takes hold within the same distance on the screen, so zoom in to place things precisely.'],
     ['', 'The darker area', 'That is beside the page. The page is as big as the window at 100% and grows when you draw past its right or bottom edge.'],
@@ -864,6 +970,7 @@ const HELP = [
     ['', 'Size and look', 'While a grid is on, the status bar has its size (5 to 200 pixels) and a choice of Lines or Dots.'],
   ]],
   ['Snapping to objects', [
+    ['Snap to objects', 'Level with something', 'While you draw, a dotted line shows when the point is level with a corner or end that is there already, or straight above or below it, and the point settles there. So the last side of a frame ends exactly as low as the first. [Alt] lets go. Level with, under Objects on the status bar, switches it off.'],
     ['Snap to objects', 'On and off [O]', 'What you draw or move takes hold of what is already there, within 10 pixels. It works with or without the grid, and goes before it. A sign and its name show what it holds.'],
     ['', 'Choose what to hold', 'Press Objects on the status bar and switch each kind on or off. SketchPad remembers your choice.'],
     ['', 'Corners, Middles, Centres', 'Corners of shapes and ends of lines, halfway along a side or line, and the centre of a shape, circle or picture.'],
@@ -874,7 +981,7 @@ const HELP = [
     ['', 'Let go for a moment', 'Hold [Alt].'],
   ]],
   ['Coordinates', [
-    ['', 'Where am I?', 'The status bar shows X and Y of the pointer, in pixels from 0,0. While something snaps, it is the place where the point lands.'],
+    ['', 'Where am I?', 'The status bar shows X and Y of the pointer, counted from 0,0 in the chosen unit. While something snaps, it is the place where the point lands.'],
     ['', 'Choose where 0,0 is', 'Click Grid position on the status bar (it shows X and Y while the pointer is on the page), then one of the nine dots: a corner, the middle of a side, or the middle of the page. Pick a spot puts it anywhere; guide lines, and corners, ends and middles of items attract it, unless you hold [Alt]. A small cross marks the place.'],
     ['', 'What follows', 'The grid starts at 0,0, and guide lines count from there. Left of it X is negative. It stays put when the window changes size.'],
     ['', 'Plus and minus', 'Press Grid position, then the i button. The page then shows where X and Y are plus or minus, with arrows from 0,0. It follows when you choose another place or turn on Y counts up. Press i again to hide it; it also goes away when you go on drawing.'],
@@ -895,7 +1002,7 @@ const HELP = [
     ['', 'What they show', 'Sizes and angles while you draw, distances while you move, dashed lines when items line up, and green lines in the middle of the page. An angle turns green at 45°, 90° and so on.'],
     ['', 'Choose which ones', 'Press Guides on the status bar to switch each kind on or off, or all of them.'],
     ['', 'Off and on [R]', 'Turns off the ones that are on, and back on again.'],
-    ['', 'Units', 'All numbers are pixels, the same as the grid size.'],
+    ['', 'Units', 'Sizes are in the unit chosen on the status bar: pixels, mm, cm, m, inches or feet.'],
   ]],
   ['Dark work area', [
     ['Dark work area', 'Dark on or off [D]', 'Black and white trade places and the other colours get brighter. Turning it off brings the original colours back.'],
@@ -907,11 +1014,11 @@ const HELP = [
     ['', 'PNG [Ctrl+S]', 'A sharp picture for chats and documents. PNG without background lets what is behind it show through.'],
     ['', 'JPG', 'A picture for places that do not take PNG.'],
     ['', 'SVG', 'For drawing programs and web pages. It stays sharp at any size.'],
-    ['', 'DXF', 'For CAD, in millimetres: 1 grid square is 10 mm. Fills and pictures are left out.'],
+    ['', 'DXF', 'For CAD, in millimetres and to the scale set under the units (with pixels chosen, 1 grid square is 10 mm). Fills and pictures are left out.'],
   ]],
   ['Keyboard shortcuts', [
     ['keys', '[P] [L] [A] [V]', 'Pen, line, arrow, curve'], ['keys', '[B] [C] [T]', 'Box, circle, text'], ['keys', '[F] [E]', 'Fill, eraser'], ['keys', '[M] [N]', 'Select and move, edit points'], ['keys', '[K]', 'Keep going with lines and curves'],
-    ['keys', '[G] [I] [S]', 'Square grid, isometric grid, snap'], ['keys', '[W]', 'Dimension'], ['keys', '[Y]', 'Layers'], ['keys', '[]] [[]', 'Bring to front, send to back'], ['keys', '[R]', 'Live guides off and on'], ['keys', '[D]', 'Dark work area'], ['keys', '[1] to [6]', 'Colours'], ['keys', '[X]', 'Line or fill colour'],
+    ['keys', '[G] [I] [S]', 'Square grid, isometric grid, snap'], ['keys', '[W]', 'Dimension'], ['keys', '[Y]', 'Layers'], ['keys', '[]] [[]', 'Bring to front, send to back'], ['keys', '[R]', 'Live guides off and on'], ['keys', '[D]', 'Dark work area'], ['keys', '[1] to [6]', 'Colours'], ['keys', '[X]', 'Line or fill colour'], ['keys', '[U]', 'Ruler on or off'],
     ['keys', '[Ctrl] and the wheel', 'Zoom in and out'], ['keys', '[Ctrl +] [Ctrl −]', 'Zoom in, zoom out'], ['keys', '[Ctrl+0]', 'Back to 100%'], ['keys', '[0] [Z]', 'Fit the drawing, zoom to selection'], ['keys', '[H] or [Space]', 'Move the view'],
     ['keys', '[Shift] while drawing', 'Straight lines, squares and round circles'], ['keys', '[Alt] while placing', 'Anywhere, off the grid'], ['keys', '[Shift] and click', 'Pick more items or points'],
     ['keys', '[Ctrl+Z] [Ctrl+Y]', 'Undo, redo'], ['keys', '[Ctrl+C] [Ctrl+V]', 'Copy, paste'], ['keys', '[Ctrl+X]', 'Cut'], ['keys', '[Ctrl+A]', 'Select everything'], ['keys', '[Ctrl+D]', 'Duplicate what is picked'], ['keys', '[Ctrl+S] [Ctrl+O]', 'Save as PNG, open a SketchPad file'],
@@ -1033,9 +1140,9 @@ function dimParts(o) {
   return { a, b, long, n, p: [a[0] + n[0] * off, a[1] + n[1] * off], q: [b[0] + n[0] * off, b[1] + n[1] * off] };
 }
 /** The number, where its middle goes and how it slants: always above the line and never upside down. k is for other units. */
-function dimWords(o, k = 1) {
+function dimWords(o, k = 0) {
   const { long, p, q } = dimParts(o); let angle = Math.atan2(q[1] - p[1], q[0] - p[0]); if (angle > Math.PI / 2 - 1e-9) angle -= Math.PI; else if (angle < -Math.PI / 2 - 1e-9) angle += Math.PI;
-  const up = o.size / 2 + o.px * .62; return { text: String(+(long * k).toFixed(k === 1 ? 1 : 2)), angle, at: [(p[0] + q[0]) / 2 + Math.sin(angle) * up, (p[1] + q[1]) / 2 - Math.cos(angle) * up] };
+  const up = o.size / 2 + o.px * .62; return { text: k ? String(+(long * k).toFixed(2)) : say(long, 1), angle, at: [(p[0] + q[0]) / 2 + Math.sin(angle) * up, (p[1] + q[1]) / 2 - Math.cos(angle) * up] };
 }
 function traceDim(c, o) {
   const { a, b, n, p, q, long } = dimParts(o), way = Math.sign(o.off || 0), beside = ([x, y], d) => [x + n[0] * d * way, y + n[1] * d * way];
@@ -1139,7 +1246,7 @@ function tell() {
     : tool === 'points' && selected && marked().size ? `${marked().size} of ${points(selected).length} points selected: drag one to move ${marked().size > 1 ? 'them all' : 'it'}, Delete removes ${marked().size > 1 ? 'them' : 'it'}. Shift+click or drag a frame to select more`
     : tool === 'points' && selected ? `Drag a ${bends(selected) ? 'square to move a point, or a round handle to bend' : selected.type === 'box' ? 'corner. Shift keeps it a box' : selected.type === 'circle' ? 'point to stretch it' : 'point to move it'}. Double-click the line to add a point`.concat(toGrid() ? '. Alt places it off the grid' : toLines() ? '. Alt ignores the guide lines' : objOn ? '. Alt ignores other objects' : '') : howTo();
 }
-for (const place of [bar, $('words'), $('cell'), $('spin'), $('where'), $('pts'), $('look'), $('places'), $('files'), $('guides'), $('rulers'), $('ruler'), $('holds'), $('snaps'), $('widths'), $('zooms'), $('zoom'), $('hand'), $('layers'), $('live'), $('helpb'), $('ver')]) {
+for (const place of [bar, $('words'), $('cell'), $('spin'), $('where'), $('pts'), $('look'), $('places'), $('files'), $('guides'), $('rulers'), $('ruler'), $('holds'), $('snaps'), $('corner'), $('strokes'), $('units'), $('unitb'), $('widths'), $('zooms'), $('zoom'), $('hand'), $('layers'), $('live'), $('helpb'), $('ver'), $('topzoom')]) {
   const over = e => { pointed = e.target.closest?.('button, input, select') || e.target.closest?.('#any')?.lastChild || null; tell(); hint(pointed); }, out = () => { pointed = null; tell(); hint(null); };
   place.addEventListener('pointerover', over); place.addEventListener('pointerleave', out);
   place.addEventListener('focusin', e => { if (e.target.matches(':focus-visible')) over(e); }); place.addEventListener('focusout', out);
@@ -1155,7 +1262,7 @@ function refresh() {
   for (const [id, b] of toolButtons) b.setAttribute('aria-pressed', id === tool); $('hand').setAttribute('aria-pressed', tool === 'hand');
   keepB.setAttribute('aria-pressed', keepOn);
   document.documentElement.classList.toggle('dark', dark); darkB.setAttribute('aria-pressed', dark);
-  const ink = inking === 'fill' && !typing ? fillNow() : colour; for (const [id, b] of inkButtons) { b.setAttribute('aria-pressed', id === (typing ? 'line' : inking)); b.firstChild.style.color = shown(id === 'fill' ? fillNow() : colour); }
+  const sizing = tool === 'dim' && !typing, ink = sizing ? dimInk : inking === 'fill' && !typing ? fillNow() : colour; for (const [id, b] of inkButtons) { b.setAttribute('aria-pressed', id === (typing || sizing ? 'line' : inking)); b.firstChild.style.color = shown(id === 'fill' ? fillNow() : sizing ? dimInk : colour); }
   colourButtons.forEach(([v, b], i) => {
     b.setAttribute('aria-pressed', v === ink); b.firstChild.style.background = shown(v);
     b.setAttribute('aria-label', `${COLOURS[dark && i % 5 === 0 ? 5 - i : i][0]} (${i + 1})`); // black and white trade places
@@ -1163,7 +1270,7 @@ function refresh() {
   any.classList.toggle('on', !COLOURS.some(c => c[1] === ink));
   for (const [v, b] of sizeButtons) b.setAttribute('aria-pressed', v === size); for (const [v, b] of widthButtons) b.setAttribute('aria-pressed', v === size); if (document.activeElement !== $('width')) $('width').value = size;
   { const odd = !SIZES.some(s => s[1] === size); moreSizes.setAttribute('aria-pressed', odd); if (moreSizes.textContent !== (odd ? String(size) : '…')) moreSizes.textContent = odd ? size : '…'; }
-  for (const [v, b] of fillButtons) b.setAttribute('aria-pressed', v === fill);
+  for (const [v, b] of fillButtons) b.setAttribute('aria-pressed', v === fill); strokesB.setAttribute('aria-pressed', dash.length > 0); for (const [v, b] of strokeButtons) b.setAttribute('aria-pressed', String(v) === String(dash));
   if (!grid && !rulers.length) snapOn = false; // nothing left to snap to
   if (!rulers.includes(ruler) || tool !== 'move' || picked.length) ruler = null;
   for (const b of [objB, objectsB, $('snaps')]) b.setAttribute('aria-pressed', objOn); for (const [id, b] of holdButtons) b.setAttribute('aria-pressed', objOn && holding[id]); allHoldsB.setAttribute('aria-pressed', objOn && HOLDS.every(([id]) => holding[id]));
@@ -1181,7 +1288,7 @@ function refresh() {
   { const at = ANCHORS.findIndex(a => startsAt(anchorAt(a))); placeOfGrid.forEach((b, i) => b.setAttribute('aria-pressed', siting ? i === 9 : i === (at < 0 ? 9 : at))); upB2.setAttribute('aria-pressed', yUp); signsB.setAttribute('aria-pressed', signsOn); }
   pageB.setAttribute('aria-pressed', toPage); gridB.setAttribute('aria-pressed', grid === 'square'); isoB.setAttribute('aria-pressed', grid === 'iso');
   $('pts').hidden = tool !== 'points' || !selected; $('delpt').setAttribute('aria-disabled', !marked().size);
-  $('spin').hidden = !picked.length && !selected; $('live').setAttribute('aria-pressed', anyGuide()); allB.setAttribute('aria-pressed', GUIDES.every(([id]) => show[id])); for (const [id, b] of guideButtons) b.setAttribute('aria-pressed', show[id]); $('cell').hidden = $('look').hidden = !grid; $('aslines').setAttribute('aria-pressed', !dots); $('asdots').setAttribute('aria-pressed', dots); if (document.activeElement !== $('cellpx')) $('cellpx').value = grid === 'iso' ? ISO : GRID; snapB.setAttribute('aria-pressed', snapOn);
+  $('spin').hidden = !picked.length && !selected; $('live').setAttribute('aria-pressed', anyGuide()); allB.setAttribute('aria-pressed', GUIDES.every(([id]) => show[id])); for (const [id, b] of guideButtons) b.setAttribute('aria-pressed', show[id]); $('cell').hidden = $('look').hidden = !grid; $('aslines').setAttribute('aria-pressed', !dots); $('asdots').setAttribute('aria-pressed', dots); tellUnits(); snapB.setAttribute('aria-pressed', snapOn);
   for (const b of exportButtons) b.disabled = !items.length && !chain && !typing;
   undoB.disabled = !past.length && !chain; redoB.disabled = !future.length;
   copyB.disabled = !items.length && !chain; clearB.disabled = copyB.disabled && !rulers.length;
@@ -1213,7 +1320,8 @@ function paint(c, o) {
     c.save(); c.translate(...at); c.rotate(angle); c.font = `600 ${o.px}px ${family('Segoe UI')}`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(text, 0, 0); c.restore(); return;
   }
   if (o.fill) paintFill(c, o);
-  c.beginPath(); trace(c, o); c.stroke();
+  if (o.dash?.length) { c.setLineDash(dashOf(o)); c.beginPath(); trace(c, o, true); c.stroke(); c.setLineDash([]); if (o.arrow || o.type === 'arrow') { c.beginPath(); tipOf(c, o); c.stroke(); } } // the head of an arrow stays solid
+  else { c.beginPath(); trace(c, o); c.stroke(); }
   if (o.label) paintLabel(c, o);
 }
 // Text in a shape belongs to it: it stays in the middle, wraps to the width and goes wherever the shape goes.
@@ -1271,12 +1379,14 @@ function paintFill(c, o) {
   if (o.fill === 'cross') for (let k = Math.floor((l - b) / step) * step; k <= r - t; k += step) { c.moveTo(k + t, t); c.lineTo(k + b, b); }
   c.stroke(); c.restore();
 }
-function trace(c, o) {
+/** The head of an arrow. */
+function tipOf(c, o) { if (o.type === 'path') head(c, ...o.path.slice(-2), headLength(o)); else head(c, [o.x, o.y], [o.x2, o.y2], headLength(o)); }
+function trace(c, o, bare) {
   if (o.type === 'dim') { traceDim(c, o); return; }
   if (o.type === 'path') {
     const p = o.path; c.moveTo(...p[0]);
     if (o.straight) for (const q of p.slice(1)) c.lineTo(...q); else for (let i = 1; i < p.length; i += 3) c.bezierCurveTo(...p[i], ...p[i + 1], ...p[i + 2]);
-    if (o.closed) c.closePath(); if (o.arrow) head(c, p[p.length - 2], p[p.length - 1], headLength(o)); return;
+    if (o.closed) c.closePath(); if (o.arrow && !bare) tipOf(c, o); return;
   }
   if (o.type === 'pen') {
     const p = o.points; c.moveTo(p[0][0], p[0][1]);
@@ -1290,7 +1400,7 @@ function trace(c, o) {
   else if (o.type === 'circle') c.ellipse((o.x + o.x2) / 2, (o.y + o.y2) / 2, Math.abs(o.x2 - o.x) / 2, Math.abs(o.y2 - o.y) / 2, 0, 0, 7);
   else {
     c.moveTo(o.x, o.y); c.lineTo(o.x2, o.y2);
-    if (o.type === 'arrow') head(c, [o.x, o.y], [o.x2, o.y2], headLength(o));
+    if (o.type === 'arrow' && !bare) tipOf(c, o);
   }
 }
 function head(c, [x, y], [x2, y2], len) {
@@ -1320,7 +1430,7 @@ function smooth(k, closed) {
 }
 function chained(knots, closed) {
   const straight = tool === 'line';
-  return { type: 'path', colour, size, straight, closed, path: straight ? knots : smooth(knots, closed), ...(closed && fill && { fill, fillColour: fillNow() }) };
+  return { type: 'path', colour, size, ...dashed(), straight, closed, path: straight ? knots : smooth(knots, closed), ...(closed && fill && { fill, fillColour: fillNow() }) };
 }
 const closes = () => chain.at && chain.knots.length > 2 && chain.at === chain.knots[0];
 /** Where the next point goes: on the first one when close to it, otherwise at the pointer. */
@@ -1328,7 +1438,7 @@ function aim(e, x, y) {
   const k = chain.knots, last = k[k.length - 1];
   if (k.length > 2 && Math.hypot(k[0][0] - x, k[0][1] - y) < sc(10)) return k[0];
   if (free(e)) return [x, y];
-  if (e.shiftKey) { const [dx, dy] = straighten(x - last[0], y - last[1]); return [last[0] + dx, last[1] + dy]; }
+  if (e.shiftKey) { const [dx, dy] = levelAlong(last, straighten(x - last[0], y - last[1])); return [last[0] + dx, last[1] + dy]; }
   return snap(x, y);
 }
 function finishChain(closed = false) {
@@ -1544,7 +1654,7 @@ function extent(list, texts) {
 let hover = null, landed = '';
 function landing() {
   if (siting) return hover && (letGo ? hover : siteSpot(...hover));
-  const at = landingAt(); return at && (toGrid() || onRuler(at) || grab(...at, .01) || tool === 'dim' && (draft || hover && String(at) !== String(hover))) ? at : null;
+  const at = landingAt(); return at && (toGrid() || onRuler(at) || grab(...at, .01) || levelMarks(at).length || tool === 'dim' && (draft || hover && String(at) !== String(hover))) ? at : null;
 }
 function landingAt() {
   if (!toGrid() && !toLines() && !objOn && tool !== 'dim' || !show.snap || typing || tool === 'pen') return null;
@@ -1563,8 +1673,8 @@ const isMoving = () => !!action?.group && !action.turn && items !== action.befor
 /** The space several items take up, without the thickness of their lines. */
 const around = list => list.map(o => span(o, true)).reduce((a, b) => [Math.min(a[0], b[0]), Math.min(a[1], b[1]), Math.max(a[2], b[2]), Math.max(a[3], b[3])]);
 function fromMiddle() {
-  const [l, t, r, b] = around(picked), x = Math.round((l + r - PAGE[0]) / 2), y = Math.round((t + b - PAGE[1]) / 2);
-  return x || y ? `From the middle of the page: ${[x && `${Math.abs(x)} ${x > 0 ? 'right' : 'left'}`, y && `${Math.abs(y)} ${y > 0 ? 'down' : 'up'}`].filter(Boolean).join(', ')}` : 'In the middle of the page';
+  const [l, t, r, b] = around(picked), x = inUnit((l + r - PAGE[0]) / 2), y = inUnit((t + b - PAGE[1]) / 2);
+  return x || y ? `From the middle of the page: ${[x && `${named(Math.abs(x))} ${x > 0 ? 'right' : 'left'}`, y && `${named(Math.abs(y))} ${y > 0 ? 'down' : 'up'}`].filter(Boolean).join(', ')}` : 'In the middle of the page';
 }
 /** What a moving item can line up with: the edges and middles of the others, and the middle of the page. Axis 0 is across, 1 is down. */
 const targets = (others, axis) => [...others.flatMap(b => [b[axis], (b[axis] + b[axis + 2]) / 2, b[axis + 2]].map(at => ({ at, b }))), { at: (axis ? PAGE[1] : PAGE[0]) / 2, page: true }, ...(toLines() ? rulers.filter(r => r.axis === axis).map(r => ({ at: r.at, line: true })) : [])];
@@ -1580,10 +1690,12 @@ function tag(text, x, y, colour) { // for a place on the page, but always the sa
   x = Math.max(w / 2 + 2, Math.min(desk.clientWidth - w / 2 - 2, x)); y = Math.max(12, Math.min(desk.clientHeight - 12, y));
   g.fillStyle = colour; g.beginPath(); g.roundRect(x - w / 2, y - 10, w, 20, 5); g.fill(); g.fillStyle = dark ? '#171b21' : '#fff'; g.fillText(text, x, y + .5); g.restore();
 }
-/** The length of a line, beside its moving end. */
-function tagLine([x, y], [x2, y2]) {
+/** The length of a line, beside its middle so the pointer is never on it. Away from the angle at its start, or else above it. */
+function tagLine([x, y], [x2, y2], rays = []) {
   const long = Math.hypot(x2 - x, y2 - y); if (long < 1 || !show.size) return;
-  tag(String(Math.round(long)), x2 + (x2 - x) / long * sc(34), y2 + (y2 - y) / long * sc(24), accent());
+  const a = Math.atan2(y2 - y, x2 - x), by = rays.length ? rays.map(r => between(r, a)).reduce((p, q) => Math.abs(q) < Math.abs(p) ? q : p) : a, flat = Math.abs(Math.sin(by)) < .01;
+  let nx = -Math.sin(a), ny = Math.cos(a); if (flat ? ny > .01 || Math.abs(ny) <= .01 && nx < 0 : by < 0) { nx = -nx; ny = -ny; }
+  const text = say(long), off = sc(9 + Math.abs(nx) * (text.length * 4 + 6) + Math.abs(ny) * 10); tag(text, (x + x2) / 2 + nx * off, (y + y2) / 2 + ny * off, accent());
 }
 /** The directions in which lines leave from a spot. */
 function raysAt([x, y], list) {
@@ -1608,14 +1720,14 @@ function drawAngle([x, y], to, others) {
 }
 function tagSize(o) {
   if (!show.size) return;
-  const [l, t, r, b] = span(o, true), w = Math.round(r - l), h = Math.round(b - t); if (!w && !h) return;
-  tag(o.type === 'circle' && Math.abs(r - l - b + t) < .5 ? `Ø ${w}` : `${w} × ${h}`, (l + r) / 2, b + o.size / 2 + sc(18), accent());
+  const [l, t, r, b] = span(o, true), w = inUnit(r - l), h = inUnit(b - t); if (Math.max(r - l, b - t) < .5) return;
+  tag(o.type === 'circle' && Math.abs(r - l - b + t) < .5 ? named(`Ø ${w}`) : named(`${w} × ${h}`), (l + r) / 2, b + o.size / 2 + sc(18), accent());
 }
 function drawMeasures() {
   const moving = isMoving(), shape = draft?.type === 'box' || draft?.type === 'circle';
   if (show.centre) if (moving || shape || tool === 'move' && picked.length && !action) drawMiddle(shape ? span(draft, true) : around(picked), moving);
   if (moving || shape) drawGuides(moving ? around(picked) : span(draft, true), moving);
-  const line = (a, b, rays) => { tagLine(a, b); drawAngle(a, b, rays); };
+  const line = (a, b, rays) => { tagLine(a, b, rays); drawAngle(a, b, rays); };
   if (draft && draft.type !== 'pen' && draft.type !== 'dim') shape ? tagSize(draft) : line([draft.x, draft.y], [draft.x2, draft.y2], action.rays ??= raysAt([draft.x, draft.y], seen()));
   else if (chain?.at) { const k = chain.knots, a = k.at(-1), b = k.at(-2); line(a, chain.at, b ? [Math.atan2(b[1] - a[1], b[0] - a[0])] : raysAt(a, seen())); }
   else if (action?.item && items !== action.before && selected && selected.type !== 'dim') {
@@ -1661,7 +1773,7 @@ function drawGuides(b, moving) {
     }
     if (!best) continue;
     const from = b[near], to = from + best.gap * way, mid = (from + to) / 2; line(o, best.at, Math.min(from, to), Math.max(from, to)); for (const e of [from, to]) line(axis, e, best.at - sc(5), best.at + sc(5));
-    const aside = best.gap < sc(46) ? axis ? [sc(26), 0] : [0, sc(18)] : [0, 0]; tag(String(Math.round(best.gap)), (axis ? best.at : mid) + aside[0], (axis ? mid : best.at) + aside[1], colour);
+    const aside = best.gap < sc(46) ? axis ? [sc(26), 0] : [0, sc(18)] : [0, 0]; tag(say(best.gap), (axis ? best.at : mid) + aside[0], (axis ? mid : best.at) + aside[1], colour);
   }
   g.restore();
 }
@@ -1711,7 +1823,7 @@ function draw() {
   });
   if (tool === 'move' && picked.length && !action?.frame) drawTurner();
   if (action?.frame) { const [x, y, x2, y2] = action.frame; g.fillStyle = dark ? 'rgba(109,179,242,.16)' : 'rgba(28,93,153,.12)'; g.strokeStyle = accent(); g.lineWidth = sc(1); g.fillRect(x, y, x2 - x, y2 - y); g.strokeRect(x, y, x2 - x, y2 - y); }
-  drawMeasures(); drawLanding(); tellPlace(); placeTyping(); if ($('zoom').textContent !== `${Math.round(Z * 100)}%`) $('zoom').textContent = `${Math.round(Z * 100)}%`;
+  drawMeasures(); drawLevel(); drawLanding(); tellPlace(); placeTyping(); if ($('zoom').textContent !== `${Math.round(Z * 100)}%`) $('zoom').textContent = topZoom[1].textContent = `${Math.round(Z * 100)}%`;
 }
 /** Where the round handle for rotating sits: above what is picked, or below or inside when there is no room. */
 function turner() {
@@ -1863,7 +1975,7 @@ function combine(op) {
   let made;
   try { made = polygonClipping[op](...shapes.map(tidy)); } catch { toast("Those shapes couldn't be combined. Move one a little and try again"); return; }
   if (!made.length) { toast(op === 'difference' ? 'Nothing would be left of the first shape' : op === 'intersection' ? "Those shapes don't overlap" : 'Nothing would be left'); return; }
-  const o = { type: 'shape', ...(first.layer && { layer: first.layer }), colour: first.colour, size: first.size, fill: first.fill, fillColour: first.fillColour, label: shapes.find(o => o.label)?.label, rings: made.flat().map(r => r.slice(0, -1)) };
+  const o = { type: 'shape', ...(first.layer && { layer: first.layer }), colour: first.colour, size: first.size, ...(first.dash && { dash: first.dash }), fill: first.fill, fillColour: first.fillColour, label: shapes.find(o => o.label)?.label, rings: made.flat().map(r => r.slice(0, -1)) };
   picked = [o]; change(items.filter(i => i === first || !shapes.includes(i)).map(i => i === first ? o : i));
 }
 /** Lines up what is picked: with each other, or with the page if that is chosen or only one is picked. Axis 0 is across, 1 is down; at runs from 0 (left, top) to 1. */
@@ -1896,7 +2008,61 @@ const zoomButtons = [
   button('−', 'Zoom out (Ctrl+−, or Ctrl and the mouse wheel)', () => zoomStep(-1), $('zooms')), button('+', 'Zoom in (Ctrl and +, or Ctrl and the mouse wheel)', () => zoomStep(1), $('zooms')),
   button('100%', 'Back to 100%, with the page in its normal place (Ctrl+0)', zoomHome, $('zooms')), button('Fit drawing', 'Show everything that is drawn (0)', fitDrawing, $('zooms')),
   button('Fit page', 'Show the whole page', () => fit(whole(), 1), $('zooms')), button('Zoom to selection', 'Fill the window with what is picked (Z)', fitPicked, $('zooms'))];
-function showZooms(on) { if (on) { showFiles(false); showPlaces(false); showGuides(false); showHolds(false); } $('zooms').hidden = !on; $('zoom').setAttribute('aria-expanded', on); }
+// The same on the top bar, always in sight.
+const topZoom = [
+  [svg('<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M7.5 10.5h6"/>'), 'Zoom out (Ctrl+−, or Ctrl and the mouse wheel)', () => zoomStep(-1)],
+  ['100%', 'Back to 100%, with the page in its normal place (Ctrl+0)', zoomHome],
+  [svg('<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M7.5 10.5h6M10.5 7.5v6"/>'), 'Zoom in (Ctrl and +, or Ctrl and the mouse wheel)', () => zoomStep(1)],
+  [svg('<path d="M3 8V3h5M16 3h5v5M21 16v5h-5M8 21H3v-5"/><path d="M7 15.5 11 9l2.5 4L15 11l2 4.5z"/>'), 'Fit drawing: show everything that is drawn (0)', fitDrawing],
+  [svg('<path d="M3 8V3h5M16 3h5v5M21 16v5h-5M8 21H3v-5"/><rect x="8" y="8" width="8" height="8" fill="currentColor"/>'), 'Zoom to selection: fill the window with what is picked (Z)', fitPicked],
+  [svg('<path d="M6 3h8l4 4v14H6zM14 3v4h4"/>'), 'Fit page: show the whole page', () => fit(whole(), 1)],
+].map(([html, name, act]) => button(html, name, act, $('topzoom')));
+// Units and the scale, on the status bar.
+const unitButtons = UNITS.map(([id, name]) => [id, button(id, `${name}: show and type sizes in ${name.toLowerCase()}`, () => setUnit(id), $('units'))]);
+$('units').insertAdjacentHTML('beforeend', '<label id="squarelabel">1 grid square is<input id="squareis" type="number" min="0" step="any" aria-label="Scale: how big one grid square is in real life. Type a number and press Enter"><b></b></label>');
+function setUnit(u) { if (u !== 'px' && !mmPer) mmPer = 10 / cellNow(); unit = u; keepUnits(); listTemplates(); refresh(); }
+$('squareis').onchange = e => { const v = e.target.valueAsNumber, mm = v * UNITS.find(u => u[0] === unit)[2] / cellNow(); if (v > 0 && unitOk(unit, mm)) { mmPer = mm; keepUnits(); listTemplates(); } refresh(); e.target.value = +(cellNow() * per()).toPrecision(6); };
+$('squareis').onkeydown = e => { if (e.key === 'Enter' || e.key === 'Escape') e.target.blur(); };
+// The ruler along the top and the left, in the chosen unit and counted from 0,0. Drag a guide line out of it.
+let scaleOn = true; try { scaleOn = localStorage.getItem('sketchpad-ruler') !== '0'; } catch { }
+document.body.classList.toggle('scaled', scaleOn);
+const scaleB = button('Ruler', 'Ruler along the top and left on or off (U). Drag from it to add a guide line', () => showScale(!scaleOn), $('units'));
+function showScale(on) { if (on === scaleOn) return; resized(() => { scaleOn = on; document.body.classList.toggle('scaled', on); }); try { localStorage.setItem('sketchpad-ruler', on ? '1' : '0'); } catch { } }
+/** How far apart the numbers are, in the unit, and in how many parts that is divided. */
+function scaleStep() { const least = 64 * per() / Z, ten = 10 ** Math.floor(Math.log10(least)), [m, parts] = [[1, 10], [2, 4], [5, 5], [10, 10]].find(([m]) => m * ten >= least * .9999); return { step: m * ten, parts }; }
+function drawScale(p) {
+  if (!scaleOn) return; const dpr = window.devicePixelRatio || 1, { step, parts } = scaleStep(), part = step / parts, digits = Math.max(0, -Math.floor(Math.log10(step) + 1e-9)), size = 22;
+  const dim = dark || matchMedia('(prefers-color-scheme: dark)').matches, ink = dim ? '#c5ced8' : '#3a4654', b = picked.length ? around(picked) : draft && draft.type !== 'pen' ? span(draft, true) : null;
+  for (const axis of [0, 1]) {
+    const c = $(axis ? 'leftscale' : 'topscale'), long = axis ? desk.clientHeight : desk.clientWidth, w = axis ? size : long, h = axis ? long : size, q = c.getContext('2d'), from = axis ? VY : VX, way = axis && yUp ? -1 : 1, spot = at => (at - from) * Z;
+    if (c.width !== Math.round(w * dpr) || c.height !== Math.round(h * dpr)) { c.width = Math.round(w * dpr); c.height = Math.round(h * dpr); c.style.width = w + 'px'; c.style.height = h + 'px'; }
+    q.setTransform(dpr, 0, 0, dpr, 0, 0); q.fillStyle = dim ? '#20262e' : '#f3f5f8'; q.fillRect(0, 0, w, h); if (axis) q.transform(0, 1, 1, 0, 0, 0); // from here on it is always a level one
+    if (b) { q.fillStyle = dim ? 'rgba(109,179,242,.28)' : 'rgba(28,93,153,.2)'; q.fillRect(spot(b[axis]), 0, Math.max(1, (b[axis + 2] - b[axis]) * Z), size); }
+    const ends = [0, long].map(s => (from + s / Z - FROM[axis]) * per() * way).sort((a, b) => a - b); q.strokeStyle = ink; q.lineWidth = 1; q.globalAlpha = .75; q.beginPath();
+    const names = []; for (let n = Math.floor(ends[0] / part) - parts; n <= ends[1] / part; n++) { const x = Math.round(spot(FROM[axis] + n * part / per() * way)) + .5, big = n % parts === 0; q.moveTo(x, size); q.lineTo(x, big ? 0 : parts === 10 && n % 5 === 0 || parts === 4 && n % 2 === 0 ? size - 8 : size - 5); if (big) names.push([x, (n * part).toFixed(digits).replace(/^-(0\.?0*)$/, '$1')]); }
+    q.moveTo(0, size - .5); q.lineTo(long, size - .5); q.stroke(); q.globalAlpha = 1; q.fillStyle = ink; q.font = '10px system-ui, sans-serif'; q.textBaseline = 'middle';
+    for (const [x, name] of names) { q.save(); if (axis) { q.translate(x - 3, 8); q.transform(0, 1, 1, 0, 0, 0); q.rotate(-Math.PI / 2); q.fillText(name, 0, 0); } else q.fillText(name, x + 3, 8); q.restore(); }
+    if (p) { const x = spot(p[axis]); q.fillStyle = dim ? '#ffb454' : '#c25a00'; q.fillRect(x - .75, 0, 1.5, size); }
+  }
+}
+for (const [id, axis] of [['topscale', 1], ['leftscale', 0]]) {
+  const c = $(id), over = e => { const [x, y] = place(e), [l, t, r, b] = view(); return x >= l && y >= t && x <= r && y <= b; }, mine = e => action?.scale && action.id === e.pointerId;
+  c.addEventListener('pointerenter', () => { $('tip').textContent = `Ruler: drag from here onto the page to add ${axis ? 'a level' : 'an upright'} guide line`; }); c.addEventListener('pointerleave', () => tell());
+  c.addEventListener('pointerdown', e => { if (e.button || action) return; e.preventDefault(); finishText(); finishChain(); if (rulersLocked) { toast('Guide lines are locked. Press Lock to unlock them first'); return; } try { c.setPointerCapture(e.pointerId); } catch { } action = { id: e.pointerId, scale: true, before: items, ruler: { was: null, now: { axis, at: -1 } } }; });
+  c.addEventListener('pointermove', e => { if (!mine(e)) return; const at = place(e)[axis]; hover = over(e) ? place(e) : null; action.ruler.now = { axis, at: !over(e) ? -1 : e.altKey ? at : settleRuler(axis, at) }; drawSoon(); });
+  c.addEventListener('pointerup', e => { if (!mine(e)) return; const { now } = action.ruler; action = null; if (offPage(now)) drawSoon(); else addRulers([now]); });
+  c.addEventListener('pointercancel', e => { if (mine(e)) { action = null; drawSoon(); } });
+}
+$('corner').onclick = () => showUnits($('units').hidden);
+function tellUnits() {
+  $('corner').textContent = unit; scaleB.setAttribute('aria-pressed', scaleOn);
+  const box = $('cellpx'); if (document.activeElement !== box) box.value = inUnit(cellNow()); box.min = box.step = unit === 'px' ? 5 : +(5 * per()).toPrecision(6); box.max = unit === 'px' ? 200 : +(200 * per()).toPrecision(6);
+  $('unitb').textContent = unit; for (const [id, b] of unitButtons) b.setAttribute('aria-pressed', id === unit);
+  $('squarelabel').hidden = unit === 'px'; $('squarelabel').lastChild.textContent = unit; if (document.activeElement !== $('squareis')) $('squareis').value = +(cellNow() * per()).toPrecision(6);
+}
+function showUnits(on) { if (on) { showStrokes(false); showZooms(false); showWidths(false); showHolds(false); showFiles(false); showPlaces(false); showGuides(false); } $('units').hidden = !on; $('unitb').setAttribute('aria-expanded', on); }
+$('unitb').onclick = () => showUnits($('units').hidden);
+function showZooms(on) { if (on) { showUnits(false); showStrokes(false); showWidths(false); showFiles(false); showPlaces(false); showGuides(false); showHolds(false); } $('zooms').hidden = !on; $('zoom').setAttribute('aria-expanded', on); }
 $('zoom').onclick = () => showZooms($('zooms').hidden); $('hand').onclick = () => setTool(tool === 'hand' ? 'move' : 'hand');
 desk.addEventListener('wheel', e => {
   e.preventDefault(); const unit = e.deltaMode === 1 ? 33 : e.deltaMode === 2 ? desk.clientHeight : 1, r = desk.getBoundingClientRect();
@@ -1924,7 +2090,7 @@ let action = null;
 const place = e => { const r = canvas.getBoundingClientRect(); return [VX + sc(e.clientX - r.left), VY + sc(e.clientY - r.top)]; };
 canvas.addEventListener('pointerdown', e => {
   if (e.button !== 0 || action) return;
-  e.preventDefault(); showFiles(false); showGuides(false); showPlaces(false); showHolds(false); showZooms(false); showWidths(false);
+  e.preventDefault(); showFiles(false); showGuides(false); showPlaces(false); showHolds(false); showZooms(false); showUnits(false); showStrokes(false); showWidths(false);
   if (document.activeElement.closest('#float, #status, #layers')) document.activeElement.blur(); // takes in a size just typed, and gives the shortcut keys back
   const [x, y] = place(e);
   if (siting) { startGrid(e.altKey ? [x, y] : siteSpot(x, y)); return; }
@@ -1965,10 +2131,10 @@ canvas.addEventListener('pointerdown', e => {
     if (selected && (!o || o === selected || e.shiftKey)) { action.frame = [x, y, x, y]; action.had = e.shiftKey ? marked() : new Set(); }
     else { action = null; showPoints(x, y); }
   }
-  else if (tool === 'dim') { const [sx, sy] = e.altKey ? [x, y] : dimSpot(x, y); draft = { type: 'dim', colour, size: 2, px: 15, off: 0, x: sx, y: sy, x2: sx, y2: sy }; }
-  else if (tool === 'pen') draft = { type: 'pen', colour, size, points: [[x, y]] };
+  else if (tool === 'dim') { const [sx, sy] = e.altKey ? [x, y] : dimSpot(x, y); draft = { type: 'dim', colour: dimInk, size: 2, px: 15, off: 0, x: sx, y: sy, x2: sx, y2: sy }; }
+  else if (tool === 'pen') draft = { type: 'pen', colour, size, ...dashed(), points: [[x, y]] };
   else {
-    const [sx, sy] = snap(x, y); draft = { type: tool, colour, size, x: sx, y: sy, x2: sx, y2: sy };
+    const [sx, sy] = snap(x, y); draft = { type: tool, colour, size, ...dashed(), x: sx, y: sy, x2: sx, y2: sy };
     if (tool === 'curve') draft = straight(draft);
     if (fill && (tool === 'box' || tool === 'circle')) { draft.fill = fill; draft.fillColour = fillNow(); }
   }
@@ -1997,7 +2163,7 @@ canvas.addEventListener('pointermove', e => {
     const [sx, sy] = draft.type === 'dim' ? e.altKey ? [x, y] : dimSpot(x, y) : free(e) ? [x, y] : snap(x, y); let dx = sx - draft.x, dy = sy - draft.y;
     if (e.shiftKey && !free(e)) {
       if (draft.type === 'box' || draft.type === 'circle') { const s = Math.max(Math.abs(dx), Math.abs(dy)); dx = s * (Math.sign(dx) || 1); dy = s * (Math.sign(dy) || 1); }
-      else [dx, dy] = straighten(x - draft.x, y - draft.y);
+      else { [dx, dy] = straighten(x - draft.x, y - draft.y); [dx, dy] = levelAlong([draft.x, draft.y], [dx, dy]); }
     }
     draft.x2 = draft.x + dx; draft.y2 = draft.y + dy;
     if (draft.type === 'curve') draft = straight(draft); else if (draft.type === 'dim') draft = dimSide(draft);
@@ -2215,7 +2381,7 @@ function download(blob, ending) {
 const EXPORTS = {
   sketchpad: ['SketchPad file', 'Save as a SketchPad file, to open and change again later', async () => new Blob([JSON.stringify(await packed())], { type: 'application/json' })],
   svg: ['SVG', 'Save as SVG for drawing programs and web pages. Stays sharp at any size', async () => new Blob([await svgOf(seen())], { type: 'image/svg+xml' })],
-  dxf: ['DXF', 'Save as DXF for CAD: 1 grid square is 10 mm. Without fills and pictures', async () => { const text = dxfOf(seen()); return text && new Blob([text], { type: 'image/vnd.dxf' }); }],
+  dxf: ['DXF', 'Save as DXF for CAD, in millimetres and to the scale chosen under the units. Without fills and pictures', async () => { const text = dxfOf(seen()); return text && new Blob([text], { type: 'image/vnd.dxf' }); }],
   png: ['PNG', 'Save as a PNG picture (Ctrl+S)', () => picture()],
   clear: ['PNG, no background', 'Save as a PNG picture that lets what is behind it show through', () => picture('image/png', true)],
   jpg: ['JPG', 'Save as a JPG picture', () => picture('image/jpeg')],
@@ -2225,9 +2391,9 @@ async function save(kind = 'png') {
   let blob; try { blob = await EXPORTS[kind][2](); } catch (e) { console.error(e); toast("That didn't work, so nothing was saved"); return; }
   if (!blob) { toast('There are only pictures here, and DXF cannot hold those'); return; }
   download(blob, kind === 'clear' ? 'png' : kind); dirty = false;
-  toast(`Saved to your Downloads folder${kind === 'dxf' ? '. 1 grid square is 10 mm' : ''}`);
+  toast(`Saved to your Downloads folder${kind === 'dxf' ? unit === 'px' ? '. 1 grid square is 10 mm' : '. It has the real sizes, in millimetres' : ''}`);
 }
-function showFiles(on) { if (on) { showHolds(false); showZooms(false); showWidths(false); showGuides(false); showPlaces(false); } $('files').hidden = !on; saveB.setAttribute('aria-expanded', on); }
+function showFiles(on) { if (on) { showHolds(false); showZooms(false); showUnits(false); showStrokes(false); showWidths(false); showGuides(false); showPlaces(false); } $('files').hidden = !on; saveB.setAttribute('aria-expanded', on); }
 $('open').onclick = () => { showFiles(false); $('file').click(); };
 $('file').onchange = e => { const [file] = e.target.files; e.target.value = ''; if (file) openFile(file); };
 const exportButtons = Object.entries(EXPORTS).map(([kind, [label, name]]) => button(label, name, () => save(kind), $('files')));
@@ -2235,7 +2401,7 @@ const exportButtons = Object.entries(EXPORTS).map(([kind, [label, name]]) => but
 /** The sketch as plain data. Pictures are kept apart, so one that was duplicated is only stored once. */
 async function packed() {
   const pictures = [...new Set(items.filter(o => o.type === 'image').map(o => o.img))];
-  return { app: 'SketchPad', format: 1, version: VERSION, grid, square: GRID, iso: ISO, from: FROM, yUp, lines: rulers, linesLocked: rulersLocked, layers, veiled: [...veiled], shut: [...shut], pictures: pictures.map(dataOf), items: items.map(o => o.type === 'image' ? { ...o, img: pictures.indexOf(o.img) } : o) };
+  return { app: 'SketchPad', format: 1, version: VERSION, grid, square: GRID, iso: ISO, from: FROM, yUp, unit, mmPer, lines: rulers, linesLocked: rulersLocked, layers, veiled: [...veiled], shut: [...shut], pictures: pictures.map(dataOf), items: items.map(o => o.type === 'image' ? { ...o, img: pictures.indexOf(o.img) } : o) };
 }
 function dataOf(img) { const c = document.createElement('canvas'); c.width = img.width; c.height = img.height; c.getContext('2d').drawImage(img, 0, 0); return c.toDataURL('image/png'); }
 /** Opens a SketchPad file in place of what is on the sheet. Undo brings that back. */
@@ -2249,13 +2415,14 @@ async function openFile(file) {
     // Tries everything out first, so a damaged file can't spoil the sheet.
     const c = document.createElement('canvas').getContext('2d'), colourOk = v => /^#[0-9a-f]{3}([0-9a-f]{3})?$/i.test(v);
     for (const o of made) {
-      if (!['pen', 'line', 'arrow', 'curve', 'box', 'circle', 'path', 'shape', 'text', 'image', 'dim'].includes(o.type) || !colourOk(o.colour) || o.fill && !colourOk(o.fillColour) || o.label && !colourOk(o.label.colour)) throw new Error('bad item');
+      if (!['pen', 'line', 'arrow', 'curve', 'box', 'circle', 'path', 'shape', 'text', 'image', 'dim'].includes(o.type) || !colourOk(o.colour) || !dashOk(o.dash) || o.fill && !colourOk(o.fillColour) || o.label && !colourOk(o.label.colour)) throw new Error('bad item');
       if (!bounds(o).every(Number.isFinite)) throw new Error('bad place'); paint(c, o);
     }
   } catch { toast("That isn't a SketchPad file, or it is damaged"); return; }
   finishText(); selected = null; picked = [];
   if (['', 'square', 'iso'].includes(data.grid)) grid = data.grid;
   const cell = v => v >= 5 && v <= 200; if (cell(data.square)) GRID = data.square; if (cell(data.iso)) { ISO = data.iso; ACROSS = ISO * Math.cos(Math.PI / 6); }
+  [unit, mmPer] = unitOk(data.unit, data.mmPer) ? [data.unit, data.mmPer] : ['px', 0]; listTemplates();
   FROM = Array.isArray(data.from) && data.from.length === 2 && data.from.every(v => Number.isFinite(v) && Math.abs(v) < 1e5) ? data.from : [0, 0]; yUp = data.yUp === true; siting = false;
   change(made); rulers = Array.isArray(data.lines) ? data.lines.filter(r => r && (r.axis === 0 || r.axis === 1) && Number.isFinite(r.at) && Math.abs(r.at) < 1e5).slice(0, 200).map(({ axis, at }) => ({ axis, at })) : []; rulersLocked = data.linesLocked === true && rulers.length > 0; rulersShown = true; if (!grid) snapOn = rulers.length > 0;
   const own = Array.isArray(data.layers) ? data.layers.filter((l, i, all) => l && typeof l.id === 'string' && /^(shapes|dims|own\d{1,6})$/.test(l.id) && typeof l.name === 'string' && l.name.trim() && all.findIndex(m => m?.id === l.id) === i).slice(0, 100).map(({ id, name }) => ({ id, name: name.slice(0, 40) })) : [], known = v => new Set(Array.isArray(v) ? v.filter(id => layers.some(l => l.id === id)) : []);
@@ -2265,7 +2432,8 @@ async function openFile(file) {
 
 /** Stands in for a canvas and writes down what is drawn on it, as SVG and as plain outlines. */
 class Recorder {
-  constructor() { this.svg = []; this.defs = []; this.lines = []; this.kept = []; this.at = ''; this.d = ''; this.globalAlpha = 1; this.textAlign = 'left'; }
+  constructor() { this.svg = []; this.defs = []; this.lines = []; this.kept = []; this.at = ''; this.d = ''; this.globalAlpha = 1; this.textAlign = 'left'; this.dash = []; }
+  setLineDash(v) { this.dash = v; }
   save() { const { at, clipped, strokeStyle, fillStyle, lineWidth, globalAlpha, font, textAlign } = this; this.kept.push({ at, clipped, strokeStyle, fillStyle, lineWidth, globalAlpha, font, textAlign }); }
   restore() { Object.assign(this, this.kept.pop()); }
   translate(x, y) { this.at += `translate(${num(x)} ${num(y)}) `; }
@@ -2286,7 +2454,7 @@ class Recorder {
   }
   add(tag, inside) { this.svg.push(`<${tag}${this.at ? ` transform="${this.at.trim()}"` : ''}${this.clipped ? ` clip-path="url(#${this.clipped})"` : ''}${this.globalAlpha < 1 ? ` opacity="${this.globalAlpha}"` : ''}${inside === undefined ? '/>' : `>${inside}</${tag.split(' ')[0]}>`}`); }
   clip() { this.clipped = `inside${this.defs.length + 1}`; this.defs.push(`<clipPath id="${this.clipped}"><path d="${this.d}"/></clipPath>`); }
-  stroke() { this.add(`path d="${this.d}" fill="none" stroke="${this.strokeStyle}" stroke-width="${num(this.lineWidth)}" stroke-linecap="round" stroke-linejoin="round"`); }
+  stroke() { this.add(`path d="${this.d}" fill="none" stroke="${this.strokeStyle}" stroke-width="${num(this.lineWidth)}" stroke-linecap="round" stroke-linejoin="round"${this.dash.length ? ` stroke-dasharray="${this.dash.map(num).join(' ')}"` : ''}`); }
   fill() { this.add(`path d="${this.d}" fill="${this.fillStyle}"`); }
   fillRect(x, y, w, h) { this.add(`rect x="${num(x)}" y="${num(y)}" width="${num(w)}" height="${num(h)}" fill="${this.fillStyle}"`); }
   drawImage(img, x, y, w, h) { this.add(`image x="${num(x)}" y="${num(y)}" width="${num(w)}" height="${num(h)}" preserveAspectRatio="none" href="${dataOf(img)}"`); }
@@ -2308,32 +2476,38 @@ function svgOf(list) {
 /** The outlines and text for CAD, in millimetres with the bottom left at 0,0. An old kind of DXF that every program reads; it has no free curves, so those become many short lines. */
 function dxfOf(list) {
   const solid = list.filter(o => o.type !== 'image'); if (!solid.length) return null;
-  const lines = solid.filter(o => o.type !== 'text' && o.type !== 'dim'), all = (lines.length ? lines : solid).map(o => span(o, true)), k = 10 / (grid === 'iso' ? ISO : GRID);
+  const lines = solid.filter(o => o.type !== 'text' && o.type !== 'dim'), all = (lines.length ? lines : solid).map(o => span(o, true)), k = unit === 'px' ? 10 / cellNow() : mmPer;
   // Its 0,0 is the one chosen here, or the bottom left of the drawing when that was left alone.
   const [left, foot] = startsAt([0, 0]) ? [Math.min(...all.map(b => b[0])), Math.max(...all.map(b => b[3]))] : FROM, at = ([x, y], code = 10) => [code, ((x - left) * k).toFixed(4), code + 10, ((foot - y) * k).toFixed(4), code + 20, '0.0'];
-  const NUMBERS = { '#111111': 7, '#ffffff': 7, '#e02424': 1, '#1763d6': 5, '#15883e': 3, '#f08000': 30 }, rgb = c => [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16));
+  const NUMBERS = { '#111111': 7, '#ffffff': 7, '#e02424': 1, '#1763d6': 5, '#15883e': 3, '#f08000': 30, '#7a3cc8': 190 }, rgb = c => [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16));
   const inkOf = c => NUMBERS[c] ?? Object.entries(NUMBERS).map(([n, v]) => [rgb(n).reduce((s, x, i) => s + (x - rgb(c)[i]) ** 2, 0), v]).sort((a, b) => a[0] - b[0])[0][1];
   const out = [0, 'SECTION', 2, 'HEADER', 9, '$ACADVER', 1, 'AC1009', 9, '$INSUNITS', 70, 4, 9, '$MEASUREMENT', 70, 1, 0, 'ENDSEC'];
+  // So does every line style. There a dash has a length, a dot has none and a gap is minus.
+  const kinds = new Map(), beatKey = o => JSON.stringify([o.dash, o.size]);
+  for (const o of solid) if (o.dash?.length && !kinds.has(beatKey(o))) { const b = beatOf(o); kinds.set(beatKey(o), { name: `${Array.isArray(o.dash) ? 'OWN' : o.dash.toUpperCase()}_${kinds.size + 1}`, beat: b.map((v, i) => i % 2 ? -(v + [b[i - 1], b[(i + 1) % b.length]].reduce((a, d) => a + (d <= o.size ? o.size / 2 : 0), 0)) * k : v <= o.size ? 0 : v * k) }); }
   // Every layer that is used becomes one there, under a name that old CAD programs accept too.
   const used = layers.filter(l => solid.some(o => layerOf(o) === l.id)), called = new Map(); for (const l of used) { const base = l.name.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^\w$-]+/g, '_').toUpperCase().slice(0, 26); let name = base.replace(/_/g, '') ? base : 'LAYER', n = 1; while ([...called.values()].includes(name)) name = `${base.replace(/_/g, '') ? base : 'LAYER'}_${++n}`; called.set(l.id, name); }
-  out.push(0, 'SECTION', 2, 'TABLES', 0, 'TABLE', 2, 'LTYPE', 70, 1, 0, 'LTYPE', 2, 'CONTINUOUS', 70, 0, 3, 'Solid line', 72, 65, 73, 0, 40, '0.0', 0, 'ENDTAB', 0, 'TABLE', 2, 'LAYER', 70, used.length); for (const l of used) out.push(0, 'LAYER', 2, called.get(l.id), 70, 0, 62, 7, 6, 'CONTINUOUS');
+  out.push(0, 'SECTION', 2, 'TABLES', 0, 'TABLE', 2, 'LTYPE', 70, 1 + kinds.size, 0, 'LTYPE', 2, 'CONTINUOUS', 70, 0, 3, 'Solid line', 72, 65, 73, 0, 40, '0.0');
+  for (const { name, beat } of kinds.values()) { out.push(0, 'LTYPE', 2, name, 70, 0, 3, name, 72, 65, 73, beat.length, 40, beat.reduce((a, v) => a + Math.abs(v), 0).toFixed(4)); for (const v of beat) out.push(49, v.toFixed(4)); }
+  out.push(0, 'ENDTAB', 0, 'TABLE', 2, 'LAYER', 70, used.length); for (const l of used) out.push(0, 'LAYER', 2, called.get(l.id), 70, 0, 62, 7, 6, 'CONTINUOUS');
   out.push(0, 'ENDTAB', 0, 'ENDSEC', 0, 'SECTION', 2, 'ENTITIES'); let on = '0';
-  const start = (type, ink) => out.push(0, type, 8, on, 62, ink);
+  const start = (type, ink, style) => out.push(0, type, 8, on, ...(style ? [6, style] : []), 62, ink);
   const write = (text, s, angle, [x, y], align) => { // x, y is the middle of the line of text, up and down
     if (!text.trim()) return; const tall = s.px * .7, foot = [x - Math.sin(angle) * tall / 2, y + Math.cos(angle) * tall / 2];
     start('TEXT', inkOf(s.colour)); out.push(...at(foot), 40, (tall * k).toFixed(4), 1, text.replace(/[\x00-\x1f]/g, ' ').replace(/[^\x20-\x7e]/g, c => '\\U+' + c.charCodeAt(0).toString(16).toUpperCase().padStart(4, '0')), 50, (-angle * 180 / Math.PI).toFixed(4));
     if (align) out.push(72, align, ...at(foot, 11));
   };
   for (const o of solid) {
-    on = called.get(layerOf(o)); if (o.type === 'dim') { const { text, angle, at: mid } = dimWords(o, k); write(text, o, angle, mid, 1); }
+    on = called.get(layerOf(o)); if (o.type === 'dim') { const { text, angle, at: mid } = dimWords(o, unit === 'px' ? k : 0); write(text, o, angle, mid, 1); }
     if (o.type === 'text') { o.text.split('\n').forEach((t, i) => write(t, o, o.angle || 0, outward(o, 0, (i + .5) * lineHeight(o)), 0)); continue; }
-    const c = new Recorder(), ink = inkOf(o.colour); trace(c, o);
-    for (const { p, closed, round } of c.lines) {
-      if (round) { start('CIRCLE', ink); out.push(...at(round), 40, (round[2] * k).toFixed(4)); continue; }
+    const c = new Recorder(), ink = inkOf(o.colour), kind = o.dash?.length ? kinds.get(beatKey(o)).name : ''; trace(c, o, !!kind); const plainFrom = c.lines.length; if (kind && (o.arrow || o.type === 'arrow')) tipOf(c, o);
+    for (const [i, { p, closed, round }] of c.lines.entries()) {
+      const style = i < plainFrom ? kind : '';
+      if (round) { start('CIRCLE', ink, style); out.push(...at(round), 40, (round[2] * k).toFixed(4)); continue; }
       const pts = p.filter((q, i) => !i || Math.hypot(q[0] - p[i - 1][0], q[1] - p[i - 1][1]) > .001); if (closed && pts.length > 2 && Math.hypot(pts[0][0] - pts.at(-1)[0], pts[0][1] - pts.at(-1)[1]) < .001) pts.pop();
       if (pts.length < 2) continue;
-      if (pts.length === 2) { start('LINE', ink); out.push(...at(pts[0]), ...at(pts[1], 11)); continue; }
-      start('POLYLINE', ink); out.push(66, 1, 10, '0.0', 20, '0.0', 30, '0.0', 70, closed ? 1 : 0);
+      if (pts.length === 2) { start('LINE', ink, style); out.push(...at(pts[0]), ...at(pts[1], 11)); continue; }
+      start('POLYLINE', ink, style); out.push(66, 1, 10, '0.0', 20, '0.0', 30, '0.0', 70, (closed ? 1 : 0) + (style ? 128 : 0)); // 128: the dashes run on past the corners
       for (const q of pts) out.push(0, 'VERTEX', 8, on, ...at(q)); out.push(0, 'SEQEND', 8, on);
     }
     if (o.label) { const { lines, h } = labelLines(o), room = labelRoom(o, h), a = o.label.angle || 0, side = room.align, u = side * room.wide / 2; lines.forEach((t, i) => { const v = -h / 2 + (i + .5) * lineHeight(o.label); write(t, o.label, a, [room.x + Math.cos(a) * u - Math.sin(a) * v, room.y + Math.sin(a) * u + Math.cos(a) * v], 1 + side); }); }
@@ -2359,8 +2533,10 @@ addEventListener('keydown', e => {
   }
   if (k === 'escape' && siting) { site(false); return; }
   if (k === 'escape' && !$('places').hidden) { showPlaces(false); return; }
+  if (k === 'escape' && !$('strokes').hidden) { showStrokes(false); return; }
+  if (k === 'escape' && !$('units').hidden) { showUnits(false); showStrokes(false); return; }
   if (k === 'escape' && !$('widths').hidden) { showWidths(false); return; }
-  if (k === 'escape' && !$('zooms').hidden) { showZooms(false); showWidths(false); return; }
+  if (k === 'escape' && !$('zooms').hidden) { showZooms(false); showUnits(false); showStrokes(false); showWidths(false); return; }
   if (k === 'escape' && !$('holds').hidden) { showHolds(false); return; }
   if (k === 'escape' && !$('guides').hidden) { showGuides(false); return; }
   if (k === 'escape' && !$('files').hidden) { showFiles(false); return; }
@@ -2372,7 +2548,7 @@ addEventListener('keydown', e => {
   if (k === 'enter' && tool === 'move' && picked.length === 1 && area(picked[0]) && !e.target.closest?.('button')) { e.preventDefault(); startText(0, 0, null, picked[0]); return; }
   if (k === '?') { e.preventDefault(); openHelp(); return; }
   const t = TOOLS.find(t => t[2].toLowerCase() === k), c = COLOURS[+k - 1];
-  if (t) setTool(t[0]); else if (c) setColour(c[1]); else if (k === 'g') setGrid('square'); else if (k === 'i') setGrid('iso'); else if (k === 's') toggleSnap(); else if (k === 'o') toggleObjects(); else if (k === 'h') setTool('hand'); else if (k === 'x') { inking = inking === 'fill' ? 'line' : 'fill'; refresh(); } else if (k === '0') fitDrawing(); else if (k === 'z') fitPicked(); else if (k === 'k') toggleKeep(); else if (k === 'd') toggleDark(); else if (k === 'r') toggleLive(); else if (k === 'y') showLayers($('layers').hidden); else if (k === ']') stack(true); else if (k === '[') stack(false);
+  if (t) setTool(t[0]); else if (c) setColour(c[1]); else if (k === 'g') setGrid('square'); else if (k === 'i') setGrid('iso'); else if (k === 's') toggleSnap(); else if (k === 'o') toggleObjects(); else if (k === 'h') setTool('hand'); else if (k === 'u') showScale(!scaleOn); else if (k === 'x') { inking = inking === 'fill' ? 'line' : 'fill'; refresh(); } else if (k === '0') fitDrawing(); else if (k === 'z') fitPicked(); else if (k === 'k') toggleKeep(); else if (k === 'd') toggleDark(); else if (k === 'r') toggleLive(); else if (k === 'y') showLayers($('layers').hidden); else if (k === ']') stack(true); else if (k === '[') stack(false);
 });
 /** After the page changes size: on an empty one, 0,0 stays in the corner or middle that was chosen. Otherwise it stays where it is, so what is drawn keeps its place on the grid. */
 function resized(how) { const kept = !items.length && ANCHORS.find(a => startsAt(anchorAt(a, sizeWas))); how?.(); draw(); if (kept) FROM = anchorAt(kept); refresh(); }
